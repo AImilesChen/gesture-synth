@@ -61,3 +61,15 @@ binding = "CF_VERSION_METADATA"
 [env.production.vars]
 NEXT_PUBLIC_SITE_URL = "https://prj-4a7fdba5-112-gesture-synth.shipsite-preview.dev"
 SHIPSITE_ENVIRONMENT = "production"
+
+[[env.preview.d1_databases]]
+binding = "DB"
+database_name = "gesture-synth-preview"
+database_id = "39e45648-02a7-45ac-a7e2-a21cb914b01e"
+migrations_dir = "migrations"
+
+[[env.production.d1_databases]]
+binding = "DB"
+database_name = "gesture-synth-production"
+database_id = "e74331e4-e4ec-449b-8ef0-f88588dc5a98"
+migrations_dir = "migrations"

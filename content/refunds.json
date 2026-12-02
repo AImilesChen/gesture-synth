@@ -1,42 +1,25 @@
 {
-  "title": "Gesture Synth Cancellation and Refunds",
-  "description": "Find out what to include when asking to cancel a subscription or requesting a refund for a charge.",
-  "h1": "Cancellation and Refunds",
-  "heroText": "Use the [contact form](/contact/) to request cancellation or a refund. Gesture Synth is an independent site run by its owner.",
+  "title": "Refund Policy — Gesture Synth",
+  "description": "Refund Policy for Gesture Synth: data practices, commitments, and how to reach the operator.",
+  "h1": "Refund Policy",
+  "heroText": "This page states the refund policy for Gesture Synth. Practices change only after this page is updated.",
   "ctas": [],
   "sections": [
     {
-      "id": "cancellation",
-      "title": "Stop future renewals",
-      "body": "Cancellation is a request to stop future renewals. Include the email used to subscribe and the renewal date if you know it."
+      "id": "refund",
+      "title": "Refund",
+      "body": "Payments are taken by a hosted payment provider; this site never sees or stores your card details. Prices and any tax that applies are shown at checkout. A subscription is billed in advance for the period you choose and renews until you cancel. You can cancel at any time from your account: no further charge is made, and what you paid for stays available until the end of the period already paid. Refunds: within 14 days of a charge, if you have not used the paid allowance that charge covers, ask through the site's contact options for a full refund. A period or allowance already used is not refunded, except where the law requires it. If a fault of ours keeps a paid feature from working, ask for a refund in proportion. Nothing here limits the rights you have under the consumer law of where you live."
     },
     {
-      "id": "refund-request",
-      "title": "Request a refund",
-      "body": "A refund is a separate request about a charge already made. Include the charge date, amount and reason for the request; any refund rights you have under applicable law still apply."
-    },
-    {
-      "id": "billing-period",
-      "title": "Check your billing period",
-      "body": "If you are unsure whether you bought a monthly or yearly subscription, compare the [plan billing periods](/pricing/) with your receipt."
+      "id": "non-affiliation",
+      "title": "Non-Affiliation",
+      "body": "This site is an independent, unofficial reference and is not affiliated with, sponsored by, or endorsed by any product or trademark holder it describes. All trademarks belong to their respective owners."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    "itemListElement": [
-      {
-        "@type": "ListItem",
-        "position": 1,
-        "name": "Gesture Synth",
-        "item": "https://site.example/"
-      },
-      {
-        "@type": "ListItem",
-        "position": 2,
-        "name": "Cancellation and refunds",
-        "item": "https://site.example/refunds/"
-      }
-    ]
+    "@type": "WebPage",
+    "name": "Refund Policy",
+    "dateModified": "2026-12-02"
   }
 }
