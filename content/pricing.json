@@ -9,20 +9,6 @@
       "href": "/",
       "primary": false,
       "product": "free"
-    },
-    {
-      "label": "Get Pro monthly",
-      "href": "/pricing/",
-      "primary": true,
-      "action": "checkout",
-      "product": "pro"
-    },
-    {
-      "label": "Get Pro yearly",
-      "href": "/pricing/",
-      "primary": false,
-      "action": "checkout",
-      "product": "pro-annual"
     }
   ],
   "sections": [

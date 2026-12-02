@@ -3,10 +3,9 @@ import { uiStringsFor } from '../../lib/ui-strings';
 import { Inline } from './HomePage';
 import type { NativeRouteProps } from './registry';
 
-export default function PricingPage({config,route,content}: NativeRouteProps) {
+export default function PricingPage({config,content}: NativeRouteProps) {
   const t=uiStringsFor(config.language);
-  const chrome={config,currentPath:route.path};
-  return <><SiteHeader {...chrome}/><main className="shell pricing-page" id="main-content">
+  return <><SiteHeader config={config}/><main className="shell pricing-page" id="main-content">
     <div className="opening"><h1>{content.h1}</h1><p className="lead"><Inline text={content.heroText}/></p></div>
     {content.sections.map(section => <section key={section.id} id={section.id} className="interior-section">
       <h2>{section.title}</h2>
@@ -27,6 +26,5 @@ export default function PricingPage({config,route,content}: NativeRouteProps) {
       {section.table && <div className="comparison-table"><table><caption>{section.table.caption}</caption><thead><tr>{section.table.columns.map(c=><th key={c} scope="col">{c}</th>)}</tr></thead><tbody>{section.table.rows.map((row,i)=><tr key={i}>{row.cells.map((c,j)=>j===0?<th key={j} scope="row">{c}</th>:<td key={j}><Inline text={c}/></td>)}</tr>)}</tbody></table>{section.table.lastCheckedAt&&<p>{t.lastChecked} <time dateTime={section.table.lastCheckedAt}>{new Intl.DateTimeFormat('en',{dateStyle:'long',timeZone:'UTC'}).format(new Date(section.table.lastCheckedAt))}</time></p>}</div>}
       {section.id==='faq'&&content.faq?.map(f=><details className="interior-faq" key={f.question}><summary>{f.question}</summary><p><Inline text={f.answer}/></p></details>)}
     </section>)}
-    <div className="page-links">{content.ctas.filter(c=>c.href!=='/').map(c=><a key={c.href} href={c.href}>{c.label}</a>)}</div>
-  </main><SiteFooter {...chrome}/></>;
+  </main><SiteFooter config={config}/></>;
 }

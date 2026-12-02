@@ -2,11 +2,11 @@ import { SiteFooter, SiteHeader } from '../site/SiteChrome';
 import { Inline } from './HomePage';
 import type { NativeRouteProps } from './registry';
 
-export default function PrivacyPage({ config, route, content }: NativeRouteProps) {
-  return <><SiteHeader config={config} currentPath={route.path}/><main id="main-content" className="shell privacy-page inner-page">
+export default function PrivacyPage({ config, content }: NativeRouteProps) {
+  return <><SiteHeader config={config}/><main id="main-content" className="shell privacy-page inner-page">
     <header className="policy-intro"><h1>{content.h1}</h1><p className="lead"><Inline text={content.heroText}/></p></header>
     <div className="privacy-index"><nav aria-label={content.h1}>{content.sections.map(section => <a href={`#${section.id}`} key={section.id}>{section.title}</a>)}</nav>
     <article>{content.sections.map(section => <section className="policy-section" id={section.id} key={section.id}><h2>{section.title}</h2><p><Inline text={section.body}/></p></section>)}</article></div>
     <a className="quiet" href="/">{config.brandName}</a>
-  </main><SiteFooter config={config} currentPath={route.path}/></>;
+  </main><SiteFooter config={config}/></>;
 }

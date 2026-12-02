@@ -1,13 +1,17 @@
+'use client';
+
+import { usePathname } from 'next/navigation';
 import type { SiteConfig } from '../../lib/site-config';
 import { uiStringsFor } from '../../lib/ui-strings';
 
-type Props = { config: SiteConfig; currentPath: string };
+type Props = { config: SiteConfig };
 
 function Brand({ config }: { config: SiteConfig }) {
   return <a className="brand" href="/">{config.brandLogo && <img src={config.brandLogo} alt="" width={32} height={32} />}{config.brandName}</a>;
 }
 
-export function SiteHeader({ config, currentPath }: Props) {
+export function SiteHeader({ config }: Props) {
+  const currentPath = usePathname();
   const t = uiStringsFor(config.language);
   return <>
     <a className="skip-link" href="#main-content">{t.skip}</a>

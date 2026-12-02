@@ -4,9 +4,9 @@ import { Inline } from './HomePage';
 import Instrument from './Instrument';
 import type { NativeRouteProps } from './registry';
 
-export default function TermsPage({route, config, content}: NativeRouteProps) {
+export default function TermsPage({config, content}: NativeRouteProps) {
   const t = uiStringsFor(config.language);
-  return <><SiteHeader config={config} currentPath={route.path}/>
+  return <><SiteHeader config={config}/>
     <main id="main-content" className="shell terms-page">
       <section className="opening" data-copy="opening">
         <h1>{content.h1}</h1>
@@ -21,6 +21,6 @@ export default function TermsPage({route, config, content}: NativeRouteProps) {
         <p><a href="/">{t.backToPlay}</a></p>
       </div>
     </main>
-    <SiteFooter config={config} currentPath={route.path}/>
+    <SiteFooter config={config}/>
   </>;
 }
