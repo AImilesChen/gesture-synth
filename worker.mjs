@@ -1,3 +1,4 @@
+import { paymentRoute } from "./backend/pay.mjs";
 import { auth } from "./backend/auth.mjs";
 import { exportRoute } from "./backend/export.mjs";
 import { storeContact } from "./backend/contact.mjs";
@@ -122,7 +123,7 @@ export default {
       ? request.method === "POST"
         ? await storeContact(request, env, url)
         : Response.json({ error: "method_not_allowed" }, { status: 405, headers: { Allow: "POST", "Cache-Control": "no-store" } })
-      : (await auth(request, env, url)) ?? (await exportRoute(request, env, url)) ?? await env.ASSETS.fetch(request);
+      : (await auth(request, env, url)) ?? (await paymentRoute(request, env, url)) ?? (await exportRoute(request, env, url)) ?? await env.ASSETS.fetch(request);
     const headers = new Headers(response.headers);
     const cacheControl = cacheControlFor(new URL(request.url).pathname, response.status);
     if (cacheControl) headers.set("Cache-Control", cacheControl);

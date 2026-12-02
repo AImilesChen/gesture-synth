@@ -1,3 +1,4 @@
+export const practicePhrase = [0, 4, 5, 3] as const;
 export const keys = ['C','D♭','D','E♭','E','F','F♯','G','A♭','A','B♭','B'];
 const scale = [0,2,4,5,7,9,11];
 const names = [

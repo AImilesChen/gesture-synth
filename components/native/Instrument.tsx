@@ -1,6 +1,6 @@
 'use client';
 import { useEffect, useRef, useState } from 'react';
-import { chords, keys, InstrumentAudio, type Clip, type Tone } from '../../lib/synth';
+import { chords, keys, practicePhrase as phrase, InstrumentAudio, type Clip, type Tone } from '../../lib/synth';
 import { openHandInput, type HandState } from '../../lib/hand-input';
 import { formatMessage, type UiStrings } from '../../lib/ui-strings';
 
@@ -8,7 +8,6 @@ import { ClipSession, clipLimitMs, getClips, saveClip } from '../../lib/clip-ses
 import ClipPlayer from './ClipPlayer';
 import ClipExport from './ClipExport';
 
-const phrase = [0,4,5,3];
 type Voice = { owner: string; label: string; lane: number };
 type Camera = HandState | 'off';
 export default function Instrument({ t, exportPage = false, exportEnabled = false }: {t: UiStrings; exportPage?: boolean; exportEnabled?: boolean}) {

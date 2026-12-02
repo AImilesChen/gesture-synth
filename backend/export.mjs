@@ -1,17 +1,16 @@
 import { getSession } from './auth.mjs';
 import { allowed, base64url, fail, json, nowSeconds, randomToken, sameOrigin, sha } from './http.mjs';
 import { encodeClips, normalizeClips } from './midi.mjs';
+import { activePro, currentMonth, monthlyUsage, nextReset, planLimits } from './export-limits.mjs';
 
 const utf8 = new TextEncoder();
 const keyPattern = /^[\da-f]{8}-(?:[\da-f]{4}-){3}[\da-f]{12}$/i;
 const b64 = /^[A-Za-z0-9_-]+$/;
 const maxBytes = 2 * 1024 * 1024;
 const retention = 90 * 86400;
-const quota = 20;
-const currentMonth = "strftime('%Y-%m', 'now')";
-const remaining = `(SELECT COUNT(*) FROM export_batches WHERE account_id = ? AND quota_month = ${currentMonth})`;
+const quota = planLimits.pro.export_batches_per_month;
 const active = `EXISTS (SELECT 1 FROM auth_sessions WHERE id = ? AND account_id = ? AND expires_at > unixepoch())`;
-const paid = `EXISTS (SELECT 1 FROM payment_entitlements WHERE account_id = ? AND plan IN ('pro', 'pro-annual') AND paid_through > unixepoch())`;
+const paid = `EXISTS (SELECT 1 FROM payment_entitlements WHERE account_id = ? AND ${activePro})`;
 const decode = value => Uint8Array.from(atob(value.replace(/-/g, '+').replace(/_/g, '/')), c => c.charCodeAt(0));
 const claims = r => utf8.encode(JSON.stringify([r.v, r.sub, r.sid, r.iat, r.exp, r.nonce]));
 const signingKey = value => crypto.subtle.importKey('raw', utf8.encode(value), {name:'HMAC', hash:'SHA-256'}, false, ['sign','verify']);
@@ -22,7 +21,7 @@ export function paymentsConnected(env) {
 
 async function snapshot(db, session, id = '') {
   return db.prepare(`SELECT ${active} AS active, ${paid} AS paid,
-    ${remaining} AS used, strftime('%Y-%m-01T00:00:00Z','now','start of month','+1 month') AS resets,
+    ${monthlyUsage} AS used, ${nextReset} AS resets,
     (SELECT payload_hash FROM export_batches WHERE account_id = ? AND idempotency_key = ? AND created_at > unixepoch() - ?) AS previous`)
     .bind(session.sessionId, session.id, session.id, session.id, session.id, id, retention).first();
 }
@@ -103,10 +102,10 @@ export async function exportRoute(request, env, url) {
     await db.prepare(`DELETE FROM export_batches WHERE rowid IN (SELECT rowid FROM export_batches WHERE created_at <= unixepoch() - ? LIMIT 30) OR (account_id = ? AND idempotency_key = ? AND created_at <= unixepoch() - ?)`)
       .bind(retention, session.id, id, retention).run();
     const inserted = await db.prepare(`INSERT INTO export_batches (account_id,idempotency_key,payload_hash,quota_month,created_at)
-      SELECT ?,?,?,${currentMonth},unixepoch() WHERE ${active} AND ${paid} AND ${remaining} < ?
+      SELECT ?,?,?,${currentMonth},unixepoch() WHERE ${active} AND ${paid} AND ${monthlyUsage} < ?
       ON CONFLICT(account_id,idempotency_key) DO NOTHING RETURNING
-      (SELECT COUNT(*) FROM export_batches WHERE account_id = ? AND quota_month = ${currentMonth}) AS used,
-      strftime('%Y-%m-01T00:00:00Z','now','start of month','+1 month') AS resets`)
+      ${monthlyUsage} AS used,
+      ${nextReset} AS resets`)
       .bind(session.id,id,digest,session.sessionId,session.id,session.id,session.id,quota,session.id).first();
     const current = inserted ?? await snapshot(db, session, id);
     if (!inserted) {

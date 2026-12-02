@@ -47,6 +47,7 @@ const primary = {
   unavailable: 'Camera unavailable. Check that it is connected and not being used elsewhere, then retry or keep playing the pads.',
   lost: 'Tracking stopped. Restart the camera or keep playing the pads.',
   audioError: 'Audio could not start. Try pressing a pad again.', audioReady: 'Audio ready',
+  practiceFigure: 'Practice order in C', practiceFigureKey: 'Key {number}',
   practice: 'Practice', practiceOn: 'Start practice', practiceOff: 'Stop practice', goal: 'Play {current}. Next: {next}.',
   options: 'More options', key: 'Key', tone: 'Sound', soft: 'Soft', reed: 'Reed', bright: 'Bright',
   record: 'Start recording', stopRecord: 'Stop recording', recording: 'Recording · {time}', noClip: 'No notes recorded. Hold a pad while recording.',

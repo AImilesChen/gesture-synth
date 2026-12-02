@@ -29,26 +29,26 @@
     {
       "id": "plans",
       "title": "Plans",
-      "body": "Secure checkout. Cancel anytime.",
+      "body": "Pro subscriptions are not currently available for purchase.",
       "items": [
         {
           "title": "Free",
-          "body": "$0. Play a full chord progression, practice without signing in, and use hand, touch, or keyboard input."
+          "body": "$0. Play with hand gestures, touch or a keyboard. Practice and replay clips without signing in."
         },
         {
           "title": "Pro",
-          "body": "$9 a month. Edit your performance as MIDI in a music editor. Export several selected clips together. 20 export batches per month, up to 5 clips per batch and 120 seconds per clip."
+          "body": "$9 a month. Edit your performance in a music editor. Export up to 20 batches per month, with up to 5 clips per batch and 120 seconds per clip."
         },
         {
           "title": "Pro",
-          "body": "$7.50/month equivalent. Save 17%. Billed $90 yearly, starting today. Edit your performance as MIDI, export multiple clips together, and get 20 export batches per month, up to 5 clips per batch and 120 seconds per clip."
+          "body": "$7.50/month equivalent. Save 17%. Billed $90 yearly. Edit your performance in a music editor. The export allowance is the same as on monthly billing."
         }
       ]
     },
     {
       "id": "comparison",
       "title": "Compare export options",
-      "body": "Compare what you can take into your editor.",
+      "body": "Playback stays free. The difference is what you can take into your editor.",
       "table": {
         "caption": "Free and Pro",
         "columns": [
@@ -96,20 +96,20 @@
   ],
   "faq": [
     {
-      "question": "When does my subscription renew?",
-      "answer": "Pro renews at the end of the billing period you choose unless you cancel. Checkout shows any applicable taxes and the total before you pay. See the [subscription terms](/terms/)."
+      "question": "When would a subscription renew?",
+      "answer": "The billing period is monthly or yearly. See the [subscription terms](/terms/) for how a renewal works. Pro is not currently available to buy."
     },
     {
       "question": "When is an export counted?",
-      "answer": "A successful delivery counts as one batch. Failed exports and retries of the same delivery do not cost another batch. The allowance resets monthly from your subscription start date, including on yearly billing."
+      "answer": "A successful delivery counts as one batch. An exact retry of the same delivery does not use another batch. The quota resets on the first day of each month at midnight UTC, including on yearly billing."
     },
     {
       "question": "How do I stop renewal?",
-      "answer": "Cancel in billing management before your next billing date to stop the next charge. You keep access through the period you paid for and can keep any files you’ve already downloaded."
+      "answer": "For help with a subscription, use the [contact form](/contact/). Do not send card details. Keep a copy of files you have already downloaded."
     },
     {
       "question": "How do I request a refund?",
-      "answer": "Follow the steps in the [cancellation and refund policy](/refunds/). Canceling a renewal does not itself request a refund. Your statutory rights still apply."
+      "answer": "Follow the steps in the [refund policy](/refunds/). Canceling a renewal does not itself request a refund. Your statutory rights still apply."
     }
   ],
   "schema": {

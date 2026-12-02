@@ -1,14 +1,15 @@
 import { zipSync } from 'fflate';
+import { planLimits } from './export-limits.mjs';
 
 const exact = (value, keys) => value && typeof value === 'object' && !Array.isArray(value) &&
   Object.keys(value).length === keys.length && keys.every(key => Object.hasOwn(value, key));
 const integer = (n, lo, hi) => Number.isInteger(n) && n >= lo && n <= hi;
 
 export function normalizeClips(body) {
-  if (!exact(body, ['clips']) || !Array.isArray(body.clips) || body.clips.length < 1 || body.clips.length > 5) return null;
+  if (!exact(body, ['clips']) || !Array.isArray(body.clips) || body.clips.length < 1 || body.clips.length > planLimits.pro.clips_per_batch) return null;
   const clips = [];
   for (const clip of body.clips) {
-    if (!exact(clip, ['duration_ms', 'notes']) || !integer(clip.duration_ms, 1, 120000) ||
+    if (!exact(clip, ['duration_ms', 'notes']) || !integer(clip.duration_ms, 1, planLimits.pro.seconds_per_clip * 1000) ||
         !Array.isArray(clip.notes) || clip.notes.length < 1 || clip.notes.length > 4096) return null;
     const notes = [];
     for (const note of clip.notes) {

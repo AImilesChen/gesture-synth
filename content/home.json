@@ -19,120 +19,120 @@
     {
       "id": "instrument",
       "title": "Play without a camera",
-      "body": "Use a mouse, touchscreen, or keyboard to hear the instrument before deciding whether to turn on your webcam.",
+      "body": "Start on the seven chord pads. In the default key of C, they run from C through Dm, Em, F, G, Am and Bdim. The row is the same whether you use your fingers, the keyboard or a webcam.",
       "items": [
         {
           "title": "Pointer or touch",
-          "body": "Press a chord area to sound it, then lift your finger or release the mouse button. Try the area next to it to hear how the notes change."
+          "body": "Press and hold a labelled pad to sustain a chord. Let go to release it. The stage names the chord that is sounding, so you can tell what you played without relying on the pad colour."
         },
         {
           "title": "Keyboard",
-          "body": "Use the key shown for a chord area. Hold it down to sustain the chord, then lift your finger. You can keep your eyes on the chord names while your fingers find the keys."
+          "body": "Hold a key from 1 through 7 to play its matching pad. Try 1, then 2: listen for the change from C major to D minor as you move one pad to the right."
         },
         {
-          "title": "Same chord map",
-          "body": "The camera and camera-free inputs use the same mapped chords. If you find a pair you like on the keyboard, remember their positions so you can find the pair by hand later."
+          "title": "Change the sound",
+          "body": "Open Settings to choose from twelve keys and three tones: Soft, Reed and Bright. A new key changes the chords on the pads; a new tone changes how they sound, not which notes they play."
         }
       ]
     },
     {
       "id": "gestures",
       "title": "Play with one hand",
-      "body": "The pinch gesture controls when a chord sounds. Your sideways hand position controls which chord you hear.",
+      "body": "Use a pinch to hold a chord and a short sideways movement to change it. Start with your elbow low; you do not need to raise your arm to play.",
       "items": [
         {
           "title": "Get your hand in view",
-          "body": "Bring one hand into the frame with your thumb and index finger apart. Keep the fingertips visible and check that the instrument detects your hand before you make the first sound."
+          "body": "Choose Start camera and grant browser permission. Keep your thumb and index finger apart until the stage reports that it can see your hand. The preview shows which chord area your hand is in."
         },
         {
           "title": "Sound the chord",
-          "body": "Bring your thumb and index finger together and hold them there. The instrument plays the notes of the chord together, so you can listen to the whole harmony from a single movement."
+          "body": "Pinch your thumb and index finger together. Hold the pinch to sustain the chord. Move slowly sideways while pinching to hear the next chord area."
         },
         {
-          "title": "Change or release",
-          "body": "Move sideways into a different chord area while still pinching to change the harmony. Open the pinch to release the chord. The chord also releases if your hand leaves the frame."
+          "title": "Release or change inputs",
+          "body": "Open your pinch to stop the chord. Leaving the frame also releases it. You can stop the camera and continue the same practice phrase on the pads without changing the key."
         }
       ]
     },
     {
       "id": "first-phrase",
-      "title": "Play a short phrase",
-      "body": "Try this short exercise by ear. Use the chord areas you see rather than looking for a particular set of note names.",
+      "title": "Practice a four-chord phrase",
+      "body": "Choose Practice to loop the same four chord positions: 1, 5, 6 and 4. In C that is C, G, Am and F. The stage shows both the current target and the chord that follows it.",
       "steps": [
         {
-          "title": "Give two areas names",
-          "body": "Pick two neighboring areas. Call them A and B for this exercise. Those letters stand for places to play, not for the notes A and B."
+          "title": "Play the current target",
+          "body": "Sound the named chord with a pad, a number key or a pinch. An incorrect chord still sounds, but the practice target stays in place until you play the correct one."
         },
         {
-          "title": "Count four beats",
-          "body": "Play A for two counts, then B for one. Leave the fourth count silent. Count out loud if it helps you give the silence its full beat instead of rushing past it."
+          "title": "Move to the next chord",
+          "body": "Follow the new target once it appears. There is no metronome to catch up with, so take time to hear the change before moving on."
         },
         {
-          "title": "Change the ending",
-          "body": "On your next pass, return to A on the fourth count. Listen for how the return changes the ending. Once you can choose either ending on purpose, try the same phrase at a slower pace."
+          "title": "Listen back to a take",
+          "body": "Choose Record take, play the phrase, then stop. A take lasts up to two minutes and contains note events, not microphone audio or video. Choose the clip to play it back, pause it or seek within it."
         }
       ]
     },
     {
       "id": "camera-and-compatibility",
       "title": "Camera and sound setup",
-      "body": "Browser compatibility matters most for camera play. A working webcam and a browser that supports camera access on a secure page are needed for hand tracking.",
+      "body": "Camera play needs a working webcam and a browser that supports video access from a secure page. The pads do not depend on either.",
       "items": [
         {
           "title": "Allow video first",
-          "body": "The browser asks for camera permission when you start the camera. There is no microphone request. See [MDN’s camera access guide](https://developer.mozilla.org/en-US/docs/Web/API/MediaDevices/getUserMedia) for how browser permission works."
+          "body": "Your browser asks for permission when you start the camera. There is no microphone request. See [MDN’s camera access guide](https://developer.mozilla.org/en-US/docs/Web/API/MediaDevices/getUserMedia) for how that permission works."
         },
         {
           "title": "If permission was blocked",
-          "body": "Open the browser’s site settings and allow camera access for this site before trying again. If the camera still won’t open, check that it is connected and not busy in another app."
+          "body": "Allow camera access in your browser’s site settings, then start it again. If permission is already allowed, check that the camera is connected and not in use by another app."
         },
         {
           "title": "If tracking drops",
-          "body": "Light your hand from the front and move it away from the edge of the frame. If your fingertips overlap from the camera’s angle, turn your hand slightly so the camera can see both."
+          "body": "Light your hand from the front and bring it back from the edge of the frame. If the fingertips overlap from the camera’s angle, turn your hand slightly so both are visible."
         },
         {
           "title": "If you hear nothing",
-          "body": "Check whether the tab is muted and whether your device is sending audio output to the speakers or headphones you expect. A connected headset can be the active output even when you aren't wearing it."
+          "body": "Press a pad or start the camera to enable browser audio. If it is still silent, check whether the tab is muted or whether sound is going to headphones instead of speakers."
         }
       ]
     },
     {
       "id": "export",
-      "title": "Edit the notes later",
-      "body": "MIDI export is paid. Use it when you want to change the notes or assign a different instrument in your music editor after playing.",
+      "title": "Keep the notes editable",
+      "body": "You can replay takes for free. MIDI download is separate from playback and cannot be purchased at the moment.",
       "items": [
         {
           "title": "One clip or several",
-          "body": "A single selected clip downloads as a MIDI file. For several clips you get a ZIP of MIDI files. Unzip it before importing the individual clips into your editor."
+          "body": "The export format for one selected clip is a MIDI file. For several clips, it is a ZIP containing one MIDI file per clip. The [pricing page](/pricing/) lists the export limits and availability."
         },
         {
-          "title": "Notes, not a recording",
-          "body": "MIDI tells a music editor what notes to play and when. It does not carry the browser instrument’s sound, so pick a sound in your editor if the imported notes are silent."
+          "title": "Notes, not the browser sound",
+          "body": "A MIDI file carries what you played and when, not the original synthesizer tone. Assign an instrument to the imported notes in your music editor to hear them."
         },
         {
-          "title": "Before you subscribe",
-          "body": "See [export plans and limits](/pricing/), the [terms of use](/terms/), and the [cancellation and refund policy](/refunds/). Gesture Synth is an independent site run by its owner."
+          "title": "Keep the tab open",
+          "body": "Takes stay in the current browser tab. There is no account library or public sharing link for your takes."
         }
       ]
     },
     {
       "id": "closing",
       "title": "Play your next phrase",
-      "body": "Try the ending you want to hear."
+      "body": "Try ending the four-chord loop on pad 1 and listen for the return to the starting chord."
     }
   ],
   "faq": [
     {
       "question": "How do I turn off camera access?",
-      "answer": "Stop the camera to release it. To make the browser ask again on a future visit, remove the site's camera permission in your browser settings."
+      "answer": "Choose Stop camera to release it. To have the browser ask again next time, remove the site’s camera permission in browser settings."
     },
     {
       "question": "Does my camera feed leave my device?",
-      "answer": "No. Local processing keeps the camera image, hand points, and synthesized sound on your device. The [privacy policy](/privacy/) explains how account data is handled separately."
+      "answer": "No. The camera image and hand landmarks are processed on your device. The [privacy policy](/privacy/) describes contact and account data separately."
     },
     {
       "question": "What gets sent when I export?",
-      "answer": "Only the selected note events are sent for encoding. The server checks your subscription before generating the files."
+      "answer": "An authorized export sends the note events for the clips you select, not your camera feed or synthesized audio. The server checks the session and plan before generating a download."
     }
   ],
   "schema": {
