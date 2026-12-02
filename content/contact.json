@@ -1,0 +1,37 @@
+{
+  "title": "Gesture Synth Contact",
+  "description": "Send the owner a message about playing chords, exporting MIDI, billing, or privacy.",
+  "h1": "Contact",
+  "heroText": "Gesture Synth is an independent site run by its owner. Write through the form on this page and leave an email for a reply; there is no guaranteed response time.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "message-details",
+      "title": "What to include",
+      "body": "Pick the details that fit your message. Leave out passwords, full card numbers and camera footage.",
+      "items": [
+        {
+          "title": "Playing or exporting",
+          "body": "For browser compatibility or an unexpected result, give your device and browser version, what you tried, and what happened instead of the chord or download you expected."
+        },
+        {
+          "title": "Feature requests",
+          "body": "Describe the musical task you’re trying to do and where you get stuck."
+        },
+        {
+          "title": "Billing",
+          "body": "Include the email used to subscribe. For a disputed charge or renewal, see [cancellation and refunds](/refunds/) for the details to send."
+        },
+        {
+          "title": "Privacy",
+          "body": "Say which information you want reviewed or deleted. See the [privacy policy](/privacy/) for how the site handles your message."
+        }
+      ]
+    },
+    {
+      "id": "support-scope",
+      "title": "Outside our support",
+      "body": "The owner cannot troubleshoot your music software or repair your camera."
+    }
+  ]
+}

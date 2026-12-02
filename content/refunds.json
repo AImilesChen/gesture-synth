@@ -1,0 +1,42 @@
+{
+  "title": "Gesture Synth Cancellation and Refunds",
+  "description": "Find out what to include when asking to cancel a subscription or requesting a refund for a charge.",
+  "h1": "Cancellation and Refunds",
+  "heroText": "Use the [contact form](/contact/) to request cancellation or a refund. Gesture Synth is an independent site run by its owner.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "cancellation",
+      "title": "Stop future renewals",
+      "body": "Cancellation is a request to stop future renewals. Include the email used to subscribe and the renewal date if you know it."
+    },
+    {
+      "id": "refund-request",
+      "title": "Request a refund",
+      "body": "A refund is a separate request about a charge already made. Include the charge date, amount and reason for the request; any refund rights you have under applicable law still apply."
+    },
+    {
+      "id": "billing-period",
+      "title": "Check your billing period",
+      "body": "If you are unsure whether you bought a monthly or yearly subscription, compare the [plan billing periods](/pricing/) with your receipt."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Gesture Synth",
+        "item": "https://site.example/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Cancellation and refunds",
+        "item": "https://site.example/refunds/"
+      }
+    ]
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "title": "Gesture Synth Terms of Use",
+  "description": "Read the rules for using the instrument, what paid exports contain, and where to find subscription terms.",
+  "h1": "Terms of Use",
+  "heroText": "Play chords for free. A paid subscription is for exporting the notes you play. Gesture Synth is an independent site run by its owner.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "acceptable-use",
+      "title": "Using the instrument",
+      "body": "Use the instrument lawfully. Do not interfere with its operation or bypass the checks that reserve paid exports for subscribers."
+    },
+    {
+      "id": "paid-export",
+      "title": "What you can export",
+      "body": "A MIDI file tells music software which notes to play and when. It contains no recording of the instrument’s audio output and is not a lossless audio file."
+    },
+    {
+      "id": "billing",
+      "title": "Subscription terms",
+      "body": "Review the billing period and export limits on the [pricing page](/pricing/) before subscribing. See [cancellation and refunds](/refunds/) for billing requests and the [privacy policy](/privacy/) for camera permissions and messages."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Gesture Synth",
+        "item": "https://site.example/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Terms of use",
+        "item": "https://site.example/terms/"
+      }
+    ]
+  }
+}

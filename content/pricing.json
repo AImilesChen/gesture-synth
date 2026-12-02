@@ -1,0 +1,137 @@
+{
+  "title": "Gesture Synth Pricing",
+  "description": "Compare free play and Pro production exports. See monthly and yearly billing, export allowances, and how to cancel.",
+  "h1": "Gesture Synth pricing",
+  "heroText": "Choose Free to practice a phrase or Pro to bring your playing into a music project.",
+  "ctas": [
+    {
+      "label": "Play free",
+      "href": "/",
+      "primary": false,
+      "product": "free"
+    },
+    {
+      "label": "Get Pro monthly",
+      "href": "/pricing/",
+      "primary": true,
+      "action": "checkout",
+      "product": "pro"
+    },
+    {
+      "label": "Get Pro yearly",
+      "href": "/pricing/",
+      "primary": false,
+      "action": "checkout",
+      "product": "pro-annual"
+    }
+  ],
+  "sections": [
+    {
+      "id": "plans",
+      "title": "Plans",
+      "body": "Secure checkout. Cancel anytime.",
+      "items": [
+        {
+          "title": "Free",
+          "body": "$0. Play a full chord progression, practice without signing in, and use hand, touch, or keyboard input."
+        },
+        {
+          "title": "Pro",
+          "body": "$9 a month. Edit your performance as MIDI in a music editor. Export several selected clips together. 20 export batches per month, up to 5 clips per batch and 120 seconds per clip."
+        },
+        {
+          "title": "Pro",
+          "body": "$7.50/month equivalent. Save 17%. Billed $90 yearly, starting today. Edit your performance as MIDI, export multiple clips together, and get 20 export batches per month, up to 5 clips per batch and 120 seconds per clip."
+        }
+      ]
+    },
+    {
+      "id": "comparison",
+      "title": "Compare export options",
+      "body": "Compare what you can take into your editor.",
+      "table": {
+        "caption": "Free and Pro",
+        "columns": [
+          "Output",
+          "Free",
+          "Pro"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "One selected clip",
+              "No export",
+              "MIDI file"
+            ],
+            "recordKey": "one-selected-clip",
+            "observedAt": "2026-12-02T11:58:51.207Z"
+          },
+          {
+            "cells": [
+              "Multiple selected clips",
+              "No export",
+              "ZIP of MIDI files"
+            ],
+            "recordKey": "multiple-selected-clips",
+            "observedAt": "2026-12-02T11:58:51.207Z"
+          },
+          {
+            "cells": [
+              "Delivery allowance",
+              "Not included",
+              "Monthly batch allowance"
+            ],
+            "recordKey": "delivery-allowance",
+            "observedAt": "2026-12-02T11:58:51.207Z"
+          }
+        ],
+        "lastCheckedAt": "2026-12-02T11:58:51.207Z"
+      }
+    },
+    {
+      "id": "faq",
+      "title": "Billing questions",
+      "body": "Gesture Synth is an independent site run by its owner."
+    }
+  ],
+  "faq": [
+    {
+      "question": "When does my subscription renew?",
+      "answer": "Pro renews at the end of the billing period you choose unless you cancel. Checkout shows any applicable taxes and the total before you pay. See the [subscription terms](/terms/)."
+    },
+    {
+      "question": "When is an export counted?",
+      "answer": "A successful delivery counts as one batch. Failed exports and retries of the same delivery do not cost another batch. The allowance resets monthly from your subscription start date, including on yearly billing."
+    },
+    {
+      "question": "How do I stop renewal?",
+      "answer": "Cancel in billing management before your next billing date to stop the next charge. You keep access through the period you paid for and can keep any files you’ve already downloaded."
+    },
+    {
+      "question": "How do I request a refund?",
+      "answer": "Follow the steps in the [cancellation and refund policy](/refunds/). Canceling a renewal does not itself request a refund. Your statutory rights still apply."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Gesture Synth",
+            "item": "https://site.example/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Pricing",
+            "item": "https://site.example/pricing/"
+          }
+        ]
+      }
+    ]
+  }
+}

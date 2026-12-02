@@ -1,0 +1,155 @@
+{
+  "title": "Gesture Synth — Play Chords Free in Your Browser",
+  "description": "Play chords free with Gesture Synth. Use one hand and a webcam, or try the same chords with a mouse, touchscreen, or keyboard.",
+  "h1": "Gesture Synth: Play Chords by Hand",
+  "heroText": "Gesture Synth is a free browser instrument for playing chords. Try it without an account.",
+  "ctas": [
+    {
+      "label": "Play chords",
+      "href": "/#instrument",
+      "primary": true
+    },
+    {
+      "label": "Play again",
+      "href": "/#instrument",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "instrument",
+      "title": "Play without a camera",
+      "body": "Use a mouse, touchscreen, or keyboard to hear the instrument before deciding whether to turn on your webcam.",
+      "items": [
+        {
+          "title": "Pointer or touch",
+          "body": "Press a chord area to sound it, then lift your finger or release the mouse button. Try the area next to it to hear how the notes change."
+        },
+        {
+          "title": "Keyboard",
+          "body": "Use the key shown for a chord area. Hold it down to sustain the chord, then lift your finger. You can keep your eyes on the chord names while your fingers find the keys."
+        },
+        {
+          "title": "Same chord map",
+          "body": "The camera and camera-free inputs use the same mapped chords. If you find a pair you like on the keyboard, remember their positions so you can find the pair by hand later."
+        }
+      ]
+    },
+    {
+      "id": "gestures",
+      "title": "Play with one hand",
+      "body": "The pinch gesture controls when a chord sounds. Your sideways hand position controls which chord you hear.",
+      "items": [
+        {
+          "title": "Get your hand in view",
+          "body": "Bring one hand into the frame with your thumb and index finger apart. Keep the fingertips visible and check that the instrument detects your hand before you make the first sound."
+        },
+        {
+          "title": "Sound the chord",
+          "body": "Bring your thumb and index finger together and hold them there. The instrument plays the notes of the chord together, so you can listen to the whole harmony from a single movement."
+        },
+        {
+          "title": "Change or release",
+          "body": "Move sideways into a different chord area while still pinching to change the harmony. Open the pinch to release the chord. The chord also releases if your hand leaves the frame."
+        }
+      ]
+    },
+    {
+      "id": "first-phrase",
+      "title": "Play a short phrase",
+      "body": "Try this short exercise by ear. Use the chord areas you see rather than looking for a particular set of note names.",
+      "steps": [
+        {
+          "title": "Give two areas names",
+          "body": "Pick two neighboring areas. Call them A and B for this exercise. Those letters stand for places to play, not for the notes A and B."
+        },
+        {
+          "title": "Count four beats",
+          "body": "Play A for two counts, then B for one. Leave the fourth count silent. Count out loud if it helps you give the silence its full beat instead of rushing past it."
+        },
+        {
+          "title": "Change the ending",
+          "body": "On your next pass, return to A on the fourth count. Listen for how the return changes the ending. Once you can choose either ending on purpose, try the same phrase at a slower pace."
+        }
+      ]
+    },
+    {
+      "id": "camera-and-compatibility",
+      "title": "Camera and sound setup",
+      "body": "Browser compatibility matters most for camera play. A working webcam and a browser that supports camera access on a secure page are needed for hand tracking.",
+      "items": [
+        {
+          "title": "Allow video first",
+          "body": "The browser asks for camera permission when you start the camera. There is no microphone request. See [MDN’s camera access guide](https://developer.mozilla.org/en-US/docs/Web/API/MediaDevices/getUserMedia) for how browser permission works."
+        },
+        {
+          "title": "If permission was blocked",
+          "body": "Open the browser’s site settings and allow camera access for this site before trying again. If the camera still won’t open, check that it is connected and not busy in another app."
+        },
+        {
+          "title": "If tracking drops",
+          "body": "Light your hand from the front and move it away from the edge of the frame. If your fingertips overlap from the camera’s angle, turn your hand slightly so the camera can see both."
+        },
+        {
+          "title": "If you hear nothing",
+          "body": "Check whether the tab is muted and whether your device is sending audio output to the speakers or headphones you expect. A connected headset can be the active output even when you aren't wearing it."
+        }
+      ]
+    },
+    {
+      "id": "export",
+      "title": "Edit the notes later",
+      "body": "MIDI export is paid. Use it when you want to change the notes or assign a different instrument in your music editor after playing.",
+      "items": [
+        {
+          "title": "One clip or several",
+          "body": "A single selected clip downloads as a MIDI file. For several clips you get a ZIP of MIDI files. Unzip it before importing the individual clips into your editor."
+        },
+        {
+          "title": "Notes, not a recording",
+          "body": "MIDI tells a music editor what notes to play and when. It does not carry the browser instrument’s sound, so pick a sound in your editor if the imported notes are silent."
+        },
+        {
+          "title": "Before you subscribe",
+          "body": "See [export plans and limits](/pricing/), the [terms of use](/terms/), and the [cancellation and refund policy](/refunds/). Gesture Synth is an independent site run by its owner."
+        }
+      ]
+    },
+    {
+      "id": "closing",
+      "title": "Play your next phrase",
+      "body": "Try the ending you want to hear."
+    }
+  ],
+  "faq": [
+    {
+      "question": "How do I turn off camera access?",
+      "answer": "Stop the camera to release it. To make the browser ask again on a future visit, remove the site's camera permission in your browser settings."
+    },
+    {
+      "question": "Does my camera feed leave my device?",
+      "answer": "No. Local processing keeps the camera image, hand points, and synthesized sound on your device. The [privacy policy](/privacy/) explains how account data is handled separately."
+    },
+    {
+      "question": "What gets sent when I export?",
+      "answer": "Only the selected note events are sent for encoding. The server checks your subscription before generating the files."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "Gesture Synth",
+        "url": "https://site.example/",
+        "applicationCategory": "MultimediaApplication",
+        "operatingSystem": "Web browser",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        }
+      }
+    ]
+  }
+}

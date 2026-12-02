@@ -1,0 +1,137 @@
+{
+  "version": 1,
+  "updatedAt": "2026-12-02T14:30:42.132Z",
+  "assets": {
+    "/images/hand-practice.png": {
+      "path": "/images/hand-practice.png",
+      "width": 1880,
+      "height": 1255,
+      "orientation": "landscape",
+      "dominantColors": [
+        "#b54745",
+        "#170c08",
+        "#8a665c",
+        "#6c3418",
+        "#974728"
+      ],
+      "contentDescription": "Two hands play a red electronic keyboard, with another keyboard blurred in the background.",
+      "subjectTags": [
+        "hands",
+        "keyboard",
+        "music",
+        "close-up"
+      ],
+      "composition": "isolated-subject",
+      "textDensity": "some",
+      "qualityScore": 91,
+      "suitableRoles": [
+        "hero-subject",
+        "section-media",
+        "gallery-media"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-12-02T14:30:42.132Z",
+      "sourceEtag": "49b6f9838221c0fce914b07d6eb74855"
+    },
+    "/images/notes-editor.png": {
+      "path": "/images/notes-editor.png",
+      "width": 867,
+      "height": 1300,
+      "orientation": "portrait",
+      "dominantColors": [
+        "#040505",
+        "#173846",
+        "#326478",
+        "#171815",
+        "#092835"
+      ],
+      "contentDescription": "A person uses a laptop displaying audio software in a dim, blue-lit studio with monitors and acoustic foam.",
+      "subjectTags": [
+        "studio",
+        "laptop",
+        "audio software",
+        "music production",
+        "blue lighting"
+      ],
+      "composition": "full-scene",
+      "textDensity": "some",
+      "qualityScore": 76,
+      "suitableRoles": [
+        "atmospheric-background",
+        "section-media",
+        "gallery-media"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-12-02T14:30:42.132Z",
+      "sourceEtag": "12146fb310cdfa964e927728db07dd3b"
+    },
+    "/images/pinch-practice.png": {
+      "path": "/images/pinch-practice.png",
+      "width": 867,
+      "height": 1300,
+      "orientation": "portrait",
+      "dominantColors": [
+        "#ddc9ba",
+        "#dabda8",
+        "#dbc2ae",
+        "#a77866",
+        "#dab299"
+      ],
+      "contentDescription": "A close-up shows fingers with dark nail polish pinching a fold of skin.",
+      "subjectTags": [
+        "fingers",
+        "pinching",
+        "skin",
+        "nail polish",
+        "close-up"
+      ],
+      "composition": "isolated-subject",
+      "textDensity": "none",
+      "qualityScore": 82,
+      "suitableRoles": [
+        "section-media",
+        "gallery-media"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-12-02T14:30:42.132Z",
+      "sourceEtag": "a15ad761fc59167dc375458d41065ca3"
+    },
+    "/images/rest-phrase.png": {
+      "path": "/images/rest-phrase.png",
+      "width": 867,
+      "height": 1300,
+      "orientation": "portrait",
+      "dominantColors": [
+        "#080a07",
+        "#191c17",
+        "#77756a",
+        "#a1a29b",
+        "#cca78e"
+      ],
+      "contentDescription": "A person in a light shirt holds one hand over the keys of a black electronic keyboard and rests the other on its control panel.",
+      "subjectTags": [
+        "hands",
+        "keyboard",
+        "music",
+        "close-up"
+      ],
+      "composition": "isolated-subject",
+      "textDensity": "some",
+      "qualityScore": 87,
+      "suitableRoles": [
+        "section-media",
+        "gallery-media"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-12-02T14:30:42.132Z",
+      "sourceEtag": "4960cf4040d1d281aed32908e2baceaa"
+    }
+  },
+  "vision": {
+    "lastVlmSuccessAt": "2026-12-02T14:30:42.132Z"
+  }
+}
