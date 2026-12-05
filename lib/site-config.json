@@ -525,7 +525,7 @@
             },
             {
               "do": "click",
-              "target": "[data-pad=2]"
+              "target": "[data-pad=\"2\"]"
             },
             {
               "do": "assert-text",
