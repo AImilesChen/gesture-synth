@@ -69,7 +69,7 @@
         },
         {
           "title": "Listen back to a take",
-          "body": "Choose Record take, play the phrase, then stop. A take lasts up to two minutes and contains note events, not microphone audio or video. Choose the clip to play it back, pause it or seek within it."
+          "body": "Choose Start recording, play the phrase, then choose Stop recording. A take lasts up to two minutes and contains note events, not microphone audio or video. The new clip is selected automatically. Choose Play clip to listen, Pause clip to pause, or adjust Clip position to seek."
         }
       ]
     },

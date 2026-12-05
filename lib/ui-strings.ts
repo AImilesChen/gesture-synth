@@ -26,7 +26,7 @@ const primary = {
   instrument: 'Instrument', manual: 'Play without a camera', manualHint: 'Hold a pad or its key. Release to stop.',
   gesture: 'Play with one hand', gestureHint: 'Pinch to play, slide sideways to change chords, and open to stop.',
   startCamera: 'Start camera', retryCamera: 'Retry camera', stopCamera: 'Stop camera', pads: 'Chord pads', padKey: 'Key {key}',
-  recordTake: 'Record clip', stopTake: 'Stop recording', recordingTime: 'Recording: {time}',
+  recordTake: 'Start recording', stopTake: 'Stop recording', recordingTime: 'Recording: {time}',
   listenTake: 'Play clip', pauseTake: 'Pause clip', clipPosition: 'Clip position',
   clipChoice: 'Recording', clipName: 'Clip {number}', noNotes: 'No notes recorded. Play a chord while recording.',
   midiExport: 'Export MIDI', replayUnavailable: 'Clip playback is unavailable. Try playing it again.',

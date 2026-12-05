@@ -128,7 +128,9 @@ export default function Instrument({ t, exportPage = false, exportEnabled = fals
   },[]);
   const bank = chords(key), running = ['requesting','initializing','ready'].includes(camera);
   const output = (label: string, held: boolean) => formatMessage(held ? t.sounding : t.released,{chord:label});
-  const cameraState = camera !== 'ready' ? camera : voice?.owner === 'camera' ? 'sounding' : hand === null ? (handWasSeen.current ? 'tracking-lost' : 'no-hand') : cameraRelease && !pinch ? 'released' : 'recognized';
+  const cameraVoice = voice?.owner === 'camera' ? voice : null;
+  const cameraState = camera !== 'ready' ? camera : cameraVoice ? 'sounding' : hand === null ? (handWasSeen.current ? 'tracking-lost' : 'ready') : cameraRelease && !pinch ? 'released' : 'recognized';
+  const cameraNote = cameraVoice ? output(cameraVoice.label,true) : cameraState === 'released' ? output(cameraRelease,false) : '';
   const cameraStatus = camera === 'ready' ? hand === null ? (handWasSeen.current ? t.handLost : t.noHand) : pinch ? t.pinched : t.openHand : camera === 'off' ? t.cameraOff : t[camera];
   return <section id="instrument" className="stage" aria-label={t.instrument} data-tool-id="manual-play" data-capability="manual-play" data-operation="manual-play">
     <div className="head" data-tool-id="camera-play" data-capability="camera-play" data-operation="camera-play">
@@ -148,7 +150,7 @@ export default function Instrument({ t, exportPage = false, exportEnabled = fals
       {label}<span>{formatMessage(t.padKey,{key:lane+1})}</span></button>)}</div>
     <div className="feedback">
       <p role="status" data-tool-output data-state={voice ? 'sounding' : released ? 'released' : 'ready'}>{voice ? output(voice.label,true) : released ? output(released,false) : t.ready}</p>
-      <p role="status" data-camera-status data-camera-output data-state={cameraState} data-chord={voice?.owner === 'camera' ? voice.label : cameraState === 'released' ? cameraRelease : undefined}>{cameraStatus}{cameraState === 'released' && ` · ${output(cameraRelease,false)}`}</p>
+      <p role="status" data-camera-status data-camera-output data-state={cameraState} data-chord={voice?.owner === 'camera' ? voice.label : cameraState === 'released' ? cameraRelease : undefined}>{cameraStatus}{cameraNote && ` · ${cameraNote}`}</p>
       {camera === 'initializing' && <div><progress aria-label={t.progress}/><p>{t.cameraLoadingHint}</p></div>}
       {audioError && <p role="status">{t.audioError}</p>}
       {step !== null && <p role="status">{formatMessage(t.goal,{current:bank[phrase[step]].label,next:bank[phrase[(step+1)%phrase.length]].label})}</p>}
