@@ -27,7 +27,7 @@
         },
         {
           "title": "Pro",
-          "body": "$7.50/month equivalent. Save 17%. Billed $90 yearly. Edit your performance in a music editor. The export allowance is the same as on monthly billing."
+          "body": "$7.50/month equivalent. Save 17%. Billed $90 yearly. The export allowance is the same as on monthly billing."
         }
       ]
     },
@@ -70,8 +70,7 @@
             "recordKey": "delivery-allowance",
             "observedAt": "2026-12-02T11:58:51.207Z"
           }
-        ],
-        "lastCheckedAt": "2026-12-02T11:58:51.207Z"
+        ]
       }
     },
     {
