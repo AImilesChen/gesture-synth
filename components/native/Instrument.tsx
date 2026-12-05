@@ -20,7 +20,7 @@ export default function Instrument({ t, exportPage = false, exportEnabled = fals
   const ctx = useRef<InstrumentAudio|null>(null), current = useRef<Voice|null>(null);
   const attempt = useRef(0), cameraStop = useRef<(() => void)|null>(null), video = useRef<HTMLVideoElement>(null);
   const state = useRef({key,tone,step});
-  const handLane = useRef<number|null>(null), handPinch = useRef(false), practiceLatch = useRef(false);
+  const handWasSeen = useRef(false), handLane = useRef<number|null>(null), practiceLatch = useRef(false);
   const take = useRef<ClipSession|null>(null);
   const haltPreview = useRef<(() => void)|null>(null);
   const [recording,setRecording] = useState(false), [seconds,setSeconds] = useState(0);
@@ -83,7 +83,7 @@ export default function Instrument({ t, exportPage = false, exportEnabled = fals
   function stopCamera() {
     cameraStop.current?.(); cameraStop.current = null;
     release('camera'); setCamera('off'); setHand(null); setPinch(false); setCameraRelease('');
-    handLane.current = null; handPinch.current = false; practiceLatch.current = false;
+    handLane.current = null; handWasSeen.current = false; practiceLatch.current = false;
   }
   function toggleCamera() {
     if (cameraStop.current) { stopCamera(); return; }
@@ -92,7 +92,8 @@ export default function Instrument({ t, exportPage = false, exportEnabled = fals
     if (!video.current) return;
     cameraStop.current = openHandInput(video.current,(lane,closed) => {
       if (lane !== handLane.current || !closed) practiceLatch.current = false;
-      handLane.current = lane; handPinch.current = closed;
+      handLane.current = lane;
+      if (lane !== null) handWasSeen.current = true;
       setHand(lane); setPinch(closed);
       if (lane !== null && closed) play(lane,'camera');
       else release('camera');
@@ -100,7 +101,7 @@ export default function Instrument({ t, exportPage = false, exportEnabled = fals
       setCamera(next);
       if (next === 'denied' || next === 'unavailable' || next === 'lost') {
         cameraStop.current = null; release('camera'); setHand(null); setPinch(false);
-        handLane.current = null; handPinch.current = false;
+        handLane.current = null; handWasSeen.current = false;
       }
     });
   }
@@ -127,17 +128,18 @@ export default function Instrument({ t, exportPage = false, exportEnabled = fals
   },[]);
   const bank = chords(key), running = ['requesting','initializing','ready'].includes(camera);
   const output = (label: string, held: boolean) => formatMessage(held ? t.sounding : t.released,{chord:label});
-  const cameraStatus = camera === 'off' ? t.cameraOff : camera === 'ready' ? hand === null ? t.noHand : pinch ? t.pinched : t.openHand : t[camera];
+  const cameraState = camera !== 'ready' ? camera : voice?.owner === 'camera' ? 'sounding' : hand === null ? (handWasSeen.current ? 'tracking-lost' : 'no-hand') : cameraRelease && !pinch ? 'released' : 'recognized';
+  const cameraStatus = camera === 'ready' ? hand === null ? (handWasSeen.current ? t.handLost : t.noHand) : pinch ? t.pinched : t.openHand : camera === 'off' ? t.cameraOff : t[camera];
   return <section id="instrument" className="stage" aria-label={t.instrument} data-tool-id="manual-play" data-capability="manual-play" data-operation="manual-play">
     <div className="head" data-tool-id="camera-play" data-capability="camera-play" data-operation="camera-play">
       <div><h2>{running ? t.gesture : t.manual}</h2><p>{running ? t.gestureHint : t.manualHint}</p></div>
-      <button type="button" className="camera" data-tool-primary onClick={toggleCamera}>{running ? t.stopCamera : t.startCamera}</button>
+      <button type="button" className="camera" data-tool-primary onClick={toggleCamera}>{running ? t.stopCamera : camera === 'off' ? t.startCamera : t.retryCamera}</button>
     </div>
     <div className="camera-preview" hidden={camera !== 'ready'}>
       <video ref={video} muted playsInline aria-label={t.cameraPreview}/>
       <div className="camera-lanes" aria-hidden="true">{bank.map(({label},lane) => <span key={label} data-current={hand === lane}>{label}</span>)}</div>
     </div>
-    <div className="pads" role="group" aria-label={t.pads}>{bank.map(({label},lane) => <button type="button" className="pad" key={lane} data-pad={lane+1} aria-pressed={voice?.lane === lane} data-target={step !== null && phrase[step] === lane}
+    <div className="pads" role="group" aria-label={t.pads}>{bank.map(({label},lane) => <button type="button" className="pad" key={lane} data-pad={lane+1} data-sounding={voice?.lane === lane} data-target={step !== null && phrase[step] === lane}
       onPointerDown={e => { if (e.button === 0) { e.currentTarget.setPointerCapture(e.pointerId); play(lane,`pointer-${e.pointerId}`); } }}
       onPointerUp={e => release(`pointer-${e.pointerId}`)} onPointerCancel={e => release(`pointer-${e.pointerId}`)} onLostPointerCapture={e => release(`pointer-${e.pointerId}`)}
       onKeyDown={e => { if (!e.repeat && (e.key === ' ' || e.key === 'Enter')) { e.preventDefault(); play(lane,`pad-${lane}`); } }}
@@ -146,8 +148,7 @@ export default function Instrument({ t, exportPage = false, exportEnabled = fals
       {label}<span>{formatMessage(t.padKey,{key:lane+1})}</span></button>)}</div>
     <div className="feedback">
       <p role="status" data-tool-output data-state={voice ? 'sounding' : released ? 'released' : 'ready'}>{voice ? output(voice.label,true) : released ? output(released,false) : t.ready}</p>
-      <p role="status" data-camera-status>{cameraStatus}</p>
-      <p data-camera-output data-state={voice?.owner === 'camera' ? 'sounding' : cameraRelease ? 'released' : camera} data-chord={voice?.owner === 'camera' ? voice.label : cameraRelease} hidden={!running || (!cameraRelease && voice?.owner !== 'camera')}>{voice?.owner === 'camera' ? output(voice.label,true) : cameraRelease ? output(cameraRelease,false) : cameraStatus}</p>
+      <p role="status" data-camera-status data-camera-output data-state={cameraState} data-chord={voice?.owner === 'camera' ? voice.label : cameraState === 'released' ? cameraRelease : undefined}>{cameraStatus}{cameraState === 'released' && ` · ${output(cameraRelease,false)}`}</p>
       {camera === 'initializing' && <div><progress aria-label={t.progress}/><p>{t.cameraLoadingHint}</p></div>}
       {audioError && <p role="status">{t.audioError}</p>}
       {step !== null && <p role="status">{formatMessage(t.goal,{current:bank[phrase[step]].label,next:bank[phrase[(step+1)%phrase.length]].label})}</p>}
@@ -163,6 +164,6 @@ export default function Instrument({ t, exportPage = false, exportEnabled = fals
     </div>
     {empty && <p role="status">{t.noNotes}</p>}
     {clips.length > 0 && !recording && <ClipPlayer key={clips.at(-1)?.id} t={t} clips={clips} stop={haltPreview} release={release} />}
-    {!recording && (exportPage || clips.length > 0) && <ClipExport t={t} clips={clips} alwaysOpen={exportPage} enabled={exportEnabled}/> }
+    <ClipExport t={t} clips={clips} alwaysOpen={exportPage} enabled={exportEnabled && !recording}/>
   </section>;
 }

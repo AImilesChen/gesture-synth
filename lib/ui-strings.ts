@@ -25,7 +25,7 @@ const primary = {
   skip: 'Skip to content', mainNav: 'Main navigation', signIn: 'Sign in', shipsite: 'Built with ShipSite',
   instrument: 'Instrument', manual: 'Play without a camera', manualHint: 'Hold a pad or its key. Release to stop.',
   gesture: 'Play with one hand', gestureHint: 'Pinch to play, slide sideways to change chords, and open to stop.',
-  startCamera: 'Start camera', stopCamera: 'Stop camera', pads: 'Chord pads', padKey: 'Key {key}',
+  startCamera: 'Start camera', retryCamera: 'Retry camera', stopCamera: 'Stop camera', pads: 'Chord pads', padKey: 'Key {key}',
   recordTake: 'Record clip', stopTake: 'Stop recording', recordingTime: 'Recording: {time}',
   listenTake: 'Play clip', pauseTake: 'Pause clip', clipPosition: 'Clip position',
   clipChoice: 'Recording', clipName: 'Clip {number}', noNotes: 'No notes recorded. Play a chord while recording.',
@@ -42,7 +42,7 @@ const primary = {
   backToPlay: 'Play Gesture Synth', returnToStage: 'Record and play clips', relatedPolicies: 'Related policies',
   cameraOff: 'Camera off', ready: 'Ready to play', sounding: 'Sounding: {chord}', released: 'Released: {chord}',
   requesting: 'Waiting for camera permission', initializing: 'Loading hand tracking on this device', progress: 'Hand tracking setup',
-  noHand: 'No hand found. Hold one hand low in the frame.', openHand: 'Hand found · Pinch to play', pinched: 'Pinched · Slide sideways to change chords',
+  noHand: 'No hand found. Keep your elbow low and bring one hand into the frame.', handLost: 'Hand tracking lost. Bring your hand back into view.', openHand: 'Hand found · Pinch to play', pinched: 'Pinched · Slide sideways to change chords',
   denied: 'Camera permission denied. Allow access in site settings and retry, or keep playing the pads.',
   unavailable: 'Camera unavailable. Check that it is connected and not being used elsewhere, then retry or keep playing the pads.',
   lost: 'Tracking stopped. Restart the camera or keep playing the pads.',
@@ -52,7 +52,7 @@ const primary = {
   options: 'More options', key: 'Key', tone: 'Sound', soft: 'Soft', reed: 'Reed', bright: 'Bright',
   record: 'Start recording', stopRecord: 'Stop recording', recording: 'Recording · {time}', noClip: 'No notes recorded. Hold a pad while recording.',
   clip: 'Clip {number}', play: 'Play clip', pause: 'Pause clip', seek: 'Clip position', clips: 'Recorded clips',
-  frequentlyAsked: 'Frequently asked questions', cameraPreview: 'Live camera preview', cameraLoadingHint: 'Hand tracking downloads about 17 MB on first use.'
+  frequentlyAsked: 'Frequently asked questions', cameraPreview: 'Live camera preview', cameraLoadingHint: 'First use downloads about 17 MB. Video and hand tracking stay on this device; the microphone is not used.'
 } satisfies Record<string, string>;
 
 export type UiStringKey = keyof typeof primary;

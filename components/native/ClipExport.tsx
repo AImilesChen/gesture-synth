@@ -62,7 +62,7 @@ export default function ClipExport({t, clips, alwaysOpen, enabled = false}: Prop
   }
   return <details className="clip-export" id="clip-export" data-tool-id="paid-export" data-capability="paid-export" data-operation="paid-export" open={alwaysOpen || undefined}>
     <summary>{t.clipExport}</summary>
-    {!enabled ? <p>{t.clipExportSoon}</p> : <>
+    {!enabled && <p>{t.clipExportSoon}</p>}
       {clips.length ? <fieldset disabled={busy}><legend>{t.selectClips}</legend>
         <div className="clip-options">{clips.map((clip, index) => <label key={clip.id}>
           <input type="checkbox" data-select-clip checked={selected.includes(clip.id)} disabled={chosen.length >= 5 && !selected.includes(clip.id)} onChange={event => setSelected(event.target.checked ? [...selected, clip.id] : selected.filter(id => id !== clip.id))}/>
@@ -70,10 +70,9 @@ export default function ClipExport({t, clips, alwaysOpen, enabled = false}: Prop
         </label>)}</div>
       </fieldset> : <p>{t.clipExportEmpty}</p>}
       <label className="receipt-input">{t.clipReceipt}<input name="receipt" data-tool-input="receipt" type="file" accept="application/json,.json" disabled={busy} onChange={event => setReceipt(event.target.files?.[0])}/></label>
-      <p>{t.clipReceiptHelp}</p>
-      <button className="button primary" type="button" aria-disabled={!chosen.length || busy} onClick={() => void download()}>{busy ? t.clipExportBusy : t.downloadSelected}</button>
+      {enabled && <p>{t.clipReceiptHelp}</p>}
+      <button className="button primary" type="button" aria-disabled={!enabled || !chosen.length || busy} onClick={() => void download()}>{busy ? t.clipExportBusy : t.downloadSelected}</button>
       <p>{t.clipExportPrivacy}</p>
       <p role="status" data-tool-output>{status}</p>
-    </>}
   </details>;
 }

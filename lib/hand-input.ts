@@ -18,6 +18,9 @@ export function openHandInput(video: HTMLVideoElement, update: Update, status: (
   function fail(state: HandState) { if (!cancelled) { stop(); status(state); } }
   void (async () => {
     status('requesting');
+    // Let the caller retain the stop handle even when mediaDevices is absent.
+    await Promise.resolve();
+    if (cancelled) return;
     try {
       stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'user', width: { ideal: 640 }, height: { ideal: 480 } }, audio: false });
       if (cancelled) { stream.getTracks().forEach(track => track.stop()); return; }
