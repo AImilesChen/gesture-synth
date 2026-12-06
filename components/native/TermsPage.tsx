@@ -17,6 +17,7 @@ export default function TermsPage({config, content}: NativeRouteProps) {
         <h2>{section.title}</h2>
         <p><Inline text={section.body}/></p>
       </section>)}
+        {config.contactEmail ? <p>Contact: <a href={`mailto:${config.contactEmail}`}>{config.contactEmail}</a></p> : null}
         <p><a href="#instrument">{t.returnToStage}</a></p>
         <p><a href="/">{t.backToPlay}</a></p>
       </div>

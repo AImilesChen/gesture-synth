@@ -116,9 +116,19 @@ export function cacheControlFor(pathname, status) {
 
 export default {
   async fetch(request, env) {
+    const url = new URL(request.url);
+    if (env.SHIPSITE_ENVIRONMENT === "production" && url.hostname.endsWith(".workers.dev") && env.NEXT_PUBLIC_SITE_URL) {
+      const site = new URL(env.NEXT_PUBLIC_SITE_URL);
+      if (site.protocol === "https:" && site.hostname !== url.hostname) {
+        // Set the path and query on the configured origin; a path beginning
+        // with // must not be interpreted as a different hostname.
+        site.pathname = url.pathname;
+        site.search = url.search;
+        return Response.redirect(site.href, 301);
+      }
+    }
     const secureUrl = httpsRedirectFor(request.url);
     if (secureUrl) return new Response(null, { status: httpsRedirectStatus(request.method), headers: { Location: secureUrl, "Cache-Control": "public, max-age=3600" } });
-    const url = new URL(request.url);
     const response = url.pathname === "/api/_site/contact"
       ? request.method === "POST"
         ? await storeContact(request, env, url)

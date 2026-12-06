@@ -7,6 +7,7 @@ export default function PrivacyPage({ config, content }: NativeRouteProps) {
     <header className="policy-intro"><h1>{content.h1}</h1><p className="lead"><Inline text={content.heroText}/></p></header>
     <div className="privacy-index"><nav aria-label={content.h1}>{content.sections.map(section => <a href={`#${section.id}`} key={section.id}>{section.title}</a>)}</nav>
     <article>{content.sections.map(section => <section className="policy-section" id={section.id} key={section.id}><h2>{section.title}</h2><p><Inline text={section.body}/></p></section>)}</article></div>
+    {config.contactEmail ? <p>Contact: <a href={`mailto:${config.contactEmail}`}>{config.contactEmail}</a></p> : null}
     <a className="quiet" href="/">{config.brandName}</a>
   </main><SiteFooter config={config}/></>;
 }
