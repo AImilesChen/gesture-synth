@@ -1,0 +1,24 @@
+{
+  "title": "Gesture Synth Refund Request Help",
+  "description": "Find what you need before sending a question about a subscription charge.",
+  "h1": "Refund Request Help",
+  "heroText": "Gesture Synth is an independent site run by its owner. Before requesting a refund, check the [Cancellation and Refunds policy](/refunds/).",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "find-receipt",
+      "title": "Find the right charge",
+      "body": "Look for the receipt that matches the charge in question, especially if you have more than one email address or see several renewals on your statement."
+    },
+    {
+      "id": "follow-up",
+      "title": "Follow up on a request",
+      "body": "If you have already received a reply about the same charge, reply in that thread so the earlier details stay together. For a new request, use the [contact form](/contact/)."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "url": "https://gesturesynthonline.com/refund/"
+  }
+}

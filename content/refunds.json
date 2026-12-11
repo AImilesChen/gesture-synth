@@ -1,25 +1,47 @@
 {
-  "title": "Refund Policy — Gesture Synth",
-  "description": "Refund Policy for Gesture Synth: data practices, commitments, and how to reach the operator.",
-  "h1": "Refund Policy",
-  "heroText": "This page states the refund policy for Gesture Synth. Practices change only after this page is updated.",
+  "title": "Gesture Synth Cancellation and Refunds",
+  "description": "Find out what happens when you cancel, when a charge qualifies for a refund and how to request one.",
+  "h1": "Cancellation and Refunds",
+  "heroText": "Gesture Synth is an independent site run by its owner. Cancelling stops renewal, and access continues until the end of the period you already paid for.",
   "ctas": [],
   "sections": [
     {
-      "id": "refund",
-      "title": "Refund",
-      "body": "Payments are taken by a hosted payment provider; this site never sees or stores your card details. Prices and any tax that applies are shown at checkout. A subscription is billed in advance for the period you choose and renews until you cancel. You can cancel at any time from your account: no further charge is made, and what you paid for stays available until the end of the period already paid. Refunds: within 14 days of a charge, if you have not used the paid allowance that charge covers, ask through the site's contact options for a full refund. A period or allowance already used is not refunded, except where the law requires it. If a fault of ours keeps a paid feature from working, ask for a refund in proportion. Nothing here limits the rights you have under the consumer law of where you live."
+      "id": "renewal",
+      "title": "Renewal and cancellation",
+      "body": "Subscriptions are billed in advance for the billing period you choose and renew unless you cancel through your account. See [Pricing](/pricing/) for plan availability."
     },
     {
-      "id": "non-affiliation",
-      "title": "Non-Affiliation",
-      "body": "This site is an independent, unofficial reference and is not affiliated with, sponsored by, or endorsed by any product or trademark holder it describes. All trademarks belong to their respective owners."
+      "id": "eligibility",
+      "title": "When refunds apply",
+      "body": "Ask within 14 days of a charge for a full refund if you have not used the paid allowance it covers. Used periods or allowances are not refundable unless the law requires it."
+    },
+    {
+      "id": "request",
+      "title": "Request a refund",
+      "body": "Use the [contact form](/contact/) and include the account email and charge date. If a fault on our side prevents you from using a paid feature, you can ask for a proportionate refund."
+    },
+    {
+      "id": "consumer-rights",
+      "title": "Your consumer rights",
+      "body": "Nothing in this policy limits the rights you have under applicable consumer law."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@type": "WebPage",
-    "name": "Refund Policy",
-    "dateModified": "2026-12-02"
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Gesture Synth",
+        "item": "https://gesturesynthonline.com/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Cancellation and Refunds",
+        "item": "https://gesturesynthonline.com/refunds/"
+      }
+    ]
   }
 }

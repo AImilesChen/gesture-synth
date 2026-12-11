@@ -1,55 +1,52 @@
 {
-  "title": "Terms of Service — Gesture Synth",
-  "description": "Terms of Service for Gesture Synth: data practices, commitments, and how to reach the operator.",
-  "h1": "Terms of Service",
-  "heroText": "This page states the terms of service for Gesture Synth. Practices change only after this page is updated.",
+  "title": "Gesture Synth Terms of Use",
+  "description": "Read the terms for playing, using what you create and accessing paid exports.",
+  "h1": "Terms of Use",
+  "heroText": "Gesture Synth is an independent site run by its owner. By using the site, you agree to these terms.",
   "ctas": [],
   "sections": [
     {
-      "id": "terms",
-      "title": "Terms",
-      "body": "By using Gesture Synth you agree to these terms. If you do not agree, please stop using the site. The basic tool is free to use; use beyond the free allowance needs an account, and the price, renewal, cancellation and refund of a paid plan are as stated on the pricing page and in the refund policy."
+      "id": "fair-use",
+      "title": "Use the site lawfully",
+      "body": "Use only material you have the right to use. Do not disrupt or overload the service, bypass access restrictions or use the site to infringe someone else's rights."
     },
     {
-      "id": "acceptable-use",
-      "title": "Acceptable Use",
-      "body": "Use the site lawfully. Only process files and content you have the right to use, do not use it to infringe anyone else's copyright or other rights, do not try to disrupt, overload or get around how the site works, and do not scrape it at volume with automated tools. Use that breaks these rules may be blocked."
+      "id": "your-work",
+      "title": "Your work stays yours",
+      "body": "You may use what you create for personal or commercial purposes. That does not give you permission to copy or resell the site itself."
     },
     {
-      "id": "your-content",
-      "title": "Your Content",
-      "body": "Files, text and settings you provide stay yours. The site uses them only to do the processing you asked for, and processing that runs in your browser does not send your content to the operator. You are responsible for the content you provide and for how you use the results."
+      "id": "paid-access",
+      "title": "Paid export access",
+      "body": "Paid exports require an account and an eligible plan; they deliver note data, not lossless audio. See [Pricing](/pricing/) for plan details and [Cancellation and Refunds](/refunds/) for billing terms."
     },
     {
-      "id": "intellectual-property",
-      "title": "Intellectual Property",
-      "body": "The site's text, design, code and images belong to the operator of Gesture Synth or its licensors. You may use the results you create with the site's tools for personal or commercial purposes; you may not copy or resell the site itself without permission."
+      "id": "service-limits",
+      "title": "Availability and liability",
+      "body": "The site is provided as is, without a guarantee of uninterrupted access; keep your own copies of work you need. To the extent permitted by law, the owner is not liable for indirect or consequential losses from using the site."
     },
     {
-      "id": "no-warranty",
-      "title": "No Warranty",
-      "body": "The site is provided “as is”, without warranties of any kind, express or implied, including accuracy of results, fitness for a particular purpose, or uninterrupted availability. Treat results as a starting point and check them before relying on them for anything important."
-    },
-    {
-      "id": "limitation-of-liability",
-      "title": "Limitation Of Liability",
-      "body": "To the extent the law allows, the operator is not liable for any indirect, incidental or consequential loss arising from using or being unable to use the site, including loss of data or files. Keep a copy of your original files."
-    },
-    {
-      "id": "changes-to-these-terms",
-      "title": "Changes To These Terms",
-      "body": "These terms may change as the site changes. The updated terms are published on this page and apply from then on; continuing to use the site after an update means you accept them."
-    },
-    {
-      "id": "non-affiliation",
-      "title": "Non-Affiliation",
-      "body": "This site is an independent, unofficial reference and is not affiliated with, sponsored by, or endorsed by any product or trademark holder it describes. All trademarks belong to their respective owners."
+      "id": "policy-details",
+      "title": "Data and affiliation",
+      "body": "See the [Privacy Policy](/privacy/) for how the site handles your information. Gesture Synth is not sponsored or endorsed by other products or trademark holders it discusses."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@type": "WebPage",
-    "name": "Terms of Service",
-    "dateModified": "2026-12-02"
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Gesture Synth",
+        "item": "https://gesturesynthonline.com/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Terms of Use",
+        "item": "https://gesturesynthonline.com/terms/"
+      }
+    ]
   }
 }

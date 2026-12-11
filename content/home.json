@@ -1,138 +1,118 @@
 {
   "title": "Gesture Synth — Play Chords Free in Your Browser",
-  "description": "Play chords free with Gesture Synth. Use one hand and a webcam, or try the same chords with a mouse, touchscreen, or keyboard.",
+  "description": "Play chords free with Gesture Synth. Use one hand and a webcam, or start with a keyboard, mouse, or touchscreen without signing in.",
   "h1": "Gesture Synth: Play Chords by Hand",
-  "heroText": "Gesture Synth is a free browser instrument for playing chords. Try it without an account.",
+  "heroText": "Gesture Synth is a free instrument you can play with one hand and a webcam. Start without an account, or without a camera: the same chords are available by keyboard, mouse, and touch.",
   "ctas": [
     {
       "label": "Play chords",
       "href": "/#instrument",
       "primary": true
-    },
-    {
-      "label": "Play again",
-      "href": "/#instrument",
-      "primary": false
     }
   ],
   "sections": [
     {
       "id": "instrument",
-      "title": "Play without a camera",
-      "body": "Start on the seven chord pads. In the default key of C, they run from C through Dm, Em, F, G, Am and Bdim. The row is the same whether you use your fingers, the keyboard or a webcam.",
+      "title": "Your first chord",
+      "body": "Choose any labeled chord and listen for the notes sounding together. With a key, mouse, or touchscreen, hold your input to sustain the chord and release it to stop.",
       "items": [
         {
-          "title": "Pointer or touch",
-          "body": "Press and hold a labelled pad to sustain a chord. Let go to release it. The stage names the chord that is sounding, so you can tell what you played without relying on the pad colour."
-        },
-        {
           "title": "Keyboard",
-          "body": "Hold a key from 1 through 7 to play its matching pad. Try 1, then 2: listen for the change from C major to D minor as you move one pad to the right."
+          "body": "Use the key shown beside a chord rather than guessing from the chord name. If your keystroke goes to the address bar or another field, focus the instrument and try again."
         },
         {
-          "title": "Change the sound",
-          "body": "Open Settings to choose from twelve keys and three tones: Soft, Reed and Bright. A new key changes the chords on the pads; a new tone changes how they sound, not which notes they play."
+          "title": "Mouse or touch",
+          "body": "Start in the middle of one chord area. For your first few changes, let go before pressing the next area so you can hear where one sound ends and the next begins."
+        },
+        {
+          "title": "Take your playing further",
+          "body": "See the [plans for MIDI export](/pricing/). Gesture Synth is an independent site run by its owner."
         }
       ]
     },
     {
       "id": "gestures",
-      "title": "Play with one hand",
-      "body": "Use a pinch to hold a chord and a short sideways movement to change it. Start with your elbow low; you do not need to raise your arm to play.",
-      "items": [
+      "title": "One hand, three moves",
+      "body": "Hand tracking uses the distance between your thumb and index finger to recognize a pinch gesture. Your sideways hand position determines which chord zone you play.",
+      "steps": [
         {
-          "title": "Get your hand in view",
-          "body": "Choose Start camera and grant browser permission. Keep your thumb and index finger apart until the stage reports that it can see your hand. The preview shows which chord area your hand is in."
+          "title": "Pinch to sound the chord",
+          "body": "Bring your thumb and index finger together while keeping the rest of your hand relaxed. Try it near the middle of a zone first, so a small movement to either side won't put you at the edge of another chord."
         },
         {
-          "title": "Sound the chord",
-          "body": "Pinch your thumb and index finger together. Hold the pinch to sustain the chord. Move slowly sideways while pinching to hear the next chord area."
+          "title": "Move to change chords",
+          "body": "Keep the pinch closed and slide sideways into the next zone. Think of the zones as neighboring keys: you move across them to change the harmony rather than squeezing harder to change the sound."
         },
         {
-          "title": "Release or change inputs",
-          "body": "Open your pinch to stop the chord. Leaving the frame also releases it. You can stop the camera and continue the same practice phrase on the pads without changing the key."
+          "title": "Open your fingers to stop",
+          "body": "Separate your thumb and finger when you want a rest. The chord also releases if your hand leaves the frame; you don't need a second hand or a separate gesture to stop it."
         }
       ]
     },
     {
       "id": "first-phrase",
-      "title": "Practice a four-chord phrase",
-      "body": "Choose Practice to loop the same four chord positions: 1, 5, 6 and 4. In C that is C, G, Am and F. The stage shows both the current target and the chord that follows it.",
+      "title": "Practice a short phrase",
+      "body": "Give yourself a simple goal: two deliberate chord changes and a clean stop. Start with neighboring zones so you can listen to the change instead of searching for the next chord.",
       "steps": [
         {
-          "title": "Play the current target",
-          "body": "Sound the named chord with a pad, a number key or a pinch. An incorrect chord still sounds, but the practice target stays in place until you play the correct one."
+          "title": "Count an even pulse",
+          "body": "Count four beats out loud at a comfortable pace. Start the first chord on one and give it two beats. Change on three and leave the counting pace alone, even if the change comes a little early or late."
         },
         {
-          "title": "Move to the next chord",
-          "body": "Follow the new target once it appears. There is no metronome to catch up with, so take time to hear the change before moving on."
+          "title": "Go back to the start",
+          "body": "On the next one, return to the first chord. Leave the final two beats silent. That gap makes it easier to hear whether you finished where you meant to or let the chord ring into the next count."
         },
         {
-          "title": "Listen back to a take",
-          "body": "Choose Record take, play the phrase, then stop. A take lasts up to two minutes and contains note events, not microphone audio or video. Choose the clip to play it back, pause it or seek within it."
+          "title": "Repeat with one change",
+          "body": "Once the short phrase feels steady, start in a different zone and keep the same rhythm. Listen to how the progression changes even though the beats and the ending stay put."
         }
       ]
     },
     {
       "id": "camera-and-compatibility",
-      "title": "Camera and sound setup",
-      "body": "Camera play needs a working webcam and a browser that supports video access from a secure page. The pads do not depend on either.",
+      "title": "Camera and sound",
+      "body": "Camera permission is for video only: no microphone is requested. Local processing keeps the webcam picture, hand tracking, and sound generation on your device. Read the [privacy policy](/privacy/) for account and payment data.",
       "items": [
         {
-          "title": "Allow video first",
-          "body": "Your browser asks for permission when you start the camera. There is no microphone request. See [MDN’s camera access guide](https://developer.mozilla.org/en-US/docs/Web/API/MediaDevices/getUserMedia) for how that permission works."
+          "title": "If the camera is blocked",
+          "body": "Check the site's camera permission in your browser and try again. Camera access requires a secure page and a supported browser; see the [camera access documentation](https://developer.mozilla.org/en-US/docs/Web/API/MediaDevices/getUserMedia)."
         },
         {
-          "title": "If permission was blocked",
-          "body": "Allow camera access in your browser’s site settings, then start it again. If permission is already allowed, check that the camera is connected and not in use by another app."
-        },
-        {
-          "title": "If tracking drops",
-          "body": "Light your hand from the front and bring it back from the edge of the frame. If the fingertips overlap from the camera’s angle, turn your hand slightly so both are visible."
+          "title": "If your hand drops out",
+          "body": "Use light from in front of you, not a bright window behind you. Keep your fingertips inside the picture during sideways moves, especially when playing near an outer zone."
         },
         {
           "title": "If you hear nothing",
-          "body": "Press a pad or start the camera to enable browser audio. If it is still silent, check whether the tab is muted or whether sound is going to headphones instead of speakers."
+          "body": "Start playing directly on the page first. Browsers can require an interaction before [web audio starts](https://developer.mozilla.org/en-US/docs/Web/API/Web_Audio_API/Best_practices). Then check the tab's mute setting and where your device sends audio output."
+        },
+        {
+          "title": "If the problem persists",
+          "body": "Use the [contact form](/contact/) and include your browser, device, and whether the problem occurs with camera play, keyboard play, or both. You don't need to attach a picture from your camera."
         }
       ]
     },
     {
-      "id": "export",
-      "title": "Keep the notes editable",
-      "body": "You can replay takes for free. MIDI download is separate from playback and cannot be purchased at the moment.",
-      "items": [
-        {
-          "title": "One clip or several",
-          "body": "The export format for one selected clip is a MIDI file. For several clips, it is a ZIP containing one MIDI file per clip. The [pricing page](/pricing/) lists the export limits and availability."
-        },
-        {
-          "title": "Notes, not the browser sound",
-          "body": "A MIDI file carries what you played and when, not the original synthesizer tone. Assign an instrument to the imported notes in your music editor to hear them."
-        },
-        {
-          "title": "Keep the tab open",
-          "body": "Takes stay in the current browser tab. There is no account library or public sharing link for your takes."
-        }
-      ]
-    },
-    {
-      "id": "closing",
+      "id": "play-again",
       "title": "Play your next phrase",
-      "body": "Try ending the four-chord loop on pad 1 and listen for the return to the starting chord."
+      "body": "Try the phrase again at your own pace."
     }
   ],
   "faq": [
     {
-      "question": "How do I turn off camera access?",
-      "answer": "Choose Stop camera to release it. To have the browser ask again next time, remove the site’s camera permission in browser settings."
+      "question": "What is a chord zone?",
+      "answer": "A chord zone is a region that stands for a group of notes you hear together. In this instrument, crossing a zone boundary can change the whole group, so a sideways move sounds like a chord change rather than a gradual bend in pitch."
     },
     {
-      "question": "Does my camera feed leave my device?",
-      "answer": "No. The camera image and hand landmarks are processed on your device. The [privacy policy](/privacy/) describes contact and account data separately."
+      "question": "Can I use either hand?",
+      "answer": "Yes. Try the hand that lets you keep your wrist relaxed and your fingertips in view. When you switch hands, start near the middle rather than reaching straight for a zone at the edge of the picture."
     },
     {
-      "question": "What gets sent when I export?",
-      "answer": "An authorized export sends the note events for the clips you select, not your camera feed or synthesized audio. The server checks the session and plan before generating a download."
+      "question": "Do I need to know chord names?",
+      "answer": "No. Use the labels as landmarks. Remember where you started and which neighboring chord you moved to; that is enough to find the same pair the next time you practice."
+    },
+    {
+      "question": "Should I use this for a live set?",
+      "answer": "Treat it as a practice instrument first. Before relying on any camera instrument in a performance, try it on the same device, under the same lighting, and with the same sound setup you plan to use. Review the [terms of use](/terms/) for the service's limits."
     }
   ],
   "schema": {
@@ -141,14 +121,51 @@
       {
         "@type": "SoftwareApplication",
         "name": "Gesture Synth",
-        "url": "https://site.example/",
+        "url": "https://gesturesynthonline.com/",
         "applicationCategory": "MultimediaApplication",
         "operatingSystem": "Web browser",
         "offers": {
           "@type": "Offer",
-          "price": "0",
+          "price": 0,
           "priceCurrency": "USD"
         }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What is a chord zone?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "A chord zone is a region that stands for a group of notes you hear together. In this instrument, crossing a zone boundary can change the whole group, so a sideways move sounds like a chord change rather than a gradual bend in pitch."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I use either hand?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Try the hand that lets you keep your wrist relaxed and your fingertips in view. When you switch hands, start near the middle rather than reaching straight for a zone at the edge of the picture."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Do I need to know chord names?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Use the labels as landmarks. Remember where you started and which neighboring chord you moved to; that is enough to find the same pair the next time you practice."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Should I use this for a live set?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Treat it as a practice instrument first. Before relying on any camera instrument in a performance, try it on the same device, under the same lighting, and with the same sound setup you plan to use. Review the <a href=\"https://gesturesynthonline.com/terms/\">terms of use</a> for the service's limits."
+            }
+          }
+        ]
       }
     ]
   }

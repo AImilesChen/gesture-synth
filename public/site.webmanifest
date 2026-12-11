@@ -1,11 +1,11 @@
 {
   "name": "Gesture Synth",
   "short_name": "Gesture Synth",
-  "description": "Play chords with one hand in your browser, or try the same instrument with touch, a mouse, or your keyboard.",
+  "description": "Play chords with one hand and a webcam, or try the instrument free with your keyboard, mouse, or touchscreen.",
   "start_url": "/",
   "display": "browser",
-  "background_color": "#123831",
-  "theme_color": "#123831",
+  "background_color": "#12352d",
+  "theme_color": "#12352d",
   "icons": [
     {
       "src": "/favicon.svg",
