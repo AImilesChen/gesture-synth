@@ -1,24 +1,25 @@
 {
-  "title": "Gesture Synth Cookies",
-  "description": "Learn how sign-in storage differs from aggregate page and click counts.",
-  "h1": "Cookies",
-  "heroText": "Gesture Synth is an independent site run by its owner. This page explains how sign-in storage and site counts differ.",
+  "title": "Cookie Policy — Gesture Synth",
+  "description": "Cookie Policy for Gesture Synth: data practices, commitments, and how to reach the operator.",
+  "h1": "Cookie Policy",
+  "heroText": "This page states the cookie policy for Gesture Synth. Practices change only after this page is updated.",
   "ctas": [],
   "sections": [
     {
-      "id": "session",
-      "title": "Sign-in storage",
-      "body": "If you sign in, the site uses a session to keep you signed in as you move between pages. On a shared device, sign out when you finish; see the [Privacy Policy](/privacy/) for account data."
+      "id": "cookies",
+      "title": "Cookies",
+      "body": "This site uses no non-essential cookies, so no consent banner is required. If analytics or advertising cookies are ever introduced, this policy will be updated first and consent collected as described. To learn which pages help visitors, the live site counts page views and clicks in aggregate. These counts use no cookies, no visitor or session identifier and no storage on your device; individual counts are not linked to each other or to you, and browsers that send Do Not Track or Global Privacy Control are not counted."
     },
     {
-      "id": "counts",
-      "title": "Aggregate site counts",
-      "body": "Page and click counts use no cookies, visitor identifiers or storage on your device. Browsers that send Do Not Track or Global Privacy Control are not counted."
+      "id": "non-affiliation",
+      "title": "Non-Affiliation",
+      "body": "This site is an independent, unofficial reference and is not affiliated with, sponsored by, or endorsed by any product or trademark holder it describes. All trademarks belong to their respective owners."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
     "@type": "WebPage",
-    "url": "https://gesturesynthonline.com/cookies/"
+    "name": "Cookie Policy",
+    "dateModified": "2026-12-11"
   }
 }
