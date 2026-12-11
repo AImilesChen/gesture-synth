@@ -70,8 +70,7 @@
             "recordKey": "delivery-allowance",
             "observedAt": "2026-12-02T11:58:51.207Z"
           }
-        ],
-        "lastCheckedAt": "2026-12-02T11:58:51.207Z"
+        ]
       }
     },
     {
@@ -87,7 +86,7 @@
     },
     {
       "question": "When is an export counted?",
-      "answer": "A successful delivery counts as one batch. An exact retry of the same delivery does not use another batch. The quota resets on the first day of each month at midnight UTC, including on yearly billing."
+      "answer": "A successful delivery counts as one batch. An exact retry of the same delivery does not use another batch. The quota resets monthly from your subscription start date, including on yearly billing."
     },
     {
       "question": "How do I stop renewal?",
