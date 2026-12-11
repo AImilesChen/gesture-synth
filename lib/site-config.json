@@ -875,6 +875,7 @@
     }
   ],
   "footerNote": "Gesture Synth is an independent site run by its owner.",
+  "attribution": false,
   "freeFirstLaunch": {
     "reason": "no_domain",
     "deferred": [
@@ -883,5 +884,11 @@
       "payment_platform"
     ]
   },
-  "attribution": false
+  "analyticsTags": {
+    "cloudflare": "f8ad0cfc8f664c33998410de5bf646ed",
+    "plausible": {
+      "src": "https://plausible.shipsolo.io/js/script.js",
+      "domain": "gesturesynthonline.com"
+    }
+  }
 }
