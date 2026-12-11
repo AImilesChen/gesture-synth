@@ -1,0 +1,123 @@
+{
+  "title": "Gesture Synth Pricing",
+  "description": "Compare free play and Pro production exports. See monthly and yearly billing, export allowances, and how to cancel.",
+  "h1": "Gesture Synth pricing",
+  "heroText": "Choose Free to practice a phrase or Pro to bring your playing into a music project.",
+  "ctas": [
+    {
+      "label": "Play free",
+      "href": "/",
+      "primary": false,
+      "product": "free"
+    }
+  ],
+  "sections": [
+    {
+      "id": "plans",
+      "title": "Plans",
+      "body": "Pro subscriptions are not currently available for purchase.",
+      "items": [
+        {
+          "title": "Free",
+          "body": "$0. Play with hand gestures, touch or a keyboard. Practice and replay clips without signing in."
+        },
+        {
+          "title": "Pro",
+          "body": "$9 a month. Edit your performance in a music editor. Export up to 20 batches per month, with up to 5 clips per batch and 120 seconds per clip."
+        },
+        {
+          "title": "Pro",
+          "body": "$7.50/month equivalent. Save 17%. Billed $90 yearly. The features and export allowance are the same as on monthly billing."
+        }
+      ]
+    },
+    {
+      "id": "comparison",
+      "title": "Compare export options",
+      "body": "Playback stays free. The difference is what you can take into your editor.",
+      "table": {
+        "caption": "Free and Pro",
+        "columns": [
+          "Output",
+          "Free",
+          "Pro"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "One selected clip",
+              "No export",
+              "MIDI file"
+            ],
+            "recordKey": "one-selected-clip",
+            "observedAt": "2026-12-02T11:58:51.207Z"
+          },
+          {
+            "cells": [
+              "Multiple selected clips",
+              "No export",
+              "ZIP of MIDI files"
+            ],
+            "recordKey": "multiple-selected-clips",
+            "observedAt": "2026-12-02T11:58:51.207Z"
+          },
+          {
+            "cells": [
+              "Delivery allowance",
+              "Not included",
+              "Monthly batch allowance"
+            ],
+            "recordKey": "delivery-allowance",
+            "observedAt": "2026-12-02T11:58:51.207Z"
+          }
+        ],
+        "lastCheckedAt": "2026-12-02T11:58:51.207Z"
+      }
+    },
+    {
+      "id": "faq",
+      "title": "Billing questions",
+      "body": "Gesture Synth is an independent site run by its owner."
+    }
+  ],
+  "faq": [
+    {
+      "question": "When would a subscription renew?",
+      "answer": "The billing period is monthly or yearly. See the [subscription terms](/terms/) for how a renewal works. Pro is not currently available to buy."
+    },
+    {
+      "question": "When is an export counted?",
+      "answer": "A successful delivery counts as one batch. An exact retry of the same delivery does not use another batch. The quota resets on the first day of each month at midnight UTC, including on yearly billing."
+    },
+    {
+      "question": "How do I stop renewal?",
+      "answer": "For help with a subscription, use the [contact form](/contact/). Do not send card details. Keep a copy of files you have already downloaded."
+    },
+    {
+      "question": "How do I request a refund?",
+      "answer": "Follow the steps in the [refund policy](/refunds/). Canceling a renewal does not itself request a refund. Your statutory rights still apply."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Gesture Synth",
+            "item": "https://site.example/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Pricing",
+            "item": "https://site.example/pricing/"
+          }
+        ]
+      }
+    ]
+  }
+}
