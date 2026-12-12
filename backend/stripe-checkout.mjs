@@ -1,6 +1,6 @@
 import { getSession } from './auth.mjs';
 import { fail, json, redirect, sameOrigin, wantsPage } from './http.mjs';
-import { catalog, hostedUrl, stripe, stripeKey, stripeMode, tiers } from './stripe.mjs';
+import { catalog, hostedUrl, stripe, stripeKey, stripeMode, StripeError, tiers } from './stripe.mjs';
 
 export function paymentStatus(env) {
   const key = stripeKey(env);
@@ -11,20 +11,31 @@ export function paymentStatus(env) {
 export async function openBilling(request, env, url) {
   const page = wantsPage(request);
   const checkout = url.pathname.endsWith('/checkout');
-  const error = (status, reason) => page ? redirect(`/pricing/?billing=${reason}`, 303) : fail(status, reason);
+  const error = (status, reason, upstreamStatus) => {
+    if (!page || status === 400) return json({ error: reason, ...(upstreamStatus && { upstream_status: upstreamStatus }) }, status);
+    const message = reason === 'no_billing_account' ? 'No purchases are linked to this account. Sign in with the account you used to subscribe, or contact us for help.'
+      : reason === 'sales_not_open' ? 'Purchases are not open yet.' : 'Billing is temporarily unavailable. Please try again later.';
+    return new Response(`<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Gesture Synth billing</title><main><h1>Gesture Synth billing</h1><p>${message}</p><p><a href="/pricing/">Back to pricing</a> · <a href="/contact/">Contact us</a></p></main></html>`, {
+      headers: { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store' },
+    });
+  };
   if (request.method === 'POST' && !sameOrigin(request, url)) return fail(403, 'origin_required');
-  if (request.headers.get('Sec-Fetch-Site') === 'cross-site') return error(403, 'origin_required');
-  const key = stripeKey(env);
-  if (!key || !env.DB || !env.SHIPSITE_PROJECT_ID) return error(503, 'payments_not_connected');
-  if (checkout && stripeMode(env) === 'live' && env.STRIPE_LIVE_CHECKOUT !== 'enabled') return error(503, 'sales_not_open');
-  const session = await getSession(request, env);
-  if (!session) return page ? redirect('/api/auth/google/start?returnTo=%2Fpricing%2F', 303) : fail(401, 'sign_in_required');
+  if (request.headers.get('Sec-Fetch-Site') === 'cross-site' && !page) return fail(403, 'origin_required');
   const plan = url.searchParams.get('plan');
   const item = Object.hasOwn(tiers, plan) ? catalog(env)[plan] : null;
-  if (checkout && !item) return error(400, 'invalid_plan');
-  if (checkout && (!item.price || !item.product)) return error(503, 'payments_not_connected');
+  if (checkout && (!item || url.searchParams.getAll('plan').length !== 1)) return error(400, 'invalid_plan');
+  const signIn = () => {
+    const target = checkout ? `/api/pay/checkout?plan=${plan}` : '/api/pay/portal';
+    return page ? redirect(`/api/auth/google/start?${new URLSearchParams({ returnTo: target })}`, 302) : fail(401, 'sign_in_required');
+  };
+  const key = stripeKey(env);
   const project = env.SHIPSITE_PROJECT_ID;
   try {
+    const session = await getSession(request, env);
+    if (!checkout && !session) return signIn();
+    if (checkout && stripeMode(env) === 'live' && env.STRIPE_LIVE_CHECKOUT !== 'enabled') return error(503, 'sales_not_open');
+    if (!key || !env.DB || !project || (checkout && (!item.price || !item.product))) return error(503, 'payments_not_connected');
+    if (!session) return signIn();
     let customer = (await env.DB.prepare('SELECT customer_id FROM payment_customers WHERE account_id = ?').bind(session.id).first())?.customer_id;
     if (!customer && checkout) {
       const created = await stripe(key, 'customers', { email: session.email, 'metadata[shipsite_project_id]': project,
@@ -49,7 +60,8 @@ export async function openBilling(request, env, url) {
     const portal = await stripe(key, 'billing_portal/sessions', { customer, return_url: `${url.origin}/pricing/` });
     const href = hostedUrl(portal.url, 'billing.stripe.com');
     return page ? redirect(href, 303) : json({ url: href });
-  } catch {
+  } catch (cause) {
+    if (cause instanceof StripeError) return error(502, 'stripe_request_failed', cause.status);
     return error(502, 'billing_unavailable');
   }
 }

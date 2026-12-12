@@ -20,6 +20,7 @@ binding = "CF_VERSION_METADATA"
 
 [vars]
 NEXT_PUBLIC_SITE_URL = "https://prj-4a7fdba5-112-gesture-synth.shipsite-preview.dev"
+SHIPSITE_PROJECT_ID = "prj_4a7fdba5-112"
 SHIPSITE_ENVIRONMENT = "production"
 
 [env.preview]
@@ -40,7 +41,12 @@ binding = "CF_VERSION_METADATA"
 
 [env.preview.vars]
 NEXT_PUBLIC_SITE_URL = "https://prj-4a7fdba5-112-gesture-synth.shipsite-preview.dev"
+SHIPSITE_PROJECT_ID = "prj_4a7fdba5-112"
 SHIPSITE_ENVIRONMENT = "preview"
+STRIPE_PRO_PRICE_ID = "price_1UliBxFV2aX0hTQP9TrwE8mg"
+STRIPE_PRO_PRODUCT_ID = "prod_VnInFCpNzGWqZN"
+STRIPE_ANNUAL_PRICE_ID = "price_1UliBxFV2aX0hTQP1ll7scwW"
+STRIPE_ANNUAL_PRODUCT_ID = "prod_VnInVJTfCzJGPy"
 
 [env.production]
 name = "shipsite-site-prj-4a7fdba5-112-gesture-synth"
@@ -60,6 +66,7 @@ binding = "CF_VERSION_METADATA"
 
 [env.production.vars]
 NEXT_PUBLIC_SITE_URL = "https://gesturesynthonline.com"
+SHIPSITE_PROJECT_ID = "prj_4a7fdba5-112"
 SHIPSITE_ENVIRONMENT = "production"
 
 [[env.preview.d1_databases]]

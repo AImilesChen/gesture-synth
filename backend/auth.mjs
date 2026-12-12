@@ -19,6 +19,7 @@ export async function getSession(request, env) {
     JOIN auth_accounts a ON a.id = s.account_id WHERE s.token_hash = ? AND s.expires_at > ?`)
     .bind(await sha(token), nowSeconds()).first();
 }
+const billingReturn = value => ['/api/pay/portal', '/api/pay/checkout?plan=pro', '/api/pay/checkout?plan=pro-annual'].includes(value) ? value : null;
 const callbackUrl = url => new URL('/api/auth/google/callback', url.origin).href;
 const throttle = async (request, env, scope, cap) => allowed(env.DB, scope, await networkSubject(request, 600), 600, cap);
 const notConnected = request => wantsPage(request) ? redirect('/?sign_in=google_auth_not_configured', 302) : fail(409, 'google_auth_not_configured');
@@ -30,7 +31,7 @@ async function start(request, env, url) {
   const now = nowSeconds();
   await env.DB.batch([
     env.DB.prepare('DELETE FROM auth_google_states WHERE expires_at <= ?').bind(now),
-    env.DB.prepare('INSERT INTO auth_google_states VALUES(?,?,?,?,?)').bind(await sha(state), await sha(binder), verifier, nonce, now + 600),
+    env.DB.prepare('INSERT INTO auth_google_states (state_hash, browser_hash, pkce_verifier, nonce, expires_at, return_to) VALUES(?,?,?,?,?,?)').bind(await sha(state), await sha(binder), verifier, nonce, now + 600, billingReturn(url.searchParams.get('returnTo'))),
   ]);
   const google = new URL('https://accounts.google.com/o/oauth2/v2/auth');
   google.search = new URLSearchParams({ client_id: env.GOOGLE_CLIENT_ID, redirect_uri: callbackUrl(url), response_type: 'code', scope: 'openid email profile', state, nonce, code_challenge: await sha(verifier), code_challenge_method: 'S256' }).toString();
@@ -52,7 +53,7 @@ async function callback(request, env, url) {
   if (!binder) return reject();
   const clear = cookie(name, '', 0);
   const tx = await env.DB.prepare(`DELETE FROM auth_google_states WHERE state_hash = ? AND browser_hash = ? AND expires_at > ?
-    RETURNING pkce_verifier, nonce`).bind(await sha(state), await sha(binder), nowSeconds()).first();
+    RETURNING pkce_verifier, nonce, return_to`).bind(await sha(state), await sha(binder), nowSeconds()).first();
   if (!tx || error) return reject(400, 'invalid_oauth_response', [clear]);
   let claims;
   try {
@@ -88,7 +89,7 @@ async function callback(request, env, url) {
     env.DB.prepare('INSERT INTO auth_sessions SELECT ?,?,id,? FROM auth_accounts WHERE google_sub = ?')
       .bind(crypto.randomUUID(), await sha(token), now + SESSION_SECONDS, claims.sub),
   ]);
-  return redirect('/', 303, [clear, cookie(SESSION, token, SESSION_SECONDS)]);
+  return redirect(billingReturn(tx.return_to) ?? '/', 303, [clear, cookie(SESSION, token, SESSION_SECONDS)]);
 }
 
 export async function auth(request, env, url) {

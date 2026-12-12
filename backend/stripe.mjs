@@ -7,12 +7,18 @@ export function stripeKey(env) {
   const key = mode === 'test' ? env.PAYMENT_TEST_SECRET_KEY : env.PAYMENT_SECRET_KEY;
   return typeof key === 'string' && new RegExp(`^(sk|rk)_${mode}_`).test(key) ? key : null;
 }
+export class StripeError extends Error {
+  constructor(status) {
+    super('Stripe request failed');
+    this.status = status;
+  }
+}
 export async function stripe(key, path, form, idempotency) {
   const headers = { Authorization: `Bearer ${key}`, 'Stripe-Version': '2024-06-20' };
   if (idempotency) headers['Idempotency-Key'] = idempotency;
   const response = await fetch(`https://api.stripe.com/v1/${path}`, { headers,
     ...(form && { method: 'POST', body: new URLSearchParams(form) }), signal: AbortSignal.timeout(12000) });
-  if (!response.ok) throw new Error(`Stripe request failed: ${response.status}`);
+  if (!response.ok) throw new StripeError(response.status);
   return response.json();
 }
 export function catalog(env) {

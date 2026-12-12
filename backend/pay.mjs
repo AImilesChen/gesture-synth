@@ -2,11 +2,12 @@ import { activePro, monthlyUsage, nextReset, planLimits } from './export-limits.
 import { getSession } from './auth.mjs';
 import { fail, json, redirect } from './http.mjs';
 import { openBilling, paymentStatus } from './stripe-checkout.mjs';
+import { stripeEvent } from './stripe.mjs';
 
 const methods = new Map([
   ['/api/pay/checkout', ['GET', 'POST']], ['/api/pay/portal', ['GET', 'POST']],
   ['/api/pay/return', ['GET']], ['/api/pay/entitlement', ['GET']],
-  ['/api/pay/plan', ['GET']], ['/api/pay/webhook', ['POST']],
+  ['/api/pay/plan', ['GET']], ['/api/pay/status', ['GET']], ['/api/pay/webhook', ['POST']],
 ]);
 
 export async function paymentRoute(request, env, url) {
@@ -42,7 +43,11 @@ export async function paymentRoute(request, env, url) {
       resets_at: entitlement?.resets_at ?? null,
     });
   }
-  if (request.method === 'GET' && wantsPage(request)) return redirect('/pricing/', 302);
-  // Free-first: no connected provider, no checkout or portal URLs, and no webhook grants.
-  return fail(503, 'payments_not_connected');
+  if (url.pathname === '/api/pay/status') return paymentStatus(env);
+  if (url.pathname === '/api/pay/webhook') {
+    const event = await stripeEvent(request, env);
+    if (event instanceof Response) return event;
+    return fail(503, 'payments_not_connected');
+  }
+  return openBilling(request, env, url);
 }
