@@ -702,7 +702,6 @@
     "requiresBilling": true
   },
   "publicSalesAllowed": true,
-  "freeFirstLaunch": null,
   "runtimePrivacy": {
     "analytics": "aggregate",
     "requiresConsent": false
