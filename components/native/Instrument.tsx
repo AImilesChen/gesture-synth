@@ -170,33 +170,41 @@ export default function Instrument({ t, exportPage = false, exportEnabled = fals
       <div><h2>{running ? t.gesture : t.manual}</h2><p>{running ? t.gestureHint : t.manualHint}</p></div>
       <button type="button" className="camera" data-tool-primary onClick={toggleCamera}>{running ? t.stopCamera : t.startCamera}</button>
     </div>
-    <div className="camera-preview" hidden={camera !== 'ready'}>
-      <video ref={video} muted playsInline aria-label={t.cameraPreview}/>
-      <div className="camera-lanes" aria-hidden="true">{bank.map(({label},lane) => <span key={label} data-current={hand === lane}>{label}</span>)}</div>
-    </div>
-    <div className="pads" role="group" aria-label={t.pads}>{bank.map(({label},lane) => <button type="button" className="pad" key={lane} data-pad={lane+1} aria-pressed={voice?.lane === lane} data-target={step !== null && phrase[step] === lane}
-      onPointerDown={e => { if (e.button === 0) { e.currentTarget.setPointerCapture(e.pointerId); play(lane,`pointer-${e.pointerId}`); } }}
-      onPointerUp={e => release(`pointer-${e.pointerId}`)} onPointerCancel={e => release(`pointer-${e.pointerId}`)} onLostPointerCapture={e => release(`pointer-${e.pointerId}`)}
-      onKeyDown={e => { if (!e.repeat && (e.key === ' ' || e.key === 'Enter')) { e.preventDefault(); play(lane,`pad-${lane}`); } }}
-      onKeyUp={e => { if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); release(`pad-${lane}`); } }}
-      onBlur={() => release(`pad-${lane}`)} onClick={e => { if (!e.detail) { play(lane,`click-${lane}`); window.setTimeout(() => release(`click-${lane}`),160); } }}>
-      {label}<span>{formatMessage(t.padKey,{key:lane+1})}</span></button>)}</div>
-    <div className="feedback">
-      <p role="status" data-tool-output data-state={voice ? 'sounding' : released ? 'released' : 'ready'}>{voice ? output(voice.label,true) : released ? output(released,false) : t.ready}</p>
-      <p role="status" data-camera-status>{cameraStatus}</p>
-      <p data-camera-output data-state={voice?.owner === 'camera' ? 'sounding' : cameraRelease ? 'released' : camera} data-chord={voice?.owner === 'camera' ? voice.label : cameraRelease} hidden={!running || (!cameraRelease && voice?.owner !== 'camera')}>{voice?.owner === 'camera' ? output(voice.label,true) : cameraRelease ? output(cameraRelease,false) : cameraStatus}</p>
-      {camera === 'initializing' && <div><progress aria-label={t.progress}/><p>{t.cameraLoadingHint}</p></div>}
-      {audioError && <p role="status">{t.audioError}</p>}
-      {step !== null && <p role="status">{formatMessage(t.goal,{current:bank[phrase[step]].label,next:bank[phrase[(step+1)%phrase.length]].label})}</p>}
-    </div>
-    <div className="stage-actions">
-      <button type="button" className="quiet" onClick={toggleTake}>{recording ? t.stopTake : t.recordTake}</button>
-      {recording && <span data-recording>{formatMessage(t.recordingTime,{time: `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2,'0')}`})}</span>}
-      <button type="button" className="quiet" onClick={() => { const next = step === null ? 0 : null; practiceLatch.current = false; state.current.step = next; setStep(next); if (next !== null) track('practice_start', { mode: running ? 'camera' : 'manual' }); }}>{step === null ? t.practiceOn : t.practiceOff}</button>
-      <details><summary>{t.options}</summary><div className="instrument-options">
-        <label>{t.key}<select value={key} onChange={e => { release(); state.current.key = Number(e.target.value); setKey(state.current.key); }}>{keys.map((k,i) => <option key={k} value={i}>{k}</option>)}</select></label>
-        <label>{t.tone}<select disabled={recording} value={tone} onChange={e => { release(); state.current.tone = e.target.value as Tone; setTone(state.current.tone); }}>{(['soft','reed','bright'] as const).map(s => <option key={s} value={s}>{t[s]}</option>)}</select></label>
-      </div></details>
+    <div className="ss-stack performance" data-camera-ready={camera === 'ready'}>
+      <div className="pads" role="group" aria-label={t.pads}>{bank.map(({label},lane) => <button type="button" className="pad" key={lane} data-pad={lane+1} aria-pressed={voice?.lane === lane} data-target={step !== null && phrase[step] === lane}
+        onPointerDown={e => { if (e.button === 0) { e.currentTarget.setPointerCapture(e.pointerId); play(lane,`pointer-${e.pointerId}`); } }}
+        onPointerUp={e => release(`pointer-${e.pointerId}`)} onPointerCancel={e => release(`pointer-${e.pointerId}`)} onLostPointerCapture={e => release(`pointer-${e.pointerId}`)}
+        onKeyDown={e => { if (!e.repeat && (e.key === ' ' || e.key === 'Enter')) { e.preventDefault(); play(lane,`pad-${lane}`); } }}
+        onKeyUp={e => { if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); release(`pad-${lane}`); } }}
+        onBlur={() => release(`pad-${lane}`)} onClick={e => { if (!e.detail) { play(lane,`click-${lane}`); window.setTimeout(() => release(`click-${lane}`),160); } }}>
+        {label}<span>{formatMessage(t.padKey,{key:lane+1})}</span></button>)}</div>
+      <div className="ss-body" data-aside={camera === 'ready' ? true : undefined}>
+        <div className="camera-area" hidden={camera !== 'ready'}>
+          <div className="camera-preview">
+            <video ref={video} muted playsInline aria-label={t.cameraPreview}/>
+            <div className="camera-lanes" aria-hidden="true">{bank.map(({label},lane) => <span key={label} data-current={hand === lane}>{label}</span>)}</div>
+          </div>
+        </div>
+        <div className="performance-controls">
+          <div className="feedback">
+            <p role="status" data-tool-output data-state={voice ? 'sounding' : released ? 'released' : 'ready'}>{voice ? output(voice.label,true) : released ? output(released,false) : t.ready}</p>
+            <p role="status" data-camera-status>{cameraStatus}</p>
+            <p data-camera-output data-state={voice?.owner === 'camera' ? 'sounding' : cameraRelease ? 'released' : camera} data-chord={voice?.owner === 'camera' ? voice.label : cameraRelease} hidden={!running || (!cameraRelease && voice?.owner !== 'camera')}>{voice?.owner === 'camera' ? output(voice.label,true) : cameraRelease ? output(cameraRelease,false) : cameraStatus}</p>
+            {camera === 'initializing' && <div><progress aria-label={t.progress}/><p>{t.cameraLoadingHint}</p></div>}
+            {audioError && <p role="status">{t.audioError}</p>}
+            {step !== null && <p role="status">{formatMessage(t.goal,{current:bank[phrase[step]].label,next:bank[phrase[(step+1)%phrase.length]].label})}</p>}
+          </div>
+          <div className="stage-actions">
+            <button type="button" className="quiet" onClick={toggleTake}>{recording ? t.stopTake : t.recordTake}</button>
+            {recording && <span data-recording>{formatMessage(t.recordingTime,{time: `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2,'0')}`})}</span>}
+            <button type="button" className="quiet" onClick={() => { const next = step === null ? 0 : null; practiceLatch.current = false; state.current.step = next; setStep(next); if (next !== null) track('practice_start', { mode: running ? 'camera' : 'manual' }); }}>{step === null ? t.practiceOn : t.practiceOff}</button>
+            <details><summary>{t.options}</summary><div className="instrument-options">
+              <label>{t.key}<select value={key} onChange={e => { release(); state.current.key = Number(e.target.value); setKey(state.current.key); }}>{keys.map((k,i) => <option key={k} value={i}>{k}</option>)}</select></label>
+              <label>{t.tone}<select disabled={recording} value={tone} onChange={e => { release(); state.current.tone = e.target.value as Tone; setTone(state.current.tone); }}>{(['soft','reed','bright'] as const).map(s => <option key={s} value={s}>{t[s]}</option>)}</select></label>
+            </div></details>
+          </div>
+        </div>
+      </div>
     </div>
     {empty && <p role="status">{t.noNotes}</p>}
     {clips.length > 0 && !recording && <ClipPlayer key={clips.at(-1)?.id} t={t} clips={clips} stop={haltPreview} release={release} />}
