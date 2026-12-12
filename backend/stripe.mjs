@@ -33,11 +33,11 @@ export function hostedUrl(value, host) {
   return parsed.href;
 }
 export async function stripeEvent(request, env) {
+  if (!env.STRIPE_WEBHOOK_SECRET) return fail(503, 'webhook_not_configured');
   const parts = (request.headers.get('Stripe-Signature') || '').split(',').map(part => part.trim());
   const timestamp = parts.find(part => /^t=\d+$/.test(part))?.slice(2);
   const candidates = parts.filter(part => /^v1=[a-f0-9]{64}$/.test(part)).map(part => part.slice(3));
   if (!timestamp || !candidates.length || Math.abs(nowSeconds() - Number(timestamp)) > 300) return fail(400, 'invalid_signature');
-  if (!env.STRIPE_WEBHOOK_SECRET) return fail(400, 'invalid_signature');
   const raw = await request.text();
   const encoder = new TextEncoder();
   const key = await crypto.subtle.importKey('raw', encoder.encode(env.STRIPE_WEBHOOK_SECRET), { name: 'HMAC', hash: 'SHA-256' }, false, ['verify']);
