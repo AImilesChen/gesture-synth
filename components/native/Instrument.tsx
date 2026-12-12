@@ -5,6 +5,7 @@ import { openHandInput, type HandState } from '../../lib/hand-input';
 import { formatMessage, type UiStrings } from '../../lib/ui-strings';
 
 import { ClipSession, clipLimitMs, getClips, saveClip } from '../../lib/clip-session';
+import { track } from '../../lib/shipsite-events';
 import ClipPlayer from './ClipPlayer';
 import ClipExport from './ClipExport';
 
@@ -21,6 +22,16 @@ export default function Instrument({ t, exportPage = false, exportEnabled = fals
   const attempt = useRef(0), cameraStop = useRef<(() => void)|null>(null), video = useRef<HTMLVideoElement>(null);
   const state = useRef({key,tone,step});
   const handLane = useRef<number|null>(null), handPinch = useRef(false), practiceLatch = useRef(false);
+  const run = useRef<{ mode: 'camera' | 'manual'; at: number; lane: number | null; changes: number } | null>(null);
+  const cameraFirst = useRef(false);
+  const device = () => window.matchMedia('(pointer: coarse)').matches ? 'touch' : 'desktop';
+  function start(mode: 'camera' | 'manual') {
+    run.current = { mode, at: performance.now(), lane: null, changes: 0 };
+    track('task_start', { mode, device: device() });
+  }
+  function checkRelease(reason: string) {
+    window.setTimeout(() => track('release_check', { reason, sounding: current.current !== null }), 500);
+  }
   const take = useRef<ClipSession|null>(null);
   const haltPreview = useRef<(() => void)|null>(null);
   const [recording,setRecording] = useState(false), [seconds,setSeconds] = useState(0);
@@ -47,7 +58,7 @@ export default function Instrument({ t, exportPage = false, exportEnabled = fals
     },100);
     return () => window.clearInterval(id);
   },[recording]);
-  function release(owner?: string) {
+  function release(owner?: string, switching = false) {
     const previous = current.current;
     if (owner && previous?.owner !== owner) return;
     attempt.current++;
@@ -57,11 +68,19 @@ export default function Instrument({ t, exportPage = false, exportEnabled = fals
     current.current = null;
     setVoice(null); setReleased(previous.label);
     if (previous.owner === 'camera') setCameraRelease(previous.label);
+    const played = run.current;
+    if (!switching && played && played.mode === (previous.owner === 'camera' ? 'camera' : 'manual') && played.changes >= 2) {
+      run.current = null;
+      const elapsed = performance.now() - played.at;
+      track('task_complete', { mode: played.mode, duration: elapsed < 10000 ? 'under_10s' : elapsed < 30000 ? '10_to_29s' : '30s_plus' });
+    }
   }
   function play(lane: number, owner: string) {
     if (current.current?.owner === owner && current.current.lane === lane) return;
-    release();
+    release(undefined, true);
     haltPreview.current?.();
+    const mode = owner === 'camera' ? 'camera' : 'manual';
+    if (run.current?.mode !== mode) start(mode);
     const token = ++attempt.current;
     const { key,tone,step } = state.current;
     const {label,notes} = chords(key)[lane];
@@ -72,11 +91,23 @@ export default function Instrument({ t, exportPage = false, exportEnabled = fals
       if (take.current && !take.current.hold(notes,performance.now())) stopTake();
       const next = {owner,label,lane};
       current.current = next; setVoice(next); setAudioError(false);
-      if (owner === 'camera') setCameraRelease('');
+      const played = run.current;
+      if (played) {
+        if (played.lane !== null && played.lane !== lane) played.changes++;
+        played.lane = lane;
+      }
+      if (owner === 'camera') {
+        setCameraRelease('');
+        if (!cameraFirst.current) {
+          cameraFirst.current = true;
+          track('camera_outcome', { stage: 'first_note', reason: 'success', device: device() });
+        }
+      }
       if (step !== null && phrase[step] === lane && (!practiceLatch.current || owner !== 'camera')) {
         const nextStep = (step+1)%phrase.length;
         practiceLatch.current = owner === 'camera';
         state.current.step = nextStep; setStep(nextStep);
+        if (nextStep === 0) track('practice_complete', { mode });
       }
     } catch { release(); setAudioError(true); }
   }
@@ -90,14 +121,20 @@ export default function Instrument({ t, exportPage = false, exportEnabled = fals
     try { const audio = ctx.current ??= new InstrumentAudio(); void audio.unlock().catch(() => setAudioError(true)); } catch { setAudioError(true); }
     setCameraRelease('');
     if (!video.current) return;
+    cameraFirst.current = false;
+    start('camera');
     cameraStop.current = openHandInput(video.current,(lane,closed) => {
       if (lane !== handLane.current || !closed) practiceLatch.current = false;
+      if (lane === null && handLane.current !== null) checkRelease('hand_lost');
       handLane.current = lane; handPinch.current = closed;
       setHand(lane); setPinch(closed);
       if (lane !== null && closed) play(lane,'camera');
       else release('camera');
     },next => {
       setCamera(next);
+      if (next === 'ready' || next === 'denied' || next === 'unavailable') {
+        track('camera_outcome', { stage: 'startup', reason: next, device: device() });
+      }
       if (next === 'denied' || next === 'unavailable' || next === 'lost') {
         cameraStop.current = null; release('camera'); setHand(null); setPinch(false);
         handLane.current = null; handPinch.current = false;
@@ -110,7 +147,7 @@ export default function Instrument({ t, exportPage = false, exportEnabled = fals
       e.preventDefault(); play(Number(e.key)-1,`key-${e.key}`);
     }
     function up(e: KeyboardEvent) { release(`key-${e.key}`); }
-    function blur() { release(); haltPreview.current?.(); }
+    function blur() { release(); haltPreview.current?.(); checkRelease('focus_lost'); }
     function visibility(e: Event) { if (e.type === 'pagehide' || document.hidden) { blur(); stopTake(); stopCamera(); } }
     window.addEventListener('keydown',down); window.addEventListener('keyup',up);
     window.addEventListener('blur',blur); window.addEventListener('pagehide',visibility);
@@ -155,7 +192,7 @@ export default function Instrument({ t, exportPage = false, exportEnabled = fals
     <div className="stage-actions">
       <button type="button" className="quiet" onClick={toggleTake}>{recording ? t.stopTake : t.recordTake}</button>
       {recording && <span data-recording>{formatMessage(t.recordingTime,{time: `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2,'0')}`})}</span>}
-      <button type="button" className="quiet" onClick={() => { const next = step === null ? 0 : null; practiceLatch.current = false; state.current.step = next; setStep(next); }}>{step === null ? t.practiceOn : t.practiceOff}</button>
+      <button type="button" className="quiet" onClick={() => { const next = step === null ? 0 : null; practiceLatch.current = false; state.current.step = next; setStep(next); if (next !== null) track('practice_start', { mode: running ? 'camera' : 'manual' }); }}>{step === null ? t.practiceOn : t.practiceOff}</button>
       <details><summary>{t.options}</summary><div className="instrument-options">
         <label>{t.key}<select value={key} onChange={e => { release(); state.current.key = Number(e.target.value); setKey(state.current.key); }}>{keys.map((k,i) => <option key={k} value={i}>{k}</option>)}</select></label>
         <label>{t.tone}<select disabled={recording} value={tone} onChange={e => { release(); state.current.tone = e.target.value as Tone; setTone(state.current.tone); }}>{(['soft','reed','bright'] as const).map(s => <option key={s} value={s}>{t[s]}</option>)}</select></label>

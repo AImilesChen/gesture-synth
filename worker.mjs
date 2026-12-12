@@ -1,3 +1,4 @@
+import { storeEvent } from "./backend/events.mjs";
 import { paymentRoute } from "./backend/pay.mjs";
 import { auth } from "./backend/auth.mjs";
 import { exportRoute } from "./backend/export.mjs";
@@ -129,7 +130,9 @@ export default {
     }
     const secureUrl = httpsRedirectFor(request.url);
     if (secureUrl) return new Response(null, { status: httpsRedirectStatus(request.method), headers: { Location: secureUrl, "Cache-Control": "public, max-age=3600" } });
-    const response = url.pathname === "/api/_site/contact"
+    const response = url.pathname === "/api/_site/events"
+      ? await storeEvent(request, env, url)
+      : url.pathname === "/api/_site/contact"
       ? request.method === "POST"
         ? await storeContact(request, env, url)
         : Response.json({ error: "method_not_allowed" }, { status: 405, headers: { Allow: "POST", "Cache-Control": "no-store" } })
