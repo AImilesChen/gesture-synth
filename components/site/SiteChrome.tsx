@@ -1,6 +1,7 @@
 'use client';
 
 import { usePathname } from 'next/navigation';
+import { AccountArea } from '@/components/AccountArea';
 import type { SiteConfig } from '../../lib/site-config';
 import { uiStringsFor } from '../../lib/ui-strings';
 
@@ -18,6 +19,7 @@ export function SiteHeader({ config }: Props) {
     <header className="site-header"><div className="shell chrome-row">
       <Brand config={config} />
       <nav aria-label={t.mainNav}>{config.nav.map(link => <a key={link.href} href={link.href} aria-current={currentPath?.replace(/\/$/, '') === link.href.replace(/\/$/, '') ? 'page' : undefined}>{link.label}</a>)}</nav>
+      <AccountArea className="account-link" />
     </div></header>
   </>;
 }

@@ -1,9 +1,8 @@
 {
-  "title": "Gesture Synth",
-  "description": "Play chords with one hand in your browser, or try the same instrument with touch, a mouse, or your keyboard.",
+  "title": "Gesture Synth — Play Chords by Hand",
+  "description": "Play chords with one hand and a webcam, or try the instrument free with your keyboard, mouse, or touchscreen.",
   "brandName": "Gesture Synth",
-  "contactEmail": "hello@gesturesynthonline.com",
-  "domain": "gesture-synth.shipsite-preview.dev",
+  "domain": "gesturesynthonline.com",
   "language": "en",
   "locales": [],
   "routes": [
@@ -11,7 +10,7 @@
       "path": "/",
       "contentKey": "home",
       "title": "Gesture Synth — Play Chords Free in Your Browser",
-      "description": "Play chords free with Gesture Synth. Use one hand and a webcam, or try the same chords with a mouse, touchscreen, or keyboard.",
+      "description": "Play chords free with Gesture Synth. Use one hand and a webcam, or start with a keyboard, mouse, or touchscreen without signing in.",
       "index": true,
       "canonical": "/",
       "navLabel": "Play",
@@ -22,7 +21,7 @@
       "compositionIdOrTemplateFamily": "route:/",
       "coverageMode": "direct_screen",
       "representativeScreenId": null,
-      "designIrHash": "332dab8712b30ed1b8dfb8893d446d1d467e3d855f713186fd868bf9f94b05c2",
+      "designIrHash": "5e85963271a2422ad9ac09b5cac33ff0c06ecef5ab4102fe16f99122a168982f",
       "requiredStates": [
         "empty",
         "selected_or_uploaded",
@@ -40,16 +39,16 @@
         "download",
         "replace_or_reset"
       ],
-      "copyContractRef": "copy:f50936df36c0e2ad4aff1f097b3905815dd194822ae20651c68ab1a12f9eb692",
+      "copyContractRef": "copy:92cf57cf202af6764d70c0fdcdd0b5540507fe6bba285afa3570622686b93df5",
       "verdict": "not_applicable",
       "publicExposure": true,
-      "lastModified": "2026-12-02"
+      "lastModified": "2026-12-11"
     },
     {
       "path": "/pricing/",
       "contentKey": "pricing",
       "title": "Gesture Synth Pricing",
-      "description": "Compare free play and Pro production exports. See monthly and yearly billing, export allowances, and how to cancel.",
+      "description": "Compare Free practice with Pro production exports. See monthly and yearly prices, export allowances, and subscription terms.",
       "index": true,
       "canonical": "/pricing/",
       "navLabel": "Pricing",
@@ -69,16 +68,16 @@
         "inspect_plan_limits",
         "select_plan_or_contact"
       ],
-      "copyContractRef": "copy:8c9c4ebfcc8d84c9bb2023cfb012e721806ca7495a9a47d30c63cd106d93dbf1",
+      "copyContractRef": "copy:dbb44fd08b60cef3708bc8b36a1a569988999fad56bcaed479e5788b15c08b06",
       "verdict": "not_applicable",
       "publicExposure": true,
-      "lastModified": "2026-12-02"
+      "lastModified": "2026-12-11"
     },
     {
       "path": "/privacy/",
       "contentKey": "privacy",
       "title": "Gesture Synth Privacy Policy",
-      "description": "See how camera permission works and what you share when you send a message.",
+      "description": "See what stays on your device when you play and what information is used for sign-in, exports and support.",
       "index": false,
       "canonical": "/privacy/",
       "navLabel": "Privacy",
@@ -89,7 +88,7 @@
       "compositionIdOrTemplateFamily": "route:/privacy/",
       "coverageMode": "inherited_template",
       "representativeScreenId": null,
-      "designIrHash": "95ee74cc44b592a75aec34c27fe80112df6107be124c30ae7d64db8a6020b3ee",
+      "designIrHash": "e2058bc4e252f2b9ed915cd69e30cc03302a156e3fe6adb0804b8d71a4d72964",
       "requiredStates": [
         "ready"
       ],
@@ -97,19 +96,19 @@
         "navigate_document",
         "return_to_product"
       ],
-      "copyContractRef": "copy:a8152698790df7f609f1754bb2ddf7af8bfce587d913bfd156edd6601ed45aaf",
+      "copyContractRef": "copy:86e139be7a3e783a490937c9e719d10276b27523102314d08839be99ac9a957c",
       "verdict": "not_applicable",
       "publicExposure": true,
-      "lastModified": "2026-12-02"
+      "lastModified": "2026-12-11"
     },
     {
       "path": "/terms/",
       "contentKey": "terms",
       "title": "Gesture Synth Terms of Use",
-      "description": "Read the rules for using the instrument, what paid exports contain, and where to find subscription terms.",
+      "description": "Read the terms for playing, using what you create and accessing paid exports.",
       "index": false,
       "canonical": "/terms/",
-      "navLabel": "Terms of use",
+      "navLabel": "Terms of Use",
       "role": "legal",
       "routeArchetype": "legal",
       "indexPolicy": "noindex",
@@ -117,7 +116,7 @@
       "compositionIdOrTemplateFamily": "route:/terms/",
       "coverageMode": "inherited_template",
       "representativeScreenId": null,
-      "designIrHash": "fe806e3433fa50811243cc5aa9046d3df2b03ae1258d9d4eb8596524ffe69d91",
+      "designIrHash": "b94f617a8cde6322d5f7de4de8b160c5302211d93fa20a5dd1a60e385f014246",
       "requiredStates": [
         "ready"
       ],
@@ -125,19 +124,19 @@
         "navigate_document",
         "return_to_product"
       ],
-      "copyContractRef": "copy:51629fa6c04860bbbefe9b2c21a2b8e7fb9931e1dfd824cbed5f1efa0e735145",
+      "copyContractRef": "copy:f161f3929895da1108cc966d31712c1365e6179df3cf3dd9c3a28cf41a9dc6ad",
       "verdict": "not_applicable",
       "publicExposure": true,
-      "lastModified": "2026-12-02"
+      "lastModified": "2026-12-11"
     },
     {
       "path": "/refunds/",
       "contentKey": "refunds",
       "title": "Gesture Synth Cancellation and Refunds",
-      "description": "Find out what to include when asking to cancel a subscription or requesting a refund for a charge.",
+      "description": "Find out what happens when you cancel, when a charge qualifies for a refund and how to request one.",
       "index": false,
       "canonical": "/refunds/",
-      "navLabel": "Cancellation and refunds",
+      "navLabel": "Cancellation and Refunds",
       "role": "legal",
       "routeArchetype": "legal",
       "indexPolicy": "noindex",
@@ -145,7 +144,7 @@
       "compositionIdOrTemplateFamily": "route:/refunds/",
       "coverageMode": "inherited_template",
       "representativeScreenId": null,
-      "designIrHash": "7ed43b1c5a1b28c8c183d917cbb793a19ea59217d4503e71b29c426939f4ddf9",
+      "designIrHash": "2bca1d933afc8d0a630d8d711674a78537f158b9bd8c37859177a6e2291bbcf5",
       "requiredStates": [
         "ready"
       ],
@@ -153,26 +152,27 @@
         "navigate_document",
         "return_to_product"
       ],
-      "copyContractRef": "copy:76b7c1ef44fd7d7a6b93014192ca0b09d411b1a557fcd6e89e8b36f860b61b6a",
+      "copyContractRef": "copy:e8c088566e4df56e1840c89239851f2d3eb90ad0c078ed436c702c5140233808",
       "verdict": "not_applicable",
       "publicExposure": true,
-      "lastModified": "2026-12-02"
+      "lastModified": "2026-12-11"
     },
     {
       "path": "/contact/",
       "contentKey": "contact",
       "title": "Gesture Synth Contact",
-      "description": "Send the owner a message about playing chords, exporting MIDI, billing, or privacy.",
+      "description": "Send a message about playing chords, signing in, billing or your personal data.",
       "index": false,
       "canonical": "/contact/",
       "navLabel": "Contact",
+      "role": "contact",
       "routeArchetype": "article_guide",
       "indexPolicy": "noindex",
       "routeCompositionRequired": true,
       "compositionIdOrTemplateFamily": "route:/contact/",
       "coverageMode": "inherited_template",
       "representativeScreenId": null,
-      "designIrHash": "919714736ac38b0bb4b152b94e0640d1ad113a13671ad7875cd7385da28cb412",
+      "designIrHash": "ccd8d5de55fc279209d3c3c16c2662eca315290c48b5fba1c9c7361a80045076",
       "requiredStates": [
         "ready"
       ],
@@ -180,10 +180,64 @@
         "navigate_context",
         "follow_contextual_cta"
       ],
-      "copyContractRef": "copy:8122c13aacabff5b166c0e2de81a2eb713be56ae3d449b0e3b360413ae164bf2",
+      "copyContractRef": "copy:8d1e6635b590b6c90ec09e12c9dedeefa2f6f8345d817f49df293a6bb949db23",
       "verdict": "not_applicable",
       "publicExposure": true,
-      "lastModified": "2026-12-02"
+      "lastModified": "2026-12-11"
+    },
+    {
+      "path": "/cookies/",
+      "contentKey": "cookies",
+      "title": "Gesture Synth Cookies",
+      "description": "Learn how sign-in storage differs from aggregate page and click counts.",
+      "index": false,
+      "canonical": "/https://gesturesynthonline.com/cookies/",
+      "navLabel": "Gesture Synth Cookies",
+      "routeArchetype": "legal",
+      "indexPolicy": "noindex",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/cookies/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "e9a9837f7640d7f4ab245054be4426780986bdedf9b71ca1aeeec63210d3a594",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:440692f6ad6e29f53a76f725a897ca114dfdbb7f732fb7e86c8e64948d21dfdb",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-11"
+    },
+    {
+      "path": "/refund/",
+      "contentKey": "refund",
+      "title": "Gesture Synth Refund Request Help",
+      "description": "Find what you need before sending a question about a subscription charge.",
+      "index": false,
+      "canonical": "/https://gesturesynthonline.com/refund/",
+      "navLabel": "Gesture Synth Refund Request Help",
+      "routeArchetype": "legal",
+      "indexPolicy": "noindex",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/refund/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "5e816fe3e4b6a235acaa113cb197018d10b2ff161deeddff6ceae359e6f239df",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:183d1047d8a25c796f156d57467cb5eb54d5a9f91313af719075c6ad97e5c3e1",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-11"
     }
   ],
   "nav": [
@@ -199,41 +253,53 @@
   "navGroups": [],
   "navMore": [],
   "design": {
-    "background": "#123831",
+    "background": "#12352d",
     "surface": "#0b2420",
     "text": "#ffffff",
     "accent": "#ffbc76",
-    "font": "Public Sans, sans-serif"
+    "font": "system-ui, sans-serif"
   },
   "visual": {
-    "sectionSequence": [],
+    "radiusFamily": "",
+    "buttonGeometry": "",
+    "surfaceTreatment": "",
+    "backgroundTexture": "",
+    "sectionSequence": [
+      "instrument",
+      "gestures",
+      "first-phrase",
+      "camera-and-compatibility",
+      "play-again"
+    ],
     "density": "comfortable",
     "motion": "responsive",
-    "motionMotifs": [],
-    "typeScale": 1.25,
-    "headingWeight": 800,
+    "motionMotifs": [
+      ""
+    ],
+    "typeScale": 1.28,
+    "headingWeight": 700,
     "headingCase": "none",
-    "contentMeasure": 72,
+    "contentMeasure": 80,
     "maxWidth": 1200,
     "colors": {
-      "background": "#123831",
+      "background": "#12352d",
       "surface": "#0b2420",
       "text": "#ffffff",
       "accent": "#ffbc76",
-      "secondary": "#b7ecce",
+      "secondary": "#406c5e",
       "gradient": {
         "angle": 165,
-        "from": "#2e4839",
-        "to": "#596046"
+        "from": "#2e4536",
+        "to": "#595e43"
       },
-      "font": "Public Sans, sans-serif",
+      "font": "'Public Sans', sans-serif",
       "headingFont": "Chivo, sans-serif"
     },
     "variantDefaults": {},
     "aestheticDirection": "",
     "customDialect": {
       "space": {
-        "related": 1,
+        "related": 0.85,
         "group": 1,
         "section": 1
       },
@@ -241,8 +307,8 @@
     },
     "firstScreenBrief": "",
     "brandVoice": {
-      "headline": "A chord lasts as you hold",
-      "lede": "Hold a pad or pinch to play a chord, then release to stop."
+      "headline": "Your pinch holds the chord",
+      "lede": "Sound a chord with one hand, or use the same notes with your keys, mouse, or touchscreen."
     },
     "signatureObject": "",
     "subjectInventory": []
@@ -255,32 +321,22 @@
           "type": "nav"
         },
         {
-          "type": "hero"
+          "type": "hero",
+          "variant": "仅标题和内嵌工具"
         },
         {
-          "type": "group",
+          "type": "tool",
+          "variant": "整幅镜头优先的共享和弦台",
           "source": "instrument",
-          "children": [
-            {
-              "type": "tool",
-              "variant": "同尺琴列",
-              "capability": "manual-play"
-            },
-            {
-              "type": "tool",
-              "variant": "共用琴列的镜头入口",
-              "capability": "camera-play"
-            },
-            {
-              "type": "tool",
-              "variant": "仅随录制片段出现",
-              "capability": "paid-export"
-            }
-          ]
+          "capability": "chord-play"
         },
         {
           "type": "steps",
           "source": "gestures"
+        },
+        {
+          "type": "media",
+          "source": "first-phrase"
         },
         {
           "type": "steps",
@@ -291,12 +347,11 @@
           "source": "camera-and-compatibility"
         },
         {
-          "type": "prose",
-          "source": "export"
+          "type": "faq"
         },
         {
           "type": "actions",
-          "source": "closing"
+          "source": "play-again"
         },
         {
           "type": "footer"
@@ -305,61 +360,6 @@
     }
   },
   "routeCompositions": {
-    "/": {
-      "root": {
-        "type": "shell",
-        "children": [
-          {
-            "type": "nav"
-          },
-          {
-            "type": "hero"
-          },
-          {
-            "type": "stack",
-            "variant": "One bounded instrument with shared pads and adjacent status",
-            "source": "instrument",
-            "children": [
-              {
-                "type": "tool",
-                "capability": "camera-play"
-              },
-              {
-                "type": "tool",
-                "capability": "manual-play"
-              },
-              {
-                "type": "tool",
-                "capability": "paid-export"
-              }
-            ]
-          },
-          {
-            "type": "steps",
-            "source": "gestures"
-          },
-          {
-            "type": "steps",
-            "source": "first-phrase"
-          },
-          {
-            "type": "prose",
-            "source": "camera-and-compatibility"
-          },
-          {
-            "type": "prose",
-            "source": "export"
-          },
-          {
-            "type": "actions",
-            "source": "closing"
-          },
-          {
-            "type": "footer"
-          }
-        ]
-      }
-    },
     "/pricing/": {
       "root": {
         "type": "shell",
@@ -401,15 +401,23 @@
           },
           {
             "type": "actions",
-            "variant": "Working contact form and submission status"
+            "variant": "站点自有联系表单"
           },
           {
             "type": "prose",
-            "source": "message-details"
+            "source": "playing"
           },
           {
             "type": "prose",
-            "source": "support-scope"
+            "source": "account"
+          },
+          {
+            "type": "prose",
+            "source": "privacy"
+          },
+          {
+            "type": "prose",
+            "source": "scope"
           },
           {
             "type": "footer"
@@ -429,11 +437,19 @@
           },
           {
             "type": "prose",
-            "source": "camera"
+            "source": "camera-data"
           },
           {
             "type": "prose",
-            "source": "messages"
+            "source": "account-and-export"
+          },
+          {
+            "type": "prose",
+            "source": "payment-data"
+          },
+          {
+            "type": "prose",
+            "source": "privacy-requests"
           },
           {
             "type": "footer"
@@ -453,15 +469,23 @@
           },
           {
             "type": "prose",
-            "source": "acceptable-use"
+            "source": "fair-use"
           },
           {
             "type": "prose",
-            "source": "paid-export"
+            "source": "your-work"
           },
           {
             "type": "prose",
-            "source": "billing"
+            "source": "paid-access"
+          },
+          {
+            "type": "prose",
+            "source": "service-limits"
+          },
+          {
+            "type": "prose",
+            "source": "policy-details"
           },
           {
             "type": "footer"
@@ -481,15 +505,113 @@
           },
           {
             "type": "prose",
-            "source": "cancellation"
+            "source": "renewal"
           },
           {
             "type": "prose",
-            "source": "refund-request"
+            "source": "eligibility"
           },
           {
             "type": "prose",
-            "source": "billing-period"
+            "source": "request"
+          },
+          {
+            "type": "prose",
+            "source": "consumer-rights"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/cookies/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero"
+          },
+          {
+            "type": "prose",
+            "source": "session"
+          },
+          {
+            "type": "prose",
+            "source": "counts"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/refund/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero"
+          },
+          {
+            "type": "prose",
+            "source": "find-receipt"
+          },
+          {
+            "type": "prose",
+            "source": "follow-up"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero",
+            "variant": "仅标题和内嵌工具"
+          },
+          {
+            "type": "tool",
+            "variant": "整幅镜头优先的共享和弦台",
+            "source": "instrument",
+            "capability": "chord-play"
+          },
+          {
+            "type": "steps",
+            "source": "gestures"
+          },
+          {
+            "type": "media",
+            "source": "first-phrase"
+          },
+          {
+            "type": "steps",
+            "source": "first-phrase"
+          },
+          {
+            "type": "prose",
+            "source": "camera-and-compatibility"
+          },
+          {
+            "type": "faq"
+          },
+          {
+            "type": "actions",
+            "source": "play-again"
           },
           {
             "type": "footer"
@@ -501,188 +623,85 @@
   "capabilities": [],
   "toolSpecs": [
     {
-      "id": "manual-play",
+      "id": "chord-play",
       "title": "Play chords",
-      "jtbd": "Play and release the same mapped chords from the visitor’s pointer, touch, or keyboard presses without activating the camera.",
+      "jtbd": "Play the same mapped chords from one-hand webcam pinches with sideways zone changes or from pointer, touch, or key presses, and release the chord on pinch opening, hand loss, or input release.",
       "inputs": [],
       "output": {
-        "label": "Chord and release",
-        "description": "实际三音和弦；发声状态标记当前琴垫，释放状态保留刚释放的名称。独立的镜头状态始终显示 Camera off。"
+        "label": "Chord status",
+        "description": "Visible [data-tool-output] reads Released after the current held chord stops; data-last-chord retains the last actually triggered chord for testing release."
       },
       "acceptance": [
         {
-          "id": "press-release",
+          "id": "keyboard-release",
           "given": {},
-          "expect": [],
-          "actions": [
+          "expect": [
             {
-              "do": "press",
-              "key": "1"
-            },
-            {
-              "do": "assert-text",
-              "target": "[data-tool-output]",
-              "contains": "Released: C"
-            },
-            {
-              "do": "click",
-              "target": "[data-pad='2']"
-            },
-            {
-              "do": "assert-text",
-              "target": "[data-tool-output]",
-              "contains": "Released: Dm"
-            },
-            {
-              "do": "assert-text",
-              "target": "[data-camera-status]",
-              "contains": "Camera off"
-            }
-          ]
-        }
-      ],
-      "execution": "client",
-      "privacy": "in-browser",
-      "privacyNote": "不启用镜头，不发送按键或音频。"
-    },
-    {
-      "id": "camera-play",
-      "title": "Start camera",
-      "jtbd": "Track one hand from the visitor’s live camera, play a chord when thumb and index finger pinch, change chord as the hand moves sideways, and release it when the pinch opens or the hand leaves.",
-      "inputs": [],
-      "output": {
-        "label": "Camera chord",
-        "description": "本例由真机测试人员执行：同意授权，依次校准背景、张手和捏合；在 C 区捏合，在仍捏合时滑至 Dm，张开；再次捏合后离框。动作检查在对应姿态时运行，不允许在无人时把超时当成功。"
-      },
-      "acceptance": [
-        {
-          "id": "camera-phrase",
-          "given": {},
-          "expect": [],
-          "actions": [
-            {
-              "do": "click",
-              "target": "Start camera"
-            },
-            {
-              "do": "wait-for",
-              "target": "[data-camera-output]",
-              "attr": "data-state",
-              "value": "ready",
-              "timeoutMs": 8000
-            },
-            {
-              "do": "wait-for",
-              "target": "[data-camera-output]",
-              "attr": "data-state",
-              "value": "sounding",
-              "timeoutMs": 8000
-            },
-            {
-              "do": "assert-text",
-              "target": "[data-camera-output]",
-              "contains": "Sounding: C"
-            },
-            {
-              "do": "wait-for",
-              "target": "[data-camera-output]",
-              "attr": "data-chord",
-              "value": "Dm",
-              "timeoutMs": 8000
-            },
-            {
-              "do": "wait-for",
-              "target": "[data-camera-output]",
-              "attr": "data-state",
-              "value": "released",
-              "timeoutMs": 8000
-            },
-            {
-              "do": "assert-text",
-              "target": "[data-camera-output]",
-              "contains": "Released: Dm"
-            }
-          ]
-        }
-      ],
-      "execution": "client",
-      "privacy": "in-browser",
-      "privacyNote": "同源模型端侧处理，无麦克风。"
-    },
-    {
-      "id": "paid-export",
-      "title": "Download selected clips",
-      "jtbd": "Encode a paid visitor’s selected note-event clips as a MIDI file for one clip or a ZIP of MIDI files for multiple clips after checking their entitlement.",
-      "inputs": [
-        {
-          "id": "receipt",
-          "kind": "file",
-          "label": "Paid entitlement receipt",
-          "required": true,
-          "typical": {
-            "kind": "document",
-            "profile": "服务端签发的短 JSON 收据。"
-          }
-        }
-      ],
-      "output": {
-        "label": "Selected clips download",
-        "description": "单段为标准 MIDI，多段为 ZIP；成功才扣批次。成功验收先用托管测试结账建立会话，用该会话取得服务器签名收据并上传替换静态样例；静态样例只表示接口形状，绝不能通过鉴权。验证保存文件可导入并含录下的音符。"
-      },
-      "acceptance": [
-        {
-          "id": "one-clip",
-          "given": {},
-          "expect": [],
-          "actions": [
-            {
-              "do": "click",
-              "target": "Start recording"
-            },
-            {
-              "do": "press",
-              "key": "1"
-            },
-            {
-              "do": "click",
-              "target": "Stop recording"
-            },
-            {
-              "do": "click",
-              "target": "[data-select-clip]"
-            },
-            {
-              "do": "download",
-              "target": "Download selected clips",
-              "minBytes": 30
+              "kind": "equals",
+              "value": "Released"
             }
           ],
-          "files": {
-            "receipt": {
-              "name": "test-receipt.json",
-              "mimeType": "application/json",
-              "base64": "e30="
+          "actions": [
+            {
+              "do": "press",
+              "key": "1"
+            },
+            {
+              "do": "assert-attr",
+              "target": "[data-tool-output]",
+              "attr": "data-last-chord",
+              "equals": "C"
+            },
+            {
+              "do": "press",
+              "key": "2"
+            },
+            {
+              "do": "assert-attr",
+              "target": "[data-tool-output]",
+              "attr": "data-last-chord",
+              "equals": "Dm"
             }
-          }
+          ]
+        },
+        {
+          "id": "pointer-release",
+          "given": {},
+          "expect": [
+            {
+              "kind": "equals",
+              "value": "Released"
+            }
+          ],
+          "actions": [
+            {
+              "do": "click",
+              "target": "[data-chord-key='5']"
+            },
+            {
+              "do": "assert-attr",
+              "target": "[data-tool-output]",
+              "attr": "data-last-chord",
+              "equals": "G"
+            }
+          ]
         }
       ],
-      "execution": "server",
-      "privacy": "upload-ephemeral",
-      "privacyNote": "只明确提交所选音符事件，由站点后端鉴权编码，不上传音视频。"
+      "execution": "client",
+      "privacy": "in-browser",
+      "privacyNote": "Camera frames, landmark data and synthesis stay on this device."
     }
   ],
   "runtimeRequirements": {
     "requiresCapability": true,
     "requiredCapabilityOperations": [],
     "toolPromises": [
-      "Track one hand from the visitor’s live camera, play a chord when thumb and index finger pinch, change chord as the hand moves sideways, and release it when the pinch opens or the hand leaves.",
-      "Play and release the same mapped chords from the visitor’s pointer, touch, or keyboard presses without activating the camera.",
-      "Encode a paid visitor’s selected note-event clips as a MIDI file for one clip or a ZIP of MIDI files for multiple clips after checking their entitlement."
+      "Play the same mapped chords from one-hand webcam pinches with sideways zone changes or from pointer, touch, or key presses, and release the chord on pinch opening, hand loss, or input release."
     ],
     "requiresAuth": true,
-    "requiresBilling": false
+    "requiresBilling": true
   },
-  "publicSalesAllowed": false,
+  "publicSalesAllowed": true,
   "runtimePrivacy": {
     "analytics": "aggregate",
     "requiresConsent": false
@@ -690,48 +709,10 @@
   "demandSelectionHash": "69a715c5bd1111ccf6ef846691a0d8fba9afa0dfd645f993c3d134de654acaad",
   "assetPlan": [
     {
-      "path": "/images/hand-practice.png",
-      "subject": "Hand playing a keyboard",
-      "purpose": "",
-      "alt": "A hand on a musical keyboard",
-      "source": "https://images.pexels.com/photos/31474048/pexels-photo-31474048.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
-      "sourcePage": "https://www.pexels.com/photo/professional-hands-playing-keyboard-in-studio-31474048/",
-      "license": "pexels-license",
-      "attribution": "Dominik Gryzbon via Pexels",
-      "kind": "decorative",
-      "role": "hero-subject",
-      "route": "/",
-      "sectionId": null,
-      "recordKey": null,
-      "generatedSvg": null,
-      "generationPrompt": null,
-      "fallbackQuery": null,
-      "treatment": ""
-    },
-    {
-      "path": "/images/pinch-practice.png",
-      "subject": "Close-up of fingers pinching",
-      "purpose": "",
-      "alt": "Thumb and index finger held close together",
-      "source": "https://images.pexels.com/photos/19291511/pexels-photo-19291511.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
-      "sourcePage": "https://www.pexels.com/photo/woman-fingers-holding-skin-19291511/",
-      "license": "pexels-license",
-      "attribution": "Vitaly Gorbachev via Pexels",
-      "kind": "decorative",
-      "role": "section-media",
-      "route": "/",
-      "sectionId": "gestures",
-      "recordKey": null,
-      "generatedSvg": null,
-      "generationPrompt": null,
-      "fallbackQuery": null,
-      "treatment": ""
-    },
-    {
       "path": "/images/rest-phrase.png",
-      "subject": "Musician practicing piano",
+      "subject": "Abstract visual phrase with a silent ending",
       "purpose": "",
-      "alt": "A musician practicing at a piano",
+      "alt": "Three adjacent blocks followed by an open rest",
       "source": "https://images.pexels.com/photos/7095561/pexels-photo-7095561.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
       "sourcePage": "https://www.pexels.com/photo/a-woman-playing-piano-7095561/",
       "license": "pexels-license",
@@ -747,26 +728,7 @@
       "treatment": ""
     },
     {
-      "path": "/images/notes-editor.png",
-      "subject": "Musician editing in a home studio",
-      "purpose": "",
-      "alt": "A musician working at a computer in a home studio",
-      "source": "https://images.pexels.com/photos/5749190/pexels-photo-5749190.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
-      "sourcePage": "https://www.pexels.com/photo/a-man-using-a-laptop-5749190/",
-      "license": "pexels-license",
-      "attribution": "Bert Christiaens via Pexels",
-      "kind": "decorative",
-      "role": "section-media",
-      "route": "/",
-      "sectionId": "export",
-      "recordKey": null,
-      "generatedSvg": null,
-      "generationPrompt": null,
-      "fallbackQuery": null,
-      "treatment": ""
-    },
-    {
-      "path": "/images/entities/one-selected-clip.svg",
+      "path": "/images/entities/single-clip-export.svg",
       "subject": "One selected clip",
       "purpose": "",
       "alt": "One selected clip",
@@ -778,13 +740,13 @@
       "role": "entity-icon",
       "route": null,
       "sectionId": null,
-      "recordKey": "one-selected-clip",
+      "recordKey": "single-clip-export",
       "generatedSvg": null,
       "generationPrompt": null,
       "fallbackQuery": null
     },
     {
-      "path": "/images/entities/multiple-selected-clips.svg",
+      "path": "/images/entities/batch-clip-export.svg",
       "subject": "Multiple selected clips",
       "purpose": "",
       "alt": "Multiple selected clips",
@@ -796,39 +758,19 @@
       "role": "entity-icon",
       "route": null,
       "sectionId": null,
-      "recordKey": "multiple-selected-clips",
-      "generatedSvg": null,
-      "generationPrompt": null,
-      "fallbackQuery": null
-    },
-    {
-      "path": "/images/entities/delivery-allowance.svg",
-      "subject": "Delivery allowance",
-      "purpose": "",
-      "alt": "Delivery allowance",
-      "source": "ai-generated-original",
-      "sourcePage": null,
-      "license": "ai-generated-original",
-      "attribution": "",
-      "kind": "decorative",
-      "role": "entity-icon",
-      "route": null,
-      "sectionId": null,
-      "recordKey": "delivery-allowance",
+      "recordKey": "batch-clip-export",
       "generatedSvg": null,
       "generationPrompt": null,
       "fallbackQuery": null
     }
   ],
-  "recipeCss": ":root{--background:#123831;--surface:#0b2420;--text:#ffffff;--accent:#ffbc76;--secondary:#b7ecce;--content:1200px;--measure:72ch}body{margin:0;background:var(--background);color:var(--text);font:16px/1.55 'Public Sans',sans-serif}h1,h2,h3{font-family:Chivo,sans-serif;text-wrap:balance}h1{font-size:clamp(34px,5vw,72px)}p,li{text-wrap:pretty}button{min-height:44px;border-radius:7px;border:2px solid #8cb6a6;background:#4a7768;color:#fff}button:hover{background:#a6d5c0;color:#102d28}button:active{background:#315449;color:#fff;border-color:#b7ecce;transform:translateY(2px)}:focus-visible{outline:3px solid #fff;outline-offset:3px}button:disabled,[aria-disabled=true]{background:#30443e;color:#b8c8c2;border-color:transparent}progress{appearance:none;width:100%;height:8px;border:0;background:#315449}progress::-webkit-progress-bar{background:#315449}progress::-webkit-progress-value{background:var(--accent)}progress::-moz-progress-bar{background:var(--accent)}[data-state=playing] [data-clip-result]{animation:arrival .18s ease-out both}@keyframes arrival{from{opacity:0;transform:translateY(3px)}to{opacity:1;transform:none}}@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;transform:none!important}}",
+  "recipeCss": ":root{--background:#12352D;--surface:#0B2420;--surface-alt:#406C5E;--text:#FFFFFF;--accent:#FFBC76;--on-accent:#241709;--line:#91B5A6;--radius:12px}body{background:var(--background);color:var(--text);font-family:'Public Sans',sans-serif}h1,h2{font-family:Chivo,sans-serif;text-wrap:balance}p{text-wrap:pretty;line-height:1.55}.ss-tool{background:var(--surface);border-radius:var(--radius)}.ss-primary{background:var(--accent);color:var(--on-accent);border-radius:var(--radius)}.ss-primary:hover{background:#F2A75B}.ss-primary:active{background:#DF934B}button:disabled,button[aria-disabled=true]{opacity:.6;cursor:not-allowed}:focus-visible{outline:3px solid currentColor;outline-offset:3px}.chord{background:var(--surface-alt);color:var(--text);border:0;border-radius:var(--radius);touch-action:none}.chord:hover{background:#345E51}.chord:active,.chord[data-sounding=true]{background:#254A3F;outline:3px solid var(--line);outline-offset:-3px}a,summary{color:inherit}summary:hover,a:hover{text-decoration:underline}button,select,input{font:inherit}input,select,textarea{background:var(--surface);color:var(--text);border:2px solid var(--line);border-radius:var(--radius);accent-color:var(--accent)}video{object-fit:contain}@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}",
   "qualityContractVersion": "site-factory-v2.1@2.1.0",
   "runtimeCapabilityTruth": {
     "executableCapabilityIds": [
-      "manual-play",
-      "camera-play",
-      "paid-export"
+      "chord-play"
     ],
-    "authE2E": false,
+    "authE2E": true,
     "billingE2E": false,
     "backendMode": "WORKER_REQUIRED"
   },
@@ -836,7 +778,7 @@
     "https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;700&display=swap",
     "https://fonts.googleapis.com/css2?family=Chivo:wght@400;700&display=swap"
   ],
-  "ogImage": "/images/hand-practice.png",
+  "ogImage": "/images/rest-phrase.png",
   "brandLogo": "/brand/logo.svg",
   "footerGroups": [
     {
@@ -860,31 +802,37 @@
           "href": "/contact/"
         },
         {
+          "label": "Refund request help",
+          "href": "/refund/"
+        }
+      ]
+    },
+    {
+      "title": "Policies",
+      "links": [
+        {
           "label": "Privacy",
           "href": "/privacy/"
         },
         {
-          "label": "Terms of use",
+          "label": "Terms of Use",
           "href": "/terms/"
         },
         {
-          "label": "Cancellation and refunds",
+          "label": "Cancellation and Refunds",
           "href": "/refunds/"
+        },
+        {
+          "label": "Cookies",
+          "href": "/cookies/"
         }
       ]
     }
   ],
   "footerNote": "Gesture Synth is an independent site run by its owner.",
-  "attribution": false,
-  "freeFirstLaunch": {
-    "reason": "no_domain",
-    "deferred": [
-      "own_domain",
-      "google_sign_in",
-      "payment_platform"
-    ]
-  },
   "analyticsTags": {
+    "ga4": "G-44NFHN9J4D",
+    "clarity": "zr9qg5jpmw",
     "cloudflare": "f8ad0cfc8f664c33998410de5bf646ed",
     "plausible": {
       "src": "https://plausible.shipsolo.io/js/script.js",

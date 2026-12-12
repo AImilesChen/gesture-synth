@@ -5,9 +5,8 @@
     "/images/pinch-practice.png",
     "/images/rest-phrase.png",
     "/images/vision-manifest.json",
-    "/images/entities/one-selected-clip.svg",
-    "/images/entities/multiple-selected-clips.svg",
-    "/images/entities/delivery-allowance.svg"
+    "/images/entities/single-clip-export.svg",
+    "/images/entities/batch-clip-export.svg"
   ],
   "missing": []
 }

@@ -1,37 +1,34 @@
 {
   "title": "Gesture Synth Contact",
-  "description": "Send the owner a message about playing chords, exporting MIDI, billing, or privacy.",
+  "description": "Send a message about playing chords, signing in, billing or your personal data.",
   "h1": "Contact",
   "heroText": "Gesture Synth is an independent site run by its owner. Write through the form on this page and leave an email for a reply; there is no guaranteed response time.",
   "ctas": [],
   "sections": [
     {
-      "id": "message-details",
-      "title": "What to include",
-      "body": "Pick the details that fit your message. Leave out passwords, full card numbers and camera footage.",
-      "items": [
-        {
-          "title": "Playing or exporting",
-          "body": "For browser compatibility or an unexpected result, give your device and browser version, what you tried, and what happened instead of the chord or download you expected."
-        },
-        {
-          "title": "Feature requests",
-          "body": "Describe the musical task you’re trying to do and where you get stuck."
-        },
-        {
-          "title": "Billing",
-          "body": "Include the email used to subscribe. For a disputed charge or renewal, see [cancellation and refunds](/refunds/) for the details to send."
-        },
-        {
-          "title": "Privacy",
-          "body": "Say which information you want reviewed or deleted. See the [privacy policy](/privacy/) for how the site handles your message."
-        }
-      ]
+      "id": "playing",
+      "title": "Playing and feature requests",
+      "body": "For browser compatibility or a chord that sounds wrong, name your device and browser, what you played, and what you expected to hear. For a feature request, describe the musical task you want to finish."
     },
     {
-      "id": "support-scope",
-      "title": "Outside our support",
-      "body": "The owner cannot troubleshoot your music software or repair your camera."
+      "id": "account",
+      "title": "Sign-in and billing",
+      "body": "For a sign-in problem, give the account email and tell us where you got stuck. For billing, add the date of the charge; never send passwords or card details."
+    },
+    {
+      "id": "privacy",
+      "title": "Privacy requests",
+      "body": "For a correction or deletion request, tell us which information the request concerns. See the [Privacy Policy](/privacy/) for your options."
+    },
+    {
+      "id": "scope",
+      "title": "Support for this instrument",
+      "body": "The form is for this site, not for repairing webcams or troubleshooting other music software."
     }
-  ]
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "url": "https://gesturesynthonline.com/contact/"
+  }
 }

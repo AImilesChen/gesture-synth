@@ -1,42 +1,41 @@
 {
   "title": "Gesture Synth Pricing",
-  "description": "Compare free play and Pro production exports. See monthly and yearly billing, export allowances, and how to cancel.",
-  "h1": "Gesture Synth pricing",
-  "heroText": "Choose Free to practice a phrase or Pro to bring your playing into a music project.",
+  "description": "Compare Free practice with Pro production exports. See monthly and yearly prices, export allowances, and subscription terms.",
+  "h1": "Gesture Synth Pricing",
+  "heroText": "Choose Free for practice or Pro to take your playing into a music project.",
   "ctas": [
     {
       "label": "Play free",
       "href": "/",
-      "primary": false,
-      "product": "free"
+      "primary": true
     }
   ],
   "sections": [
     {
       "id": "plans",
       "title": "Plans",
-      "body": "Pro subscriptions are not currently available for purchase.",
+      "body": "Pro is not available to buy yet.",
       "items": [
         {
           "title": "Free",
-          "body": "$0. Play with hand gestures, touch or a keyboard. Practice and replay clips without signing in."
+          "body": "$0. Play with your webcam, keyboard, mouse, or touchscreen. Practice and replay clips without signing in."
         },
         {
           "title": "Pro",
-          "body": "$9 a month. Edit your performance in a music editor. Export up to 20 batches per month, with up to 5 clips per batch and 120 seconds per clip."
+          "body": "$9 a month. For a project you're working on now. The plan includes 20 export batches per month, up to 5 clips per batch, and up to 120 seconds per clip."
         },
         {
           "title": "Pro",
-          "body": "$7.50/month equivalent. Save 17%. Billed $90 yearly. The features and export allowance are the same as on monthly billing."
+          "body": "$7.50 a month equivalent, billed $90 yearly. Save 17% compared with monthly billing. For projects that span several months, with the same export allowance as monthly Pro."
         }
       ]
     },
     {
       "id": "comparison",
       "title": "Compare export options",
-      "body": "Playback stays free. The difference is what you can take into your editor.",
+      "body": "Pro downloads aren't available yet. The table shows the planned formats.",
       "table": {
-        "caption": "Free and Pro",
+        "caption": "Planned export formats",
         "columns": [
           "Output",
           "Free",
@@ -47,30 +46,32 @@
             "cells": [
               "One selected clip",
               "No export",
-              "MIDI file"
+              "MIDI file (planned)"
             ],
-            "recordKey": "one-selected-clip",
-            "observedAt": "2026-12-02T11:58:51.207Z"
+            "status": "working",
+            "recordKey": "single-clip-export",
+            "evidenceRefs": [
+              "ev_072"
+            ],
+            "observedAt": "2026-12-11",
+            "sourceUrl": "https://gesturesynthonline.com/pricing/"
           },
           {
             "cells": [
               "Multiple selected clips",
               "No export",
-              "ZIP of MIDI files"
+              "ZIP of MIDI files (planned)"
             ],
-            "recordKey": "multiple-selected-clips",
-            "observedAt": "2026-12-02T11:58:51.207Z"
-          },
-          {
-            "cells": [
-              "Delivery allowance",
-              "Not included",
-              "Monthly batch allowance"
+            "status": "working",
+            "recordKey": "batch-clip-export",
+            "evidenceRefs": [
+              "ev_072"
             ],
-            "recordKey": "delivery-allowance",
-            "observedAt": "2026-12-02T11:58:51.207Z"
+            "observedAt": "2026-12-11",
+            "sourceUrl": "https://gesturesynthonline.com/pricing/"
           }
-        ]
+        ],
+        "lastCheckedAt": "2026-12-11"
       }
     },
     {
@@ -81,20 +82,20 @@
   ],
   "faq": [
     {
-      "question": "When would a subscription renew?",
-      "answer": "The billing period is monthly or yearly. See the [subscription terms](/terms/) for how a renewal works. Pro is not currently available to buy."
+      "question": "When would my subscription renew?",
+      "answer": "It would renew at the end of the billing period you choose, unless canceled. See the [subscription terms](/terms/) for renewal details. Hosted checkout would show any tax before payment."
     },
     {
-      "question": "When is an export counted?",
-      "answer": "A successful delivery counts as one batch. An exact retry of the same delivery does not use another batch. The quota resets monthly from your subscription start date, including on yearly billing."
+      "question": "When does a batch count?",
+      "answer": "A successful delivery counts as one batch. An exact retry of that delivery does not use another batch. Your allowance resets monthly from your subscription start date, including with yearly billing."
     },
     {
       "question": "How do I stop renewal?",
-      "answer": "For help with a subscription, use the [contact form](/contact/). Do not send card details. Keep a copy of files you have already downloaded."
+      "answer": "Use the [contact form](/contact/) for help with your subscription. Don't include card details. Keep a copy of files you've already downloaded."
     },
     {
       "question": "How do I request a refund?",
-      "answer": "Follow the steps in the [refund policy](/refunds/). Canceling a renewal does not itself request a refund. Your statutory rights still apply."
+      "answer": "Follow the steps in the [refund policy](/refunds/). Canceling renewal does not by itself request a refund. Your statutory rights still apply."
     }
   ],
   "schema": {
@@ -106,14 +107,51 @@
           {
             "@type": "ListItem",
             "position": 1,
-            "name": "Gesture Synth",
-            "item": "https://site.example/"
+            "name": "Play",
+            "item": "https://gesturesynthonline.com/"
           },
           {
             "@type": "ListItem",
             "position": 2,
             "name": "Pricing",
-            "item": "https://site.example/pricing/"
+            "item": "https://gesturesynthonline.com/pricing/"
+          }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "When would my subscription renew?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "It would renew at the end of the billing period you choose, unless canceled. See the <a href=\"https://gesturesynthonline.com/terms/\">subscription terms</a> for renewal details. Hosted checkout would show any tax before payment."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "When does a batch count?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "A successful delivery counts as one batch. An exact retry of that delivery does not use another batch. Your allowance resets monthly from your subscription start date, including with yearly billing."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do I stop renewal?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Use the <a href=\"https://gesturesynthonline.com/contact/\">contact form</a> for help with your subscription. Don't include card details. Keep a copy of files you've already downloaded."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do I request a refund?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Follow the steps in the <a href=\"https://gesturesynthonline.com/refunds/\">refund policy</a>. Canceling renewal does not by itself request a refund. Your statutory rights still apply."
+            }
           }
         ]
       }

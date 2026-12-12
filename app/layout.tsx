@@ -2,9 +2,11 @@
 // pipeline (compiled, hashed, and linked into the document head). PageRenderer
 // owns <html>/<head>, but Next 16 hoists imported stylesheets into the
 // rendered head via React's stylesheet precedence, so the link lands beside
-// the site's recipe sheet.
+// the site's recipe sheet. app/frame.css (the platform's layout kit: the page's
+// lines, spacing and type scale) comes first, so the site's own sheet wins on
+// every look.
+import "./frame.css";
 import "./globals.css";
-import AnalyticsTags from "../components/AnalyticsTags";
 
 export const metadata = {
   title: "Shipsite Generated Site",
@@ -12,10 +14,5 @@ export const metadata = {
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
-  return (
-    <>
-      {children}
-      <AnalyticsTags />
-    </>
-  );
+  return children;
 }
