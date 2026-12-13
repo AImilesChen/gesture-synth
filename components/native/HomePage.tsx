@@ -1,5 +1,6 @@
 import { Fragment } from 'react';
 import { SiteHeader, SiteFooter } from '../site/SiteChrome';
+import { SiteEvents } from '../SiteEvents';
 import type { NativeRouteProps } from './registry';
 import { chords, practicePhrase } from '../../lib/synth';
 import { formatMessage, uiStringsFor } from '../../lib/ui-strings';
@@ -29,7 +30,7 @@ function RecoveryGuide({body}: {body: string}) {
 export default function HomePage({content,config}: NativeRouteProps) {
   const t = uiStringsFor(config.language);
   const defaultBank = chords(0);
-  return <><SiteHeader config={config}/><main id="main-content" className="shell home-page">
+  return <><SiteEvents/><SiteHeader config={config}/><main id="main-content" className="shell home-page">
     <div className="opening"><h1>{content.h1}</h1><p className="lead"><Inline text={content.heroText}/></p></div>
     <Instrument t={t} exportEnabled={config.publicSalesAllowed}/>
     <div className="instrument-notes">{content.sections.map(section => <section className="note-section" key={section.id} id={section.id === 'instrument' ? 'manual-guide' : section.id}>
