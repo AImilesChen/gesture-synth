@@ -40,10 +40,11 @@ export async function storeEvent(request, env, url) {
   const visit = request.headers.get('x-shipsite-qa-visit');
   const subject = visit && /^[a-zA-Z0-9_.-]{1,100}$/.test(visit) ? `qa:${visit}` : await networkSubject(request, 60);
   if (!await allowed(env.DB, 'site_events', subject, 60, 120)) return response('rate_limited', 429);
+  const sid = typeof event.sid === 'string' && /^[0-9a-f]{16}$/.test(event.sid) ? event.sid : null;
   const now = new Date();
   await env.DB.batch([
-    env.DB.prepare('INSERT INTO shipsite_events(id,name,path,props,occurred_at,sid) VALUES(?,?,?,?,?,NULL)')
-      .bind(`evt_${id()}`, name, path, JSON.stringify(props), now.toISOString()),
+    env.DB.prepare('INSERT INTO shipsite_events(id,name,path,props,occurred_at,sid) VALUES(?,?,?,?,?,?)')
+      .bind(`evt_${id()}`, name, path, JSON.stringify(props), now.toISOString(), sid),
     env.DB.prepare('DELETE FROM shipsite_events WHERE occurred_at < ?').bind(new Date(now.getTime() - 90 * 86400000).toISOString()),
   ]);
   return new Response(null, { status: 204, headers: { 'Cache-Control': 'no-store' } });
