@@ -165,27 +165,36 @@ export default function Instrument({ t, exportPage = false, exportEnabled = fals
   const bank = chords(key), running = ['requesting','initializing','ready'].includes(camera);
   const output = (label: string, held: boolean) => formatMessage(held ? t.sounding : t.released,{chord:label});
   const cameraStatus = camera === 'off' ? t.cameraOff : camera === 'ready' ? hand === null ? t.noHand : pinch ? t.pinched : t.openHand : t[camera];
-  return <section id="instrument" className="stage" aria-label={t.instrument} data-tool-id="manual-play" data-capability="manual-play" data-operation="manual-play">
-    <div className="head" data-tool-id="camera-play" data-capability="camera-play" data-operation="camera-play">
-      <div><h2>{running ? t.gesture : t.manual}</h2><p>{running ? t.gestureHint : t.manualHint}</p></div>
-      <button type="button" className="camera" data-tool-primary onClick={toggleCamera}>{running ? t.stopCamera : t.startCamera}</button>
-    </div>
-    <div className="ss-stack performance" data-camera-ready={camera === 'ready'}>
-      <div className="pads" role="group" aria-label={t.pads}>{bank.map(({label},lane) => <button type="button" className="pad" key={lane} data-pad={lane+1} aria-pressed={voice?.lane === lane} data-target={step !== null && phrase[step] === lane}
+  const pads = <div className="pads" role="group" aria-label={t.pads}>{bank.map(({label},lane) => <button type="button" className="pad" key={lane} data-pad={lane+1} aria-pressed={voice?.lane === lane} data-target={step !== null && phrase[step] === lane}
         onPointerDown={e => { if (e.button === 0) { e.currentTarget.setPointerCapture(e.pointerId); play(lane,`pointer-${e.pointerId}`); } }}
         onPointerUp={e => release(`pointer-${e.pointerId}`)} onPointerCancel={e => release(`pointer-${e.pointerId}`)} onLostPointerCapture={e => release(`pointer-${e.pointerId}`)}
         onKeyDown={e => { if (!e.repeat && (e.key === ' ' || e.key === 'Enter')) { e.preventDefault(); play(lane,`pad-${lane}`); } }}
         onKeyUp={e => { if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); release(`pad-${lane}`); } }}
         onBlur={() => release(`pad-${lane}`)} onClick={e => { if (!e.detail) { play(lane,`click-${lane}`); window.setTimeout(() => release(`click-${lane}`),160); } }}>
-        {label}<span>{formatMessage(t.padKey,{key:lane+1})}</span></button>)}</div>
-      <div className="ss-body" data-aside={camera === 'ready' ? true : undefined}>
-        <div className="camera-area" hidden={camera !== 'ready'}>
-          <div className="camera-preview">
+        {label}<span>{formatMessage(t.padKey,{key:lane+1})}</span></button>)}</div>;
+  const cameraHead = <div className={exportPage ? "head" : "ss-stack"} data-tool-id="camera-play" data-capability="camera-play" data-operation="camera-play">
+      <div><h2>{!exportPage || running ? t.gesture : t.manual}</h2><p>{!exportPage || running ? t.gestureHint : t.manualHint}</p></div>
+      <button type="button" className="camera" data-tool-primary onClick={toggleCamera}>{running ? t.stopCamera : t.startCamera}</button>
+    </div>;
+  return <section id="instrument" className="stage" aria-label={t.instrument} data-tool-id="manual-play" data-capability="manual-play" data-operation="manual-play">
+    {exportPage && cameraHead}
+    <div className="ss-stack performance" data-camera-ready={camera === 'ready'}>
+      {exportPage && pads}
+      <div className="ss-body" data-aside={!exportPage || camera === 'ready' ? true : undefined}>
+        <div className="camera-area" hidden={exportPage && camera !== 'ready'}>
+          <div className="camera-preview" data-idle={!exportPage && camera !== 'ready'}>
+            {!exportPage && camera !== 'ready' && <svg viewBox="0 0 720 390" aria-hidden="true" className="scope">
+              {Array.from({length:121},(_,i) => {
+                const amplitude = 2 + 94 * Math.exp(-(((i-60)/30)**2)) * Math.abs(Math.cos(i*0.21)*0.7+Math.cos(i*0.42)*0.3);
+                return <path key={i} d={`M${i*6} ${195-amplitude}v${2*amplitude}`} stroke="currentColor" strokeWidth="3" strokeLinecap="round"/>;
+              })}
+            </svg>}
             <video ref={video} muted playsInline aria-label={t.cameraPreview}/>
             <div className="camera-lanes" aria-hidden="true">{bank.map(({label},lane) => <span key={label} data-current={hand === lane}>{label}</span>)}</div>
           </div>
         </div>
         <div className="performance-controls">
+          {!exportPage && cameraHead}
           <div className="feedback">
             <p role="status" data-tool-output data-state={voice ? 'sounding' : released ? 'released' : 'ready'}>{voice ? output(voice.label,true) : released ? output(released,false) : t.ready}</p>
             <p role="status" data-camera-status>{cameraStatus}</p>
@@ -205,6 +214,7 @@ export default function Instrument({ t, exportPage = false, exportEnabled = fals
           </div>
         </div>
       </div>
+    {!exportPage && pads}
     </div>
     {empty && <p role="status">{t.noNotes}</p>}
     {clips.length > 0 && !recording && <ClipPlayer key={clips.at(-1)?.id} t={t} clips={clips} stop={haltPreview} release={release} />}
