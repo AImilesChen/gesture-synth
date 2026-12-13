@@ -4,6 +4,7 @@ import { SiteEvents } from '../SiteEvents';
 import type { NativeRouteProps } from './registry';
 import { chords, practicePhrase } from '../../lib/synth';
 import { formatMessage, uiStringsFor } from '../../lib/ui-strings';
+import { Faq } from '../Layout';
 import Instrument from './Instrument';
 
 export function Inline({text}: {text:string}) {
@@ -30,11 +31,15 @@ function RecoveryGuide({body}: {body: string}) {
 export default function HomePage({content,config}: NativeRouteProps) {
   const t = uiStringsFor(config.language);
   const defaultBank = chords(0);
-  return <><SiteEvents/><SiteHeader config={config}/><main id="main-content" className="shell home-page">
-    <div className="opening"><h1>{content.h1}</h1><p className="lead"><Inline text={content.heroText}/></p></div>
+  return <><SiteEvents/><SiteHeader config={config}/><main id="main-content" className="home-page">
+    <div className="shell pb-l">
+    <div className="py-s"><h1 className="text-2 font-bold">{content.h1}</h1></div>
     <Instrument t={t} exportEnabled={config.publicSalesAllowed}/>
-    <div className="instrument-notes">{content.sections.map(section => <section className="note-section" key={section.id} id={section.id === 'instrument' ? 'manual-guide' : section.id}>
-      {section.id === 'closing' && content.faq?.length ? <section className="questions"><h2>{t.frequentlyAsked}</h2>{content.faq.map(entry => <details key={entry.question}><summary>{entry.question}</summary><p><Inline text={entry.answer}/></p></details>)}</section> : null}
+    </div>
+    <div className="instrument-notes"><div className="shell">
+    <p className="note-section pb-l"><Inline text={content.heroText}/></p>
+    {content.sections.map(section => <section className="note-section" key={section.id} id={section.id === 'instrument' ? 'manual-guide' : section.id}>
+      {section.id === 'play-again' && content.faq?.length ? <section className="questions ss-stack"><h2>{t.frequentlyAsked}</h2><Faq items={content.faq.map(entry => ({question:entry.question,answer:<Inline text={entry.answer}/>}))}/></section> : null}
       <h2>{section.title}</h2>
       {section.id === 'resume-after-leaving-frame' ? <RecoveryGuide body={section.body}/> : <p><Inline text={section.body}/></p>}
       {section.items && <dl>{section.items.map(item => <div key={item.title}><dt>{item.title}</dt><dd><Inline text={item.body}/></dd></div>)}</dl>}
@@ -42,8 +47,8 @@ export default function HomePage({content,config}: NativeRouteProps) {
         <figcaption>{t.practiceFigure}</figcaption>
         <ol>{practicePhrase.map(lane => <li key={lane}><strong>{defaultBank[lane].label}</strong><span>{formatMessage(t.practiceFigureKey,{number:lane+1})}</span></li>)}</ol>
       </figure>}
-      {section.steps && <ol>{section.steps.map(step => <li key={step.title}><h3>{step.title}</h3><p><Inline text={step.body}/></p></li>)}</ol>}
-      {section.id === 'closing' && content.ctas[1] && <a className="button primary" href={content.ctas[1].href}>{content.ctas[1].label}</a>}
-    </section>)}</div>
+      {section.steps && <ol className="ss-stack">{section.steps.map(step => <li key={step.title}><h3>{step.title}</h3><p><Inline text={step.body}/></p></li>)}</ol>}
+      {section.id === 'play-again' && content.ctas[0] && <a className="button primary" href={content.ctas[0].href}>{content.ctas[0].label}</a>}
+    </section>)}</div></div>
   </main><SiteFooter config={config}/></>;
 }
