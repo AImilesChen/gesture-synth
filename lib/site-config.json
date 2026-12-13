@@ -267,6 +267,7 @@
     "sectionSequence": [
       "instrument",
       "gestures",
+      "resume-after-leaving-frame",
       "first-phrase",
       "camera-and-compatibility",
       "play-again"
@@ -593,6 +594,10 @@
           {
             "type": "steps",
             "source": "gestures"
+          },
+          {
+            "type": "prose",
+            "source": "resume-after-leaving-frame"
           },
           {
             "type": "media",

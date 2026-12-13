@@ -50,6 +50,11 @@
       ]
     },
     {
+      "id": "resume-after-leaving-frame",
+      "title": "How to keep playing after your hand leaves the frame",
+      "body": "If the chord stops when your hand leaves the webcam frame, bring one hand back into view with your thumb and index finger apart and both fingertips visible. Once the instrument detects your hand again, pinch to sound a chord. Keep the pinch closed and slide sideways to change chords.\n\n**Quick guide:** Hand back in frame → Pinch → Slide sideways\n\n[Try it in the instrument](#instrument)"
+    },
+    {
       "id": "first-phrase",
       "title": "Practice a short phrase",
       "body": "Give yourself a simple goal: two deliberate chord changes and a clean stop. Start with neighboring zones so you can listen to the change instead of searching for the next chord.",
