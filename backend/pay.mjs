@@ -3,6 +3,7 @@ import { getSession } from './auth.mjs';
 import { fail, json, redirect } from './http.mjs';
 import { openBilling, paymentStatus } from './stripe-checkout.mjs';
 import { stripeEvent } from './stripe.mjs';
+import { applyStripeEvent, checkoutResult } from './stripe-entitlements.mjs';
 
 const methods = new Map([
   ['/api/pay/checkout', ['GET', 'POST']], ['/api/pay/portal', ['GET', 'POST']],
@@ -18,8 +19,9 @@ export async function paymentRoute(request, env, url) {
   }
   if (url.pathname === '/api/pay/return') return redirect('/#instrument', 302);
   if (url.pathname === '/api/pay/plan' && url.searchParams.has('session_id')) {
-    // No provider sessions can be created in this release.
-    return json({status: 'pending', plan: null, paid: false});
+    const account = await getSession(request, env);
+    if (!account) return fail(401, 'sign_in_required');
+    return checkoutResult(env, account, url.searchParams.get('session_id'));
   }
   if (url.pathname === '/api/pay/plan' || url.pathname === '/api/pay/entitlement') {
     const session = await getSession(request, env);
@@ -47,7 +49,7 @@ export async function paymentRoute(request, env, url) {
   if (url.pathname === '/api/pay/webhook') {
     const event = await stripeEvent(request, env);
     if (event instanceof Response) return event;
-    return fail(503, 'payments_not_connected');
+    return applyStripeEvent(event, env);
   }
   return openBilling(request, env, url);
 }

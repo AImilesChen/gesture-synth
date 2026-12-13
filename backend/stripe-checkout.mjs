@@ -36,6 +36,7 @@ export async function openBilling(request, env, url) {
     if (checkout && stripeMode(env) === 'live' && env.STRIPE_LIVE_CHECKOUT !== 'enabled') return error(503, 'sales_not_open');
     if (!key || !env.DB || !project || (checkout && (!item.price || !item.product))) return error(503, 'payments_not_connected');
     if (!session) return signIn();
+    if (checkout && stripeMode(env) === 'live' && !env.STRIPE_WEBHOOK_SECRET) return error(503, 'payments_not_connected');
     let customer = (await env.DB.prepare('SELECT customer_id FROM payment_customers WHERE account_id = ?').bind(session.id).first())?.customer_id;
     if (!customer && checkout) {
       const created = await stripe(key, 'customers', { email: session.email, 'metadata[shipsite_project_id]': project,
