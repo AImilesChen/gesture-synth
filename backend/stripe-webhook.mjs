@@ -1,19 +1,26 @@
 import { fail, json } from './http.mjs';
-import { catalog, stripe, stripeEvent, stripeKey, stripeMode } from './stripe.mjs';
+import { catalog, fulfillmentReady, stripe, stripeEvent, stripeKey, stripeMode } from './stripe.mjs';
 
 const reference = value => typeof value === 'string' ? value : value?.id;
 const matches = (value, prefix) => typeof value === 'string' && value.startsWith(prefix) && /^[a-zA-Z0-9_]+$/.test(value);
 const acknowledged = () => json({ received: true });
 
 export async function handleStripeWebhook(request, env) {
-  const key = stripeKey(env);
-  if (!env.STRIPE_WEBHOOK_SECRET) return fail(503, 'webhook_not_configured');
   const event = await stripeEvent(request, env);
   if (event instanceof Response) return event;
   if (event?.livemode !== (stripeMode(env) === 'live') || !Number.isSafeInteger(event.created)) return fail(400, 'invalid_event');
-  if (!key || !env.DB || !env.SHIPSITE_PROJECT_ID) return fail(503, 'payments_not_connected');
   const object = event.data?.object;
-  if (!object) return fail(400, 'invalid_event');
+  if (!object || typeof event.type !== 'string') return fail(400, 'invalid_event');
+  if (!fulfillmentReady(env)) return fail(503, 'payments_not_connected');
+  const key = stripeKey(env);
+  try {
+    return await processEvent(event, object, key, env);
+  } catch {
+    return fail(503, 'payment_processing_unavailable');
+  }
+}
+
+async function processEvent(event, object, key, env) {
   const fetchStripe = (resource, id) => stripe(key, `${resource}/${encodeURIComponent(id)}`);
   let invoice;
   let charge;
@@ -56,14 +63,14 @@ export async function handleStripeWebhook(request, env) {
   const id = account.account_id;
   const cancel = sub.cancel_at_period_end || sub.cancel_at ? 1 : 0;
   if (event.type === 'checkout.session.completed') {
-    if (object.mode === 'subscription' && object.client_reference_id === id && reference(object.customer) === customer && matches(object.id, 'cs_')) {
+    if (object.mode === 'subscription' && object.client_reference_id === id && reference(object.customer) === customer && matches(object.id, `cs_${stripeMode(env)}_`)) {
       await env.DB.prepare('INSERT OR IGNORE INTO payment_checkouts (session_id, account_id, subscription_id) VALUES (?, ?, ?)').bind(object.id, id, subscriptionId).run();
     }
     return acknowledged();
   }
   if (!invoice) {
-    await env.DB.prepare('UPDATE payment_entitlements SET cancel_at_period_end = ? WHERE account_id = ? AND plan = ? AND provider_version >= ?')
-      .bind(cancel || Number(sub.status === 'canceled'), id, plan, sub.created).run();
+    await env.DB.prepare('UPDATE payment_entitlements SET cancel_at_period_end = ? WHERE account_id = ? AND plan = ? AND (subscription_id = ? OR (subscription_id IS NULL AND provider_version >= ?))')
+      .bind(cancel || Number(sub.status === 'canceled'), id, plan, subscriptionId, sub.created).run();
     return acknowledged();
   }
   if (reference(invoice.customer) !== customer || invoice.status !== 'paid' || invoice.currency !== 'usd') return acknowledged();
@@ -78,14 +85,15 @@ export async function handleStripeWebhook(request, env) {
   if (charge.refunded) {
     // Revoke only the refunded billing period, never a newer paid period.
     statements.push(env.DB.prepare(`UPDATE payment_entitlements SET paid_through = 0
-      WHERE account_id = ? AND plan = ? AND paid_through = ? AND provider_version = ?`).bind(id, plan, paidThrough, paidAt));
+      WHERE account_id = ? AND plan = ? AND paid_through = ? AND provider_version = ? AND (subscription_id = ? OR subscription_id IS NULL)`).bind(id, plan, paidThrough, paidAt, subscriptionId));
   } else if (event.type === 'invoice.paid' && ['active', 'past_due', 'canceled'].includes(sub.status)) {
-    statements.push(env.DB.prepare(`INSERT INTO payment_entitlements (account_id, plan, paid_through, cancel_at_period_end, provider_version)
-      VALUES (?, ?, ?, ?, ?) ON CONFLICT(account_id) DO UPDATE SET plan = excluded.plan, paid_through = excluded.paid_through,
-      cancel_at_period_end = excluded.cancel_at_period_end, provider_version = excluded.provider_version
+    statements.push(env.DB.prepare(`INSERT INTO payment_entitlements (account_id, plan, paid_through, cancel_at_period_end, provider_version, subscription_id)
+      VALUES (?, ?, ?, ?, ?, ?) ON CONFLICT(account_id) DO UPDATE SET plan = excluded.plan, paid_through = excluded.paid_through,
+      cancel_at_period_end = excluded.cancel_at_period_end, provider_version = excluded.provider_version, subscription_id = excluded.subscription_id
       WHERE excluded.provider_version > payment_entitlements.provider_version
-         OR (excluded.provider_version = payment_entitlements.provider_version AND excluded.paid_through > payment_entitlements.paid_through AND payment_entitlements.paid_through > 0)`)
-      .bind(id, plan, paidThrough, cancel || Number(sub.status === 'canceled'), paidAt));
+         OR (excluded.provider_version = payment_entitlements.provider_version AND payment_entitlements.paid_through > 0 AND (excluded.paid_through > payment_entitlements.paid_through
+           OR (excluded.paid_through = payment_entitlements.paid_through AND payment_entitlements.subscription_id IS NULL)))`)
+      .bind(id, plan, paidThrough, cancel || Number(sub.status === 'canceled'), paidAt, subscriptionId));
   }
   const purchase = event.type === 'invoice.paid';
   const amount = purchase ? invoice.amount_paid : object.amount_refunded;

@@ -1,10 +1,10 @@
 import { getSession } from './auth.mjs';
 import { fail, json, redirect, sameOrigin, wantsPage } from './http.mjs';
-import { catalog, hostedUrl, stripe, stripeKey, stripeMode, StripeError, tiers } from './stripe.mjs';
+import { catalog, fulfillmentReady, hostedUrl, stripe, stripeKey, stripeMode, StripeError, tiers } from './stripe.mjs';
 
 export function paymentStatus(env) {
   const key = stripeKey(env);
-  return json({ keysBound: Boolean(key), mode: stripeMode(env), project: env.SHIPSITE_PROJECT_ID,
+  return json({ keysBound: Boolean(key), fulfillmentReady: fulfillmentReady(env), mode: stripeMode(env), project: env.SHIPSITE_PROJECT_ID,
     products: Object.fromEntries(Object.entries(catalog(env)).filter(([, item]) => item.product).map(([tier, item]) => [tier, item.product])) });
 }
 
@@ -16,6 +16,7 @@ export async function openBilling(request, env, url) {
     const message = reason === 'no_billing_account' ? 'No purchases are linked to this account. Sign in with the account you used to subscribe, or contact us for help.'
       : reason === 'sales_not_open' ? 'Purchases are not open yet.' : 'Billing is temporarily unavailable. Please try again later.';
     return new Response(`<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Gesture Synth billing</title><main><h1>Gesture Synth billing</h1><p>${message}</p><p><a href="/pricing/">Back to pricing</a> · <a href="/contact/">Contact us</a></p></main></html>`, {
+      status,
       headers: { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store' },
     });
   };
@@ -34,7 +35,7 @@ export async function openBilling(request, env, url) {
     const session = await getSession(request, env);
     if (!checkout && !session) return signIn();
     if (checkout && stripeMode(env) === 'live' && env.STRIPE_LIVE_CHECKOUT !== 'enabled') return error(503, 'sales_not_open');
-    if (!key || !env.DB || !project || (checkout && (!item.price || !item.product))) return error(503, 'payments_not_connected');
+    if (!key || !env.DB || !project || (checkout && !fulfillmentReady(env))) return error(503, 'payments_not_connected');
     if (!session) return signIn();
     let customer = (await env.DB.prepare('SELECT customer_id FROM payment_customers WHERE account_id = ?').bind(session.id).first())?.customer_id;
     if (!customer && checkout) {
