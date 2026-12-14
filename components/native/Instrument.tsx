@@ -174,7 +174,7 @@ export default function Instrument({ t, exportPage = false, exportEnabled = fals
         {label}<span>{formatMessage(t.padKey,{key:lane+1})}</span></button>)}</div>;
   const cameraHead = <div className={exportPage ? "head" : "ss-stack"} data-tool-id="camera-play" data-capability="camera-play" data-operation="camera-play">
       <div><h2>{!exportPage || running ? t.gesture : t.manual}</h2><p>{!exportPage || running ? t.gestureHint : t.manualHint}</p></div>
-      <button type="button" className="camera" data-tool-primary onClick={toggleCamera}>{running ? t.stopCamera : t.startCamera}</button>
+      <button type="button" className={running ? "camera" : "camera self-start"} data-tool-primary onClick={toggleCamera}>{running ? t.stopCamera : t.startCamera}</button>
     </div>;
   return <section id="instrument" className="stage" aria-label={t.instrument} data-tool-id="manual-play" data-capability="manual-play" data-operation="manual-play">
     {exportPage && cameraHead}
