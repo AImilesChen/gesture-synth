@@ -3,12 +3,13 @@ import { getSession } from './auth.mjs';
 import { checkoutReturnPath } from './checkout-return.mjs';
 import { stripeMode } from './stripe.mjs';
 import { fail, json, redirect, wantsPage } from './http.mjs';
-import { openBilling, paymentStatus } from './stripe-checkout.mjs';
+import { checkoutUnavailable, openBilling, paymentStatus } from './stripe-checkout.mjs';
 import { handleStripeWebhook } from './stripe-webhook.mjs';
 
 const methods = new Map([
   ['/api/pay/checkout', ['GET', 'POST']], ['/api/pay/portal', ['GET', 'POST']],
   ['/api/pay/return', ['GET']], ['/api/pay/entitlement', ['GET']],
+  ['/api/pay/checkout-unavailable', ['GET']],
   ['/api/pay/plan', ['GET']], ['/api/pay/status', ['GET']], ['/api/pay/webhook', ['POST']],
 ]);
 
@@ -18,6 +19,7 @@ export async function paymentRoute(request, env, url) {
   if (!allowed.includes(request.method)) {
     return new Response(null, {status: 405, headers: {Allow: allowed.join(', '), 'Cache-Control': 'no-store'}});
   }
+  if (url.pathname === '/api/pay/checkout-unavailable') return checkoutUnavailable(url);
   const returning = url.pathname === '/api/pay/return';
   if (returning || (url.pathname === '/api/pay/plan' && url.searchParams.has('session_id'))) {
     const id = url.searchParams.get('session_id');

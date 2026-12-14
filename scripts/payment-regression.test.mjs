@@ -105,8 +105,22 @@ test('checkout, verified fulfillment, return, quotas and portal use the same acc
   });
   const checkout = '/api/pay/checkout?plan=pro';
   for (const unavailable of [{...bindings, STRIPE_WEBHOOK_SECRET: undefined}, {...bindings, PAYMENT_TEST_SECRET_KEY: 'sk_live_fixture'}, {...bindings, STRIPE_PRO_PRICE_ID: undefined}]) {
-    const response = await page(checkout, account, unavailable);
-    assert.equal(response.status, 503);
+    for (const plan of ['pro', 'pro-annual']) {
+      const path = `/api/pay/checkout?plan=${plan}`;
+      const navigation = await page(path, account, unavailable);
+      assert.equal(navigation.status, 303);
+      const location = navigation.headers.get('Location');
+      assert.equal(location, '/api/pay/checkout-unavailable?status=coming-soon');
+      const fallback = await page(location, account, unavailable);
+      assert.equal(fallback.status, 200);
+      assert.match(fallback.headers.get('Content-Type'), /^text\/html/);
+      const html = await fallback.text();
+      assert.match(html, /Pro checkout is not open yet/);
+      assert.match(html, /href="\/pricing\/"/);
+      const apiError = await send(unavailable, path, {headers: {Accept: 'application/json', Cookie: cookie[account]}});
+      assert.equal(apiError.status, 503);
+      assert.deepEqual(await apiError.json(), {error: 'payments_not_connected'});
+    }
   }
   assert.equal(calls, 0);
   const stripe = await page(checkout);

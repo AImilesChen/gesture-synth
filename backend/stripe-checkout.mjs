@@ -8,17 +8,31 @@ export function paymentStatus(env) {
     products: Object.fromEntries(Object.entries(catalog(env)).filter(([, item]) => item.product).map(([tier, item]) => [tier, item.product])) });
 }
 
+function billingPage(message, status = 200) {
+  return new Response(`<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Gesture Synth billing</title><main><h1>Gesture Synth billing</h1><p>${message}</p><p><a href="/pricing/">Back to pricing</a> · <a href="/contact/">Contact us</a></p></main></html>`, {
+    status,
+    headers: { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store' },
+  });
+}
+
+export function checkoutUnavailable(url) {
+  return billingPage(url.searchParams.get('status') === 'coming-soon'
+    ? 'Pro checkout is not open yet. You can still play and record for free.'
+    : 'We couldn’t open checkout. Return to pricing to try again, or contact us for help.');
+}
+
 export async function openBilling(request, env, url) {
-  const page = wantsPage(request);
+  const page = wantsPage(request) || request.headers.get('Sec-Fetch-Mode') === 'navigate';
   const checkout = url.pathname.endsWith('/checkout');
   const error = (status, reason, upstreamStatus) => {
     if (!page || status === 400) return json({ error: reason, ...(upstreamStatus && { upstream_status: upstreamStatus }) }, status);
-    const message = reason === 'no_billing_account' ? 'No purchases are linked to this account. Sign in with the account you used to subscribe, or contact us for help.'
-      : reason === 'sales_not_open' ? 'Purchases are not open yet.' : 'Billing is temporarily unavailable. Please try again later.';
-    return new Response(`<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Gesture Synth billing</title><main><h1>Gesture Synth billing</h1><p>${message}</p><p><a href="/pricing/">Back to pricing</a> · <a href="/contact/">Contact us</a></p></main></html>`, {
-      status,
-      headers: { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store' },
-    });
+    if (checkout) {
+      const notOpen = reason === 'sales_not_open' || reason === 'payments_not_connected';
+      return redirect(`/api/pay/checkout-unavailable${notOpen ? '?status=coming-soon' : ''}`, 303);
+    }
+    return billingPage(reason === 'no_billing_account'
+      ? 'No purchases are linked to this account. Sign in with the account you used to subscribe, or contact us for help.'
+      : 'Billing is temporarily unavailable. Please try again later.', status);
   };
   if (request.method === 'POST' && !sameOrigin(request, url)) return fail(403, 'origin_required');
   if (request.headers.get('Sec-Fetch-Site') === 'cross-site' && !page) return fail(403, 'origin_required');
