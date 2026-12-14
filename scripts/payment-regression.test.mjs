@@ -104,7 +104,7 @@ test('checkout, verified fulfillment, return, quotas and portal use the same acc
     }
   });
   const checkout = '/api/pay/checkout?plan=pro';
-  for (const unavailable of [{...bindings, STRIPE_WEBHOOK_SECRET: undefined}, {...bindings, PAYMENT_TEST_SECRET_KEY: 'sk_live_fixture'}, {...bindings, STRIPE_PRO_PRICE_ID: undefined}]) {
+  for (const unavailable of [{...bindings, SHIPSITE_ENVIRONMENT: 'production', STRIPE_LIVE_CHECKOUT: 'enabled', PAYMENT_SECRET_KEY: 'sk_live_fixture', STRIPE_WEBHOOK_SECRET: undefined}, {...bindings, PAYMENT_TEST_SECRET_KEY: 'sk_live_fixture'}, {...bindings, STRIPE_PRO_PRICE_ID: undefined}]) {
     for (const plan of ['pro', 'pro-annual']) {
       const path = `/api/pay/checkout?plan=${plan}`;
       const navigation = await page(path, account, unavailable);
@@ -123,7 +123,11 @@ test('checkout, verified fulfillment, return, quotas and portal use the same acc
     }
   }
   assert.equal(calls, 0);
-  const stripe = await page(checkout);
+  const preview = {...bindings, STRIPE_WEBHOOK_SECRET: undefined};
+  const status = await (await send(preview, '/api/pay/status')).json();
+  assert.equal(status.fulfillmentReady, false);
+  assert.equal((await page(checkout, null, preview)).status, 302);
+  const stripe = await page(checkout, account, preview);
   assert.equal(stripe.status, 303);
   assert.equal(new URL(stripe.headers.get('Location')).host, 'checkout.stripe.com');
   const signIn = await page(returnPath, null);

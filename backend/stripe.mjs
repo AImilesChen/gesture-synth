@@ -9,8 +9,11 @@ export function stripeKey(env) {
 }
 // Each Worker gets only its own endpoint secret under this binding name.
 export const stripeSigningSecret = env => typeof env.STRIPE_WEBHOOK_SECRET === 'string' && env.STRIPE_WEBHOOK_SECRET.startsWith('whsec_') ? env.STRIPE_WEBHOOK_SECRET : null;
-export const fulfillmentReady = env => Boolean(stripeKey(env) && stripeSigningSecret(env) && env.DB && env.SHIPSITE_PROJECT_ID &&
+const billingConfigured = env => Boolean(stripeKey(env) && env.DB && env.SHIPSITE_PROJECT_ID &&
   Object.values(catalog(env)).every(({ price, product }) => price?.startsWith('price_') && product?.startsWith('prod_')));
+export const fulfillmentReady = env => billingConfigured(env) && Boolean(stripeSigningSecret(env));
+// Preview opens Stripe test sessions without a public webhook. That never enables fulfillment.
+export const checkoutReady = env => stripeMode(env) === 'test' ? billingConfigured(env) : fulfillmentReady(env);
 export class StripeError extends Error {
   constructor(status) {
     super('Stripe request failed');
