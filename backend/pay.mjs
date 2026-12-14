@@ -2,7 +2,7 @@ import { activePro, monthlyUsage, nextReset, planLimits } from './export-limits.
 import { getSession } from './auth.mjs';
 import { fail, json, redirect } from './http.mjs';
 import { openBilling, paymentStatus } from './stripe-checkout.mjs';
-import { stripeEvent } from './stripe.mjs';
+import { handleStripeWebhook } from './stripe-webhook.mjs';
 
 const methods = new Map([
   ['/api/pay/checkout', ['GET', 'POST']], ['/api/pay/portal', ['GET', 'POST']],
@@ -44,10 +44,6 @@ export async function paymentRoute(request, env, url) {
     });
   }
   if (url.pathname === '/api/pay/status') return paymentStatus(env);
-  if (url.pathname === '/api/pay/webhook') {
-    const event = await stripeEvent(request, env);
-    if (event instanceof Response) return event;
-    return fail(503, 'payments_not_connected');
-  }
+  if (url.pathname === '/api/pay/webhook') return handleStripeWebhook(request, env);
   return openBilling(request, env, url);
 }
