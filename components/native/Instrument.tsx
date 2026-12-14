@@ -180,15 +180,9 @@ export default function Instrument({ t, exportPage = false, exportEnabled = fals
     {exportPage && cameraHead}
     <div className="ss-stack performance" data-camera-ready={camera === 'ready'}>
       {exportPage && pads}
-      <div className="ss-body" data-aside={!exportPage || camera === 'ready' ? true : undefined}>
-        <div className="camera-area" hidden={exportPage && camera !== 'ready'}>
-          <div className="camera-preview" data-idle={!exportPage && camera !== 'ready'}>
-            {!exportPage && camera !== 'ready' && <svg viewBox="0 0 720 390" aria-hidden="true" className="scope">
-              {Array.from({length:121},(_,i) => {
-                const amplitude = 2 + 94 * Math.exp(-(((i-60)/30)**2)) * Math.abs(Math.cos(i*0.21)*0.7+Math.cos(i*0.42)*0.3);
-                return <path key={i} d={`M${i*6} ${195-amplitude}v${2*amplitude}`} stroke="currentColor" strokeWidth="3" strokeLinecap="round"/>;
-              })}
-            </svg>}
+      <div className="ss-body" data-aside={camera === 'ready' ? true : undefined}>
+        <div className="camera-area" hidden={camera !== 'ready'}>
+          <div className="camera-preview">
             <video ref={video} muted playsInline aria-label={t.cameraPreview}/>
             <div className="camera-lanes" aria-hidden="true">{bank.map(({label},lane) => <span key={label} data-current={hand === lane}>{label}</span>)}</div>
           </div>
