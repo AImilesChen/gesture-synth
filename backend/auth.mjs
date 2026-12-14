@@ -1,3 +1,4 @@
+import { checkoutReturnPath } from './checkout-return.mjs';
 import { createRemoteJWKSet, jwtVerify } from 'jose';
 import { allowed, fail, json, networkSubject, nowSeconds, randomToken, redirect, sameOrigin, sha, wantsPage } from './http.mjs';
 
@@ -19,7 +20,8 @@ export async function getSession(request, env) {
     JOIN auth_accounts a ON a.id = s.account_id WHERE s.token_hash = ? AND s.expires_at > ?`)
     .bind(await sha(token), nowSeconds()).first();
 }
-const billingReturn = value => ['/api/pay/portal', '/api/pay/checkout?plan=pro', '/api/pay/checkout?plan=pro-annual'].includes(value) ? value : null;
+const billingReturn = value => ['/api/pay/portal', '/api/pay/checkout?plan=pro', '/api/pay/checkout?plan=pro-annual'].includes(value) ? value
+  : typeof value === 'string' && value === checkoutReturnPath(value.slice('/api/pay/return?session_id='.length)) ? value : null;
 const callbackUrl = url => new URL('/api/auth/google/callback', url.origin).href;
 const throttle = async (request, env, scope, cap) => allowed(env.DB, scope, await networkSubject(request, 600), 600, cap);
 const notConnected = request => wantsPage(request) ? redirect('/?sign_in=google_auth_not_configured', 302) : fail(409, 'google_auth_not_configured');

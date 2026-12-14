@@ -7,6 +7,13 @@ export function stripeKey(env) {
   const key = mode === 'test' ? env.PAYMENT_TEST_SECRET_KEY : env.PAYMENT_SECRET_KEY;
   return typeof key === 'string' && new RegExp(`^(sk|rk)_${mode}_`).test(key) ? key : null;
 }
+// Each Worker gets only its own endpoint secret under this binding name.
+export const stripeSigningSecret = env => typeof env.STRIPE_WEBHOOK_SECRET === 'string' && env.STRIPE_WEBHOOK_SECRET.startsWith('whsec_') ? env.STRIPE_WEBHOOK_SECRET : null;
+const billingConfigured = env => Boolean(stripeKey(env) && env.DB && env.SHIPSITE_PROJECT_ID &&
+  Object.values(catalog(env)).every(({ price, product }) => price?.startsWith('price_') && product?.startsWith('prod_')));
+export const fulfillmentReady = env => billingConfigured(env) && Boolean(stripeSigningSecret(env));
+// Preview opens Stripe test sessions without a public webhook. That never enables fulfillment.
+export const checkoutReady = env => stripeMode(env) === 'test' ? billingConfigured(env) : fulfillmentReady(env);
 export class StripeError extends Error {
   constructor(status) {
     super('Stripe request failed');
@@ -34,17 +41,24 @@ export function hostedUrl(value, host) {
 }
 export async function stripeEvent(request, env) {
   const parts = (request.headers.get('Stripe-Signature') || '').split(',').map(part => part.trim());
-  const timestamp = parts.find(part => /^t=\d+$/.test(part))?.slice(2);
-  const candidates = parts.filter(part => /^v1=[a-f0-9]{64}$/.test(part)).map(part => part.slice(3));
-  if (!timestamp || !candidates.length || Math.abs(nowSeconds() - Number(timestamp)) > 300) return fail(400, 'invalid_signature');
-  if (!env.STRIPE_WEBHOOK_SECRET) return fail(400, 'invalid_signature');
-  const raw = await request.text();
+  const timestamps = parts.filter(part => part.startsWith('t='));
+  const timestamp = timestamps[0]?.slice(2);
+  const candidates = parts.filter(part => part.startsWith('v1=')).map(part => part.slice(3));
+  const secret = stripeSigningSecret(env);
+  if (!secret || timestamps.length !== 1 || !/^\d+$/.test(timestamp) || !Number.isSafeInteger(Number(timestamp)) ||
+      Math.abs(nowSeconds() - Number(timestamp)) > 300 || !candidates.length ||
+      candidates.some(signature => !/^[a-f0-9]{64}$/.test(signature))) return fail(400, 'invalid_signature');
+  let raw;
+  try { raw = new Uint8Array(await request.arrayBuffer()); } catch { return fail(400, 'invalid_signature'); }
   const encoder = new TextEncoder();
-  const key = await crypto.subtle.importKey('raw', encoder.encode(env.STRIPE_WEBHOOK_SECRET), { name: 'HMAC', hash: 'SHA-256' }, false, ['verify']);
-  const message = encoder.encode(`${timestamp}.${raw}`);
+  const key = await crypto.subtle.importKey('raw', encoder.encode(secret), { name: 'HMAC', hash: 'SHA-256' }, false, ['verify']);
+  const prefix = encoder.encode(`${timestamp}.`);
+  const message = new Uint8Array(prefix.length + raw.length);
+  message.set(prefix);
+  message.set(raw, prefix.length);
   for (const signature of candidates) {
     if (!await crypto.subtle.verify('HMAC', key, Uint8Array.from(signature.match(/../g), hex => parseInt(hex, 16)), message)) continue;
-    try { return JSON.parse(raw); } catch { return fail(400, 'invalid_event'); }
+    try { return JSON.parse(new TextDecoder('utf-8', { fatal: true }).decode(raw)); } catch { return fail(400, 'invalid_event'); }
   }
   return fail(400, 'invalid_signature');
 }
