@@ -10,10 +10,11 @@ export default function TermsPage({config, content}: NativeRouteProps) {
     <main id="main-content" className="shell terms-page">
       <section className="opening" data-copy="opening">
         <h1>{content.h1}</h1>
-        <p className="lead"><Inline text={content.heroText}/></p>
       </section>
       <Instrument t={t} exportPage exportEnabled={config.publicSalesAllowed}/>
-      <div className="terms-text">{content.sections.map(section => <section key={section.id} id={section.id}>
+      <div className="terms-text">
+        <p className="lead" data-copy="opening"><Inline text={content.heroText}/></p>
+        {content.sections.map(section => <section key={section.id} id={section.id}>
         <h2>{section.title}</h2>
         <p><Inline text={section.body}/></p>
       </section>)}

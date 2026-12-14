@@ -86,3 +86,7 @@ h2{font-size:25px;font-weight:800;line-height:1.2}h3{font-size:18px;font-weight:
 .practice-figure li{background:var(--control);border-radius:6px;padding:8px;display:flex;flex-direction:column;gap:4px}
 .practice-figure strong{font-size:25px;line-height:1.2}
 .practice-figure span{font-size:14px}
+
+/* Shared FAQs use spacing rather than rules to separate questions. */
+.ss-faq{gap:var(--space-xs);border-block-start:0}
+.ss-faq .ss-faq-item{border-block-end:0}
