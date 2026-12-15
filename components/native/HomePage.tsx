@@ -33,7 +33,7 @@ export default function HomePage({content,config}: NativeRouteProps) {
   const defaultBank = chords(0);
   return <><SiteEvents/><SiteHeader config={config}/><main id="main-content" className="home-page">
     <div className="shell pb-l">
-    <div className="py-s"><h1 className="text-2 font-bold">{content.h1}</h1></div>
+    <div className="py-s"><h1 className="text-display font-bold">{content.h1}</h1></div>
     <Instrument t={t} exportEnabled={config.publicSalesAllowed}/>
     </div>
     <div className="instrument-notes"><div className="shell">
@@ -47,7 +47,7 @@ export default function HomePage({content,config}: NativeRouteProps) {
         <figcaption>{t.practiceFigure}</figcaption>
         <ol>{practicePhrase.map(lane => <li key={lane}><strong>{defaultBank[lane].label}</strong><span>{formatMessage(t.practiceFigureKey,{number:lane+1})}</span></li>)}</ol>
       </figure>}
-      {section.steps && <ol className="ss-stack">{section.steps.map(step => <li key={step.title}><h3>{step.title}</h3><p><Inline text={step.body}/></p></li>)}</ol>}
+      {section.steps && <ol className={section.id === 'gestures' ? 'ss-switcher' : 'ss-stack'}>{section.steps.map(step => <li key={step.title}><h3>{step.title}</h3><p><Inline text={step.body}/></p></li>)}</ol>}
       {section.id === 'play-again' && content.ctas[0] && <a className="button primary" href={content.ctas[0].href}>{content.ctas[0].label}</a>}
     </section>)}</div></div>
   </main><SiteFooter config={config}/></>;
