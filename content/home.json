@@ -76,11 +76,11 @@
     {
       "id": "camera-and-compatibility",
       "title": "Camera and sound",
-      "body": "Camera permission is for video only: no microphone is requested. Local processing keeps the webcam picture, hand tracking, and sound generation on your device. Read the [privacy policy](/privacy/) for account and payment data.",
+      "body": "You don’t need a camera to play Gesture Synth online. With focus in the performance area, hold 1 to play C in the default key, then release to stop. Mouse and touch play the same chords: press and hold a pad, then let go to stop. [Go to the performance area](#instrument)",
       "items": [
         {
-          "title": "If the camera is blocked",
-          "body": "Check the site's camera permission in your browser and try again. Camera access requires a secure page and a supported browser; see the [camera access documentation](https://developer.mozilla.org/en-US/docs/Web/API/MediaDevices/getUserMedia)."
+          "title": "Camera permission",
+          "body": "Choose Start camera to play with hand gestures. If you allow access, the preview opens once hand tracking is ready. The instrument asks for camera access, not microphone access. If you deny access, the keys and pads still work. To retry, allow camera access in your browser’s site settings, then choose Start camera again."
         },
         {
           "title": "If your hand drops out",
