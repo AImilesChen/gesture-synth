@@ -22,7 +22,7 @@ const primary = {
   monthlyBalance: 'MIDI exports left this month', quotaLoading: 'Checking export balance…',
   quotaUnavailable: 'Export balance unavailable.', tryAgain: 'Try again',
   quotaReset: 'Resets on the 1st at 00:00 UTC',
-  howTo: 'How to play', returnInstrument: 'Back to the instrument',
+  returnInstrument: 'Back to the instrument',
   goPractice: 'Go to practice controls', goRecord: 'Go to recording controls',
   hintKey: 'Hold 1 to play {chord}', hintTouch: 'Hold a pad to play',
   hintBody: 'Press any pad or use keys 1–7. Release to stop.',

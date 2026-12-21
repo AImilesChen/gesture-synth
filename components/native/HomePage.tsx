@@ -21,8 +21,8 @@ export default function HomePage({content,config}: NativeRouteProps) {
   return <><SiteEvents/><SiteHeader config={config}/><main id="main-content" className="home-page">
     <div className="shell">
       <header className="synth-intro">
-        <div><h1>{content.h1}</h1><p>{content.heroText}</p></div>
-        <a href="#gestures">{t.howTo}</a>
+        <h1>{content.h1}</h1>
+        <p>{content.heroText}</p>
       </header>
       <Instrument t={t} exportEnabled={config.publicSalesAllowed}/>
     </div>

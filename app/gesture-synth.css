@@ -1,17 +1,17 @@
 /* The keyboard, status display and practice controls share one instrument. */
-.synth-intro,.play-console,.camera-box,.stage-actions,.practice-controls,.stage-hints,
+.play-console,.camera-box,.stage-actions,.practice-controls,.stage-hints,
 .midi-bridge,.guide-actions,.phrase-strip,.phrase-strip li,.chord-screen,.performance .feedback {
   display:flex;align-items:center;gap:16px;
 }
-.synth-intro,.stage-hints,.midi-bridge{justify-content:space-between}
+.stage-hints,.midi-bridge{justify-content:space-between}
 .synth-intro{padding:clamp(22px,3.3vw,42px) 0 24px}
 .synth-intro h1{margin:0;font-size:clamp(34px,4vw,54px);font-weight:800;line-height:1.08;letter-spacing:-.038em}
 .synth-intro p{margin:10px 0 0;color:#dcece5;max-width:76ch;font-size:clamp(16px,1.4vw,18px)}
-.home-page :is(.synth-intro,.guide-row,.midi-bridge) a:not(.button),.midi-bridge button{
+.home-page :is(.guide-row,.midi-bridge) a:not(.button),.midi-bridge button{
   display:inline-flex;align-items:center;min-height:44px;color:var(--mint);font-weight:650;text-decoration:underline;text-underline-offset:4px
 }
-.synth-intro a,.midi-bridge a{flex:none}
-.home-page :is(.synth-intro,.guide-row,.midi-bridge) a:not(.button):hover,.midi-bridge button:hover{color:var(--accent)}
+.midi-bridge a{flex:none}
+.home-page :is(.guide-row,.midi-bridge) a:not(.button):hover,.midi-bridge button:hover{color:var(--accent)}
 .stage#instrument{min-height:0;border:1px solid #437065;border-radius:20px;padding:clamp(16px,2.2vw,26px);scroll-margin-top:20px}
 .stage .performance{display:grid;grid-template-columns:minmax(0,1fr);gap:20px}
 .play-console{gap:28px;align-items:stretch}
@@ -110,9 +110,8 @@
   .synth-intro h1{font-size:clamp(24px,8vw,34px);letter-spacing:-.035em}
   .key-instruction{display:none}
   .touch-instruction{display:inline}
-  .synth-intro{align-items:start;gap:6px;flex-direction:column;padding:18px 0 14px}
+  .synth-intro{padding:18px 0 14px}
   .synth-intro p{font-size:15px;margin-top:6px}
-  .synth-intro a{display:none!important}
   .play-console{flex-direction:column;gap:12px}
   .chord-screen{display:none}
   .camera-area{max-width:380px;margin:auto}
