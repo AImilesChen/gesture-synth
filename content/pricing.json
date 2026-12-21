@@ -1,8 +1,8 @@
 {
-  "title": "Gesture Synth Pricing – Free Recording & Pro MIDI Export",
-  "description": "Play and record for free. Export editable MIDI with Pro for $9/month or $90/year. Get 20 exports a month, with up to 5 clips per export.",
+  "title": "Gesture Synth Pricing – Free vs. Pro MIDI Export Plans",
+  "description": "Compare Gesture Synth Free and Pro. Record for free or export MIDI for $9/month or $90/year. Both Pro plans include 20 monthly exports of up to 5 clips each.",
   "h1": "Gesture Synth Pricing",
-  "heroText": "Play and record for free. Get Pro to edit your chords as MIDI in your music software.",
+  "heroText": "Play and record for free. Choose Pro to download your chords as editable MIDI.",
   "ctas": [
     {
       "label": "Play free",
@@ -14,66 +14,66 @@
     {
       "id": "plans",
       "title": "Compare Free and Pro",
-      "body": "Same Pro features and monthly limits either way."
+      "body": "Both Pro plans include the same features and 20 exports per month."
     },
     {
       "id": "free",
       "title": "Free",
-      "body": "Practice in your browser",
+      "body": "For practice and trying out ideas",
       "items": [
         {
           "title": "Play",
-          "body": "with a webcam, keyboard, mouse or touch."
+          "body": "by webcam, keys or touch"
         },
         {
-          "title": "Practice chord changes",
-          "body": "with a guided exercise."
+          "title": "Guided practice",
+          "body": "for chord changes"
         },
         {
           "title": "Record and replay",
-          "body": "up to 2 minutes per clip."
+          "body": "up to 2 minutes per clip"
         },
         {
           "title": "Keep your latest 20 clips",
-          "body": "in this browser tab."
+          "body": "in this tab"
         },
         {
           "title": "No MIDI or ZIP downloads",
-          "body": "of your recordings."
+          "body": "of your recordings"
         }
       ]
     },
     {
       "id": "pro",
       "title": "Pro",
-      "body": "Export editable MIDI",
+      "body": "For projects you finish this month",
       "items": [
         {
           "title": "Everything in Free",
-          "body": "plus editable MIDI downloads."
+          "body": "plus MIDI export"
         },
         {
-          "title": "Choose 1 clip",
-          "body": "to download one MIDI file (.mid)."
+          "title": "20 exports per month",
+          "body": ""
         },
         {
-          "title": "Choose 2–5 clips",
-          "body": "for a ZIP of MIDI files, one per clip."
+          "title": "1 clip",
+          "body": "as a MIDI file (.mid)"
         },
         {
-          "title": "20 exports per month.",
-          "body": "One MIDI file or one ZIP uses one export."
+          "title": "2–5 clips",
+          "body": "as a ZIP of MIDI files"
         },
         {
-          "title": "Up to 2 minutes per clip,",
-          "body": "even in a ZIP."
+          "title": "Up to 2 minutes per clip",
+          "body": ""
         }
       ]
     },
     {
       "id": "comparison",
-      "title": "How far do 20 exports go?",
-      "body": "Start the month with 20 exports. If you recorded five takes, you can download them together or one at a time.",
+      "title": "How many MIDI files can I export?",
+      "body": "Each Pro plan gives you 20 exports per month. One MIDI file or one ZIP uses one export. Here’s how your balance changes if you start with 20 and download five takes of a song.",
       "items": [
         {
           "title": "5 clips together",
@@ -87,8 +87,42 @@
     },
     {
       "id": "sample",
-      "title": "Try a MIDI file before you subscribe",
-      "body": "Import this four-chord example into a MIDI track. Choose a piano or synth, then move a note or change its length. MIDI stores notes and timing. It contains no audio or camera footage."
+      "title": "Try a free Gesture Synth MIDI file",
+      "body": "Download the C–G–Am–F chord progression and drag it onto a MIDI track in your music software. Choose a piano, shorten the final chord in the piano roll, then try a different instrument. The notes and timing are editable. The file contains no audio or camera footage."
+    },
+    {
+      "id": "choice",
+      "title": "Which Gesture Synth plan fits your project?",
+      "body": "Start with Free to practice chord changes, try different keys and record a few takes. If you want to keep the notes after you close the tab or arrange them in a music project, choose Pro before closing the tab.",
+      "items": [
+        {
+          "title": "Monthly for a short project",
+          "body": "If you need MIDI for a three-month project, three payments of $9 total $27. Cancel renewal when you finish. You can still play and record for free."
+        },
+        {
+          "title": "Annual for regular use",
+          "body": "Ten monthly payments cost $90, the same as a full year of Pro Annual. If you use Pro for 12 months, annual billing saves $18 compared with $108 paid monthly. You pay $90 up front."
+        }
+      ]
+    },
+    {
+      "id": "workflow",
+      "title": "Take a recording from Gesture Synth to your DAW",
+      "body": "A digital audio workstation (DAW) lets you arrange your chords with other instruments. Try the free sample first to check how your software handles MIDI.",
+      "items": [
+        {
+          "title": "Record a few takes",
+          "body": "Keep this tab open while you compare recordings. If you plan to subscribe, sign in with Google and complete Stripe checkout, then return to your clips."
+        },
+        {
+          "title": "Choose MIDI or ZIP",
+          "body": "Select a single take for a .mid file. If you want several versions, group up to five into one ZIP. Unzip it to get a separate MIDI file for each take."
+        },
+        {
+          "title": "Build your arrangement",
+          "body": "Import each take onto its own MIDI track. Assign a sound to each track and mute the others while you compare them. Save the project in your DAW to keep your edits."
+        }
+      ]
     },
     {
       "id": "faq",
@@ -98,6 +132,10 @@
   ],
   "faq": [
     {
+      "question": "Is Gesture Synth free to use?",
+      "answer": "Yes. You can play, practice, record and replay without signing in or entering payment details. You can also download the sample MIDI for free. Downloading your own performances requires Pro."
+    },
+    {
       "question": "Can I export 100 clips in a month?",
       "answer": "Yes, if you use all 20 exports and select five clips every time. Selecting just one clip each time gives you 20 MIDI files."
     },
@@ -106,8 +144,8 @@
       "answer": "Each successful delivery counts as one export batch. An exact retry of that delivery does not use another batch. Monthly and yearly Pro both reset to 20 exports on the first of each month at 00:00 UTC. Unused exports do not carry over."
     },
     {
-      "question": "What changes if I pay yearly?",
-      "answer": "Only the billing schedule and cost change. Pay $90 once a year, equivalent to $7.50 per month. You save $18 compared with 12 monthly payments of $9. The export allowance still resets every month."
+      "question": "Does annual billing give me all 240 exports at once?",
+      "answer": "No. Both Pro plans give you 20 exports each calendar month. Annual billing changes the price and renewal date. It does not change the monthly limit or let you borrow future exports."
     },
     {
       "question": "Does Pro save my recordings online?",

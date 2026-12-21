@@ -9,8 +9,8 @@ import type { PageSection } from '../../lib/content';
 import '../../app/pricing.css';
 
 const rates = [
-  { plan:'pro', price:'$9', period:'month', note:'Billed monthly. Cancel future renewals anytime.' },
-  { plan:'pro-annual', price:'$90', period:'year', note:'Billed $90 yearly. Equivalent to $7.50/month.' },
+  { plan:'pro', name:'Monthly', monthly:'$9', rate:'$9/month', note:'Billed $9 monthly' },
+  { plan:'pro-annual', name:'Annual', monthly:'$7.50', rate:'$90/year', note:'Billed $90 yearly' },
 ] as const;
 
 function Benefits({section}: {section:PageSection}) {
@@ -33,45 +33,56 @@ function PianoRoll() {
 
 export default function PricingPage({config,content}: NativeRouteProps) {
   const t=uiStringsFor(config.language);
-  const {plans,free,pro,comparison,sample,faq}=Object.fromEntries(content.sections.map(s=>[s.id,s]));
+  const {plans,free,pro,comparison,sample,choice,workflow,faq}=Object.fromEntries(content.sections.map(s=>[s.id,s]));
   const faqItems=content.faq?.map(f=>({question:f.question,answer:<Inline text={f.answer}/>}));
   return <><SiteEvents/><SiteHeader config={config}/>
     <main className="shell pricing-page" id="main-content">
       <div className="pricing-intro"><h1>{content.h1}</h1><p>{content.heroText}</p></div>
       <section id="plans" aria-label={plans.title}>
-        <fieldset className="billing">
-          <legend className="sr-only">{t.billingPeriod}</legend>
-          <input type="radio" name="billing" id="monthly" defaultChecked/>
-          <label htmlFor="monthly">{t.monthly}</label>
-          <input type="radio" name="billing" id="annual"/>
-          <label htmlFor="annual">{t.annual} · Save $18</label>
-          <p className="allowance-note">{plans.body}</p>
-          <div className="plan-grid">
-            <article className="plan-card free-plan">
-              <div className="plan-heading"><h2>{free.title}</h2><span>{free.body}</span></div>
-              <p className="plan-price"><strong>$0</strong></p>
-              <p className="plan-note">No account required to play or record.</p>
-              <Benefits section={free}/>
-              <div className="plan-action"><a className="button" href="/">{t.playFree}</a>
-                <small>Keep this tab open to keep your clips.</small>
+        <nav className="mobile-rates" aria-label="Jump to a plan">
+          <a href="#free">Free<strong>$0</strong></a>
+          <a href="#pro">Monthly<strong>$9/mo</strong></a>
+          <a href="#pro-annual">Annual<strong>$90/yr</strong></a>
+        </nav>
+        <div className="plan-grid">
+          <article className="plan-card free-plan" id="free">
+            <div className="plan-heading"><h2>{free.title}</h2></div>
+            <p className="plan-purpose">{free.body}</p>
+            <p className="plan-price"><strong>$0</strong></p>
+            <p className="plan-note">No account required</p>
+            <Benefits section={free}/>
+            <div className="plan-action">
+              <a className="button" href="/">{t.playFree}</a>
+              <small>Keep this tab open to keep your clips.</small>
+            </div>
+          </article>
+          {rates.map(({plan,name,monthly,rate,note})=>{
+            const annual=plan==='pro-annual';
+            return <article key={plan} className={`plan-card paid-plan ${plan}`} id={plan}>
+              <div className="plan-heading"><h2>{pro.title} {name}</h2>
+                {annual && <span>Best value</span>}
               </div>
-            </article>
-            {rates.map(({plan,price,period,note})=><article key={plan} className={`plan-card paid-plan ${plan}`}>
-              <div className="plan-heading"><h2>{pro.title}</h2><span>{pro.body}</span></div>
-              <p className="plan-price"><strong>{price}</strong> / {period}</p>
-              <p className="plan-note">{note}</p>
+              <p className="plan-purpose">{annual ? 'For year-round music projects' : pro.body}</p>
+              <p className="plan-price"><strong>{monthly}</strong> / month</p>
+              <p className="plan-note">{note}{annual && <strong>Save $18/year</strong>}</p>
               <Benefits section={pro}/>
-              <div className="plan-action"><CheckoutLink plan={plan} rate={`${price}/${period}`} enabled={Boolean(config.publicSalesAllowed)}/></div>
-            </article>)}
-          </div>
-          <p className="renewals">Subscriptions renew automatically. Cancel future renewals in <a href="/api/pay/portal" data-shipsite-billing-portal>Manage billing</a>. See the <a href="/refunds/">refund policy</a>.</p>
-        </fieldset>
+              <div className="plan-action"><CheckoutLink plan={plan} rate={rate} enabled={Boolean(config.publicSalesAllowed)}/></div>
+            </article>;
+          })}
+        </div>
+        <p className="renewals">{plans.body} Subscriptions renew automatically.<br/>
+          Cancel future renewals in <a href="/api/pay/portal" data-shipsite-billing-portal>Manage billing</a>. See the <a href="/refunds/">refund policy</a>.
+        </p>
       </section>
       <section className="pricing-sample" id="sample">
         <div><h2>{sample.title}</h2><p>{sample.body}</p>
           <a href="/samples/gesture-synth-c-g-am-f.mid" download data-shipsite-sample="true">Download sample MIDI <span aria-hidden="true">↓</span></a>
         </div>
         <PianoRoll/>
+      </section>
+      <section id="choice" className="plan-choice">
+        <div><h2>{choice.title}</h2><p>{choice.body}</p></div>
+        <dl>{choice.items?.map(item=><div key={item.title}><dt>{item.title}</dt><dd>{item.body}</dd></div>)}</dl>
       </section>
       <section id="comparison" className="quota-example">
         <h2>{comparison.title}</h2><p>{comparison.body}</p>
@@ -80,6 +91,10 @@ export default function PricingPage({config,content}: NativeRouteProps) {
         </div>)}</dl>
         <p>Both subscriptions reset to 20 exports on the first of each month at 00:00 UTC.</p>
       </section>
+      <section id="workflow" className="export-guide">
+        <h2>{workflow.title}</h2><p>{workflow.body}</p>
+        <ol>{workflow.items?.map(item=><li key={item.title}><h3>{item.title}</h3><p>{item.body}</p></li>)}</ol>
+      </section>
       <section id="faq">
         <h2>{faq.title}</h2>
         {faqItems?.length ? <Faq items={faqItems}/> : null}
@@ -87,5 +102,6 @@ export default function PricingPage({config,content}: NativeRouteProps) {
           <a href="/terms/">Subscription terms</a><a href="/refunds/">Refund policy</a><a href="/contact/">Contact form</a>
         </div>
       </section>
+      <div className="pricing-end"><a href="/#instrument">{t.returnInstrument}</a><a href="#plans">{plans.title} ↑</a></div>
     </main><SiteFooter config={config}/></>;
 }
