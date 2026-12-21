@@ -1,4 +1,5 @@
 import { checkoutReturnPath } from './checkout-return.mjs';
+import { activePro } from './export-limits.mjs';
 import { createRemoteJWKSet, jwtVerify } from 'jose';
 import { allowed, fail, json, networkSubject, nowSeconds, randomToken, redirect, sameOrigin, sha, wantsPage } from './http.mjs';
 
@@ -20,7 +21,7 @@ export async function getSession(request, env) {
     JOIN auth_accounts a ON a.id = s.account_id WHERE s.token_hash = ? AND s.expires_at > ?`)
     .bind(await sha(token), nowSeconds()).first();
 }
-const billingReturn = value => ['/api/pay/portal', '/api/pay/checkout?plan=pro', '/api/pay/checkout?plan=pro-annual'].includes(value) ? value
+const billingReturn = value => ['/', '/pricing/', '/terms/', '/#clip-export', '/api/pay/portal', '/api/pay/checkout?plan=pro', '/api/pay/checkout?plan=pro-annual'].includes(value) ? value
   : typeof value === 'string' && value === checkoutReturnPath(value.slice('/api/pay/return?session_id='.length)) ? value : null;
 const callbackUrl = url => new URL('/api/auth/google/callback', url.origin).href;
 const throttle = async (request, env, scope, cap) => allowed(env.DB, scope, await networkSubject(request, 600), 600, cap);
@@ -107,7 +108,10 @@ export async function auth(request, env, url) {
       case 'google/callback': return await callback(request, env, url);
       case 'me': {
         const session = await getSession(request, env);
-        return json({ authenticated: Boolean(session), account: session ? { id: session.id, email: session.email } : null });
+        if (!session) return json({authenticated: false, account: null});
+        const entitlement = await env.DB.prepare(`SELECT plan FROM payment_entitlements WHERE account_id = ? AND ${activePro}`).bind(session.id).first();
+        return json({ authenticated: true, account: { id: session.id, email: session.email },
+          plan: entitlement?.plan ?? 'free', subscription: Boolean(entitlement) });
       }
       case 'logout': {
         if (!sameOrigin(request, url)) return fail(403, 'origin_not_allowed');

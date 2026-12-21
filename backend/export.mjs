@@ -1,4 +1,5 @@
 import { getSession } from './auth.mjs';
+import { exportConfigurationError } from './billing-readiness.mjs';
 import { allowed, base64url, fail, json, nowSeconds, randomToken, sameOrigin, sha } from './http.mjs';
 import { encodeClips, normalizeClips } from './midi.mjs';
 import { activePro, currentMonth, monthlyUsage, nextReset, planLimits } from './export-limits.mjs';
@@ -14,10 +15,6 @@ const paid = `EXISTS (SELECT 1 FROM payment_entitlements WHERE account_id = ? AN
 const decode = value => Uint8Array.from(atob(value.replace(/-/g, '+').replace(/_/g, '/')), c => c.charCodeAt(0));
 const claims = r => utf8.encode(JSON.stringify([r.v, r.sub, r.sid, r.iat, r.exp, r.nonce]));
 const signingKey = value => crypto.subtle.importKey('raw', utf8.encode(value), {name:'HMAC', hash:'SHA-256'}, false, ['sign','verify']);
-
-export function paymentsConnected(env) {
-  return Boolean(env.DB && env.PAYMENT_PROVIDER && env.PAYMENTS_CONNECTED === 'true');
-}
 
 async function snapshot(db, session, id = '') {
   return db.prepare(`SELECT ${active} AS active, ${paid} AS paid,
@@ -61,13 +58,10 @@ async function readClips(request) {
 export async function exportRoute(request, env, url) {
   if (!['/api/export','/api/export/receipt'].includes(url.pathname)) return null;
   if (request.method !== 'POST') return new Response(null,{status:405,headers:{Allow:'POST','Cache-Control':'no-store'}});
-  // Credential-less contract samples omit Origin. A configured endpoint never accepts such a request.
-  const origin = request.headers.get('Origin');
-  if (origin !== null && !sameOrigin(request,url)) return fail(403,'origin_not_allowed');
-  const secret = env.EXPORT_RECEIPT_SIGNING_KEY;
-  if (typeof secret !== 'string' || utf8.encode(secret).length < 32) return fail(503,'export_not_connected');
-  if (!paymentsConnected(env)) return fail(503,'payments_not_connected');
   if (!sameOrigin(request,url)) return fail(403,'origin_not_allowed');
+  const error = exportConfigurationError(env);
+  if (error) return fail(503, error);
+  const secret = env.EXPORT_RECEIPT_SIGNING_KEY;
   const receipt = url.pathname.endsWith('/receipt');
   try {
     const session = await getSession(request, env);

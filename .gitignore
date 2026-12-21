@@ -1,0 +1,9 @@
+node_modules/
+.next/
+dist/
+.cache/
+.wrangler/
+*.tsbuildinfo
+.env*
+.dev.vars*
+*.log

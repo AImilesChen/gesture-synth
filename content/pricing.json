@@ -14,7 +14,7 @@
     {
       "id": "plans",
       "title": "Plans",
-      "body": "Pro is not available to buy yet.",
+      "body": "Compare free recording with Pro MIDI downloads.",
       "items": [
         {
           "title": "Free",
@@ -26,16 +26,16 @@
         },
         {
           "title": "Pro",
-          "body": "$7.50 a month equivalent, billed $90 yearly. Save $18 over a year compared with 12 payments at the regular $9 monthly price ($108 total). For projects that span several months, with the same export allowance as monthly Pro."
+          "body": "$7.50 a month equivalent, billed $90 yearly. Save $18 over a year compared with 12 payments at the regular $9 monthly price ($108 total). Includes 20 batches per month, up to 5 clips per batch and 120 seconds per clip."
         }
       ]
     },
     {
       "id": "comparison",
       "title": "Compare export options",
-      "body": "Pro downloads aren't available yet. The table shows the planned formats.",
+      "body": "Pro exports the notes and timing of your recordings. MIDI files do not contain audio or camera footage.",
       "table": {
-        "caption": "Planned export formats",
+        "caption": "Export formats",
         "columns": [
           "Output",
           "Free",
@@ -46,7 +46,7 @@
             "cells": [
               "One selected clip",
               "No export",
-              "MIDI file (planned)"
+              "MIDI file"
             ],
             "status": "working",
             "recordKey": "single-clip-export",
@@ -60,7 +60,7 @@
             "cells": [
               "Multiple selected clips",
               "No export",
-              "ZIP of MIDI files (planned)"
+              "ZIP of MIDI files"
             ],
             "status": "working",
             "recordKey": "batch-clip-export",
@@ -81,16 +81,16 @@
   ],
   "faq": [
     {
-      "question": "When would my subscription renew?",
-      "answer": "It would renew at the end of the billing period you choose, unless canceled. See the [subscription terms](/terms/) for renewal details. Hosted checkout would show any tax before payment."
+      "question": "When does my subscription renew?",
+      "answer": "It renews at the end of the billing period you choose, unless canceled. See the [subscription terms](/terms/) for renewal details. Hosted checkout shows any tax before payment."
     },
     {
       "question": "When does a batch count?",
-      "answer": "A successful delivery counts as one batch. An exact retry of that delivery does not use another batch. Your allowance resets monthly from your subscription start date, including with yearly billing."
+      "answer": "A successful delivery counts as one batch. An exact retry of that delivery does not use another batch. Your allowance resets on the first of each month at 00:00 UTC, including with yearly billing."
     },
     {
       "question": "How do I stop renewal?",
-      "answer": "Use the [contact form](/contact/) for help with your subscription. Don't include card details. Keep a copy of files you've already downloaded."
+      "answer": "Choose Manage billing to cancel renewal. Use the [contact form](/contact/) if you need help. Don't include card details. Keep a copy of files you've already downloaded."
     },
     {
       "question": "How do I request a refund?",
@@ -122,10 +122,10 @@
         "mainEntity": [
           {
             "@type": "Question",
-            "name": "When would my subscription renew?",
+            "name": "When does my subscription renew?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "It would renew at the end of the billing period you choose, unless canceled. See the <a href=\"https://gesturesynthonline.com/terms/\">subscription terms</a> for renewal details. Hosted checkout would show any tax before payment."
+              "text": "It renews at the end of the billing period you choose, unless canceled. See the <a href=\"https://gesturesynthonline.com/terms/\">subscription terms</a> for renewal details. Hosted checkout shows any tax before payment."
             }
           },
           {
@@ -133,7 +133,7 @@
             "name": "When does a batch count?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "A successful delivery counts as one batch. An exact retry of that delivery does not use another batch. Your allowance resets monthly from your subscription start date, including with yearly billing."
+              "text": "A successful delivery counts as one batch. An exact retry of that delivery does not use another batch. Your allowance resets on the first of each month at 00:00 UTC, including with yearly billing."
             }
           },
           {
@@ -141,7 +141,7 @@
             "name": "How do I stop renewal?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Use the <a href=\"https://gesturesynthonline.com/contact/\">contact form</a> for help with your subscription. Don't include card details. Keep a copy of files you've already downloaded."
+              "text": "Choose Manage billing to cancel renewal. Use the <a href=\"https://gesturesynthonline.com/contact/\">contact form</a> if you need help. Don't include card details. Keep a copy of files you've already downloaded."
             }
           },
           {

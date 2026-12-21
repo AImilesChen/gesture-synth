@@ -33,8 +33,8 @@ export async function paymentRoute(request, env, url) {
       WHERE c.session_id = ? AND c.account_id = ? AND ${activePro}`).bind(id, session.id).first();
     const plan = entitlement?.plan ?? null;
     if (!page) return json({status: plan ? 'paid' : 'pending', plan, paid: Boolean(plan), ...(plan && {limits: planLimits[plan]})});
-    const message = plan ? 'Your paid plan is active.' : 'We’re waiting for Stripe to confirm your payment. Check again in a moment.';
-    return new Response(`<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Gesture Synth checkout</title><main><h1>${plan ? 'Payment confirmed' : 'Payment confirmation pending'}</h1><p>${message}</p><p>${plan ? '<a href="/api/pay/portal">Manage or cancel subscription</a>' : `<a href="${target}">Check payment status</a>`} · <a href="/#instrument">Back to the instrument</a></p></main></html>`, {
+    const message = plan ? 'Your paid plan is active. Return to your recordings in this tab to download MIDI.' : 'We’re waiting for Stripe to confirm your payment. Check again in a moment. You don’t need to pay twice.';
+    return new Response(`<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Gesture Synth checkout</title><main><h1>${plan ? 'Payment confirmed' : 'Payment confirmation pending'}</h1><p>${message}</p><p>${plan ? '<a href="/#clip-export">Return to recordings</a> · <a href="/api/pay/portal">Manage or cancel subscription</a>' : `<a href="${target}">Check payment status</a>`} · <a href="/#instrument">Back to the instrument</a></p></main></html>`, {
       headers: {'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store', 'Referrer-Policy': 'no-referrer'},
     });
   }

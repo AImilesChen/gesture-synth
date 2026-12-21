@@ -210,6 +210,7 @@ export default function Instrument({ t, exportPage = false, exportEnabled = fals
       </div>
     {!exportPage && pads}
     </div>
+    {recording && <p>{t.clipLimit}</p>}
     {empty && <p role="status">{t.noNotes}</p>}
     {clips.length > 0 && !recording && <ClipPlayer key={clips.at(-1)?.id} t={t} clips={clips} stop={haltPreview} release={release} />}
     {!recording && (exportPage || clips.length > 0) && <ClipExport t={t} clips={clips} alwaysOpen={exportPage} enabled={exportEnabled}/> }

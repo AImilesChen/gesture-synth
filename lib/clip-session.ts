@@ -29,6 +29,10 @@ export class ClipSession {
 const storageKey = 'gesture-synth.clips.v1';
 let clips: Clip[] = [];
 let didLoad = false;
+export function clipsStored() {
+  try { return sessionStorage.getItem(storageKey) === JSON.stringify(clips); }
+  catch { return false; }
+}
 export function getClips(): Clip[] {
   if (!didLoad && typeof window !== 'undefined') try {
     didLoad = true;
@@ -41,6 +45,7 @@ export function saveClip(session: ClipSession, now: number) {
   const clip = session.finish(now, crypto.randomUUID());
   if (clip) {
     clips = [...getClips(), clip].slice(-20);
+    try { window.sessionStorage.removeItem('gesture-synth.export.v1'); } catch { /* In-memory recording. */ }
     try { window.sessionStorage.setItem(storageKey, JSON.stringify(clips)); } catch { /* Keep the in-memory copy. */ }
   }
   return clip;

@@ -1,10 +1,11 @@
 import { getSession } from './auth.mjs';
 import { fail, json, redirect, sameOrigin, wantsPage } from './http.mjs';
-import { catalog, checkoutReady, fulfillmentReady, hostedUrl, stripe, stripeKey, stripeMode, StripeError, tiers } from './stripe.mjs';
+import { catalog, fulfillmentReady, hostedUrl, stripe, stripeKey, stripeMode, StripeError, tiers } from './stripe.mjs';
+import { salesError } from './billing-readiness.mjs';
 
-export function paymentStatus(env) {
+export async function paymentStatus(env) {
   const key = stripeKey(env);
-  return json({ keysBound: Boolean(key), fulfillmentReady: fulfillmentReady(env), mode: stripeMode(env), project: env.SHIPSITE_PROJECT_ID,
+  return json({ keysBound: Boolean(key), fulfillmentReady: fulfillmentReady(env), checkoutAvailable: !(await salesError(env)), mode: stripeMode(env), project: env.SHIPSITE_PROJECT_ID,
     products: Object.fromEntries(Object.entries(catalog(env)).filter(([, item]) => item.product).map(([tier, item]) => [tier, item.product])) });
 }
 
@@ -48,8 +49,11 @@ export async function openBilling(request, env, url) {
   try {
     const session = await getSession(request, env);
     if (!checkout && !session) return signIn();
-    if (checkout && stripeMode(env) === 'live' && env.STRIPE_LIVE_CHECKOUT !== 'enabled') return error(503, 'sales_not_open');
-    if (!key || !env.DB || !project || (checkout && !checkoutReady(env))) return error(503, 'payments_not_connected');
+    if (checkout) {
+      const unavailable = await salesError(env);
+      if (unavailable) return error(503, unavailable);
+    }
+    if (!key || !env.DB || !project) return error(503, 'payments_not_connected');
     if (!session) return signIn();
     let customer = (await env.DB.prepare('SELECT customer_id FROM payment_customers WHERE account_id = ?').bind(session.id).first())?.customer_id;
     if (!customer && checkout) {

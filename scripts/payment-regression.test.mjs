@@ -3,6 +3,7 @@ import { createHmac } from 'node:crypto';
 import { readFileSync, readdirSync } from 'node:fs';
 import { DatabaseSync } from 'node:sqlite';
 import test from 'node:test';
+import { unzipSync } from 'fflate';
 import worker from '../worker.mjs';
 import { sha } from '../backend/http.mjs';
 import { planLimits } from '../backend/export-limits.mjs';
@@ -10,7 +11,7 @@ import { planLimits } from '../backend/export-limits.mjs';
 const origin = 'https://gesture.example';
 const secret = 'whsec_synthetic_fixture';
 const prices = {STRIPE_PRO_PRICE_ID: 'price_fixture', STRIPE_PRO_PRODUCT_ID: 'prod_fixture', STRIPE_ANNUAL_PRICE_ID: 'price_fixture_year', STRIPE_ANNUAL_PRODUCT_ID: 'prod_fixture'};
-const env = {SHIPSITE_ENVIRONMENT: 'preview', STRIPE_WEBHOOK_SECRET: secret, PAYMENT_TEST_SECRET_KEY: 'sk_test_fixture', SHIPSITE_PROJECT_ID: 'fixture', ...prices};
+const env = {SHIPSITE_ENVIRONMENT: 'preview', STRIPE_WEBHOOK_SECRET: secret, PAYMENT_TEST_SECRET_KEY: 'sk_test_fixture', SHIPSITE_PROJECT_ID: 'fixture', EXPORT_RECEIPT_SIGNING_KEY: 'synthetic-only-export-fixture-key-0001', ...prices};
 const sessionId = 'cs_test_fixture';
 const returnPath = `/api/pay/return?session_id=${sessionId}`;
 const account = 'account-a';
@@ -42,7 +43,7 @@ test('unverifiable webhooks are rejected by the Worker without touching billing'
 function d1(db) {
   return {
     prepare(sql) {
-      return {bind(...params) {
+      return {first: async () => db.prepare(sql).get(), bind(...params) {
         return {first: async () => db.prepare(sql).get(...params), run: async () => ({meta: db.prepare(sql).run(...params)})};
       }};
     },
@@ -54,7 +55,10 @@ function d1(db) {
   };
 }
 
-test('checkout, verified fulfillment, return, quotas and portal use the same account', async t => {
+for (const planName of ['pro', 'pro-annual']) test(planName + ': checkout → invoice → MIDI/ZIP → renewal cancellation → refund', async t => {
+  const meta = {shipsite_project_id:'fixture',shipsite_tier_id:planName};
+  const priceId = planName === 'pro' ? prices.STRIPE_PRO_PRICE_ID : prices.STRIPE_ANNUAL_PRICE_ID;
+  const amount = planName === 'pro' ? 900 : 9000;
   const db = new DatabaseSync(':memory:');
   t.after(() => db.close());
   const migrations = new URL('../migrations/', import.meta.url);
@@ -74,7 +78,7 @@ test('checkout, verified fulfillment, return, quotas and portal use the same acc
   const lookup = `/api/pay/plan?session_id=${sessionId}`;
   const paidAt = now();
   const periodEnd = paidAt + 86400;
-  let upstreamFailure = false;
+  let upstreamFailure = false, refunded = false, cancel = false;
   let calls = 0;
   t.mock.method(globalThis, 'fetch', async (input, init) => {
     calls++;
@@ -88,22 +92,22 @@ test('checkout, verified fulfillment, return, quotas and portal use the same acc
       case '/v1/checkout/sessions':
         assert.equal(init.body.get('success_url'), `${origin}/api/pay/return?session_id={CHECKOUT_SESSION_ID}`);
         assert.equal(init.body.get('client_reference_id'), account);
-        assert.equal(init.body.get('line_items[0][price]'), prices.STRIPE_PRO_PRICE_ID);
+        assert.equal(init.body.get('line_items[0][price]'), priceId);
         return Response.json({url: 'https://checkout.stripe.com/c/pay/cs_test_fixture'});
       case '/v1/billing_portal/sessions':
         assert.equal(init.body.get('customer'), 'cus_fixture');
         return Response.json({url: 'https://billing.stripe.com/p/session/fixture'});
       case '/v1/subscriptions/sub_fixture':
-        return upstreamFailure ? new Response(null, {status: 503}) : Response.json({metadata: meta, customer: 'cus_fixture', status: 'active', created: paidAt - 10, items: {data: [{price: {id: prices.STRIPE_PRO_PRICE_ID, product: prices.STRIPE_PRO_PRODUCT_ID}}]}});
+        return upstreamFailure ? new Response(null, {status: 503}) : Response.json({metadata: meta, customer: 'cus_fixture', status: 'active', cancel_at_period_end: cancel, created: paidAt - 10, items: {data: [{price: {id: priceId, product: prices.STRIPE_PRO_PRODUCT_ID}}]}});
       case '/v1/invoices/in_fixture':
-        return Response.json({id: 'in_fixture', subscription: 'sub_fixture', customer: 'cus_fixture', status: 'paid', currency: 'usd', amount_paid: 900, charge: 'ch_fixture', status_transitions: {paid_at: paidAt}, lines: {data: [{type: 'subscription', price: {id: prices.STRIPE_PRO_PRICE_ID}, period: {end: periodEnd}}]}});
+        return Response.json({id: 'in_fixture', subscription: 'sub_fixture', customer: 'cus_fixture', status: 'paid', currency: 'usd', amount_paid: amount, charge: 'ch_fixture', status_transitions: {paid_at: paidAt}, lines: {data: [{type: 'subscription', price: {id: priceId}, period: {end: periodEnd}}]}});
       case '/v1/charges/ch_fixture':
-        return Response.json({id: 'ch_fixture', customer: 'cus_fixture', invoice: 'in_fixture', paid: true, currency: 'usd'});
+        return Response.json({id: 'ch_fixture', customer: 'cus_fixture', invoice: 'in_fixture', paid: true, refunded, currency: 'usd'});
       default:
         assert.fail(`Unexpected Stripe operation: ${url.pathname}`);
     }
   });
-  const checkout = '/api/pay/checkout?plan=pro';
+  const checkout = '/api/pay/checkout?plan=' + planName;
   for (const unavailable of [{...bindings, SHIPSITE_ENVIRONMENT: 'production', STRIPE_LIVE_CHECKOUT: 'enabled', PAYMENT_SECRET_KEY: 'sk_live_fixture', STRIPE_WEBHOOK_SECRET: undefined}, {...bindings, PAYMENT_TEST_SECRET_KEY: 'sk_live_fixture'}, {...bindings, STRIPE_PRO_PRICE_ID: undefined}]) {
     for (const plan of ['pro', 'pro-annual']) {
       const path = `/api/pay/checkout?plan=${plan}`;
@@ -149,7 +153,7 @@ test('checkout, verified fulfillment, return, quotas and portal use the same acc
   const paid = event('invoice.paid', {id: 'in_fixture'});
   for (let i = 0; i < 2; i++) assert.equal((await webhook(bindings, paid, sign(paid))).status, 200);
   assert.equal(db.prepare("SELECT COUNT(*) n FROM shipsite_events WHERE name = 'purchase'").get().n, 1);
-  assert.deepEqual(await (await api(lookup)).json(), {status: 'paid', plan: 'pro', paid: true, limits: planLimits.pro});
+  assert.deepEqual(await (await api(lookup)).json(), {status: 'paid', plan: planName, paid: true, limits: planLimits[planName]});
   assert.deepEqual(await (await api(lookup, 'account-b')).json(), pending);
   assert.deepEqual(await (await api('/api/pay/plan?session_id=cs_test_unknown', 'account-b')).json(), pending);
   assert.match(await (await page(returnPath)).text(), /Payment confirmed/);
@@ -157,9 +161,81 @@ test('checkout, verified fulfillment, return, quotas and portal use the same acc
   const plan = await (await api('/api/pay/plan')).json();
   assert.deepEqual(plan.plans, Object.fromEntries(Object.entries(planLimits).map(([id, limits]) => [id, {limits}])));
   const entitlement = await (await api('/api/pay/entitlement')).json();
-  assert.equal(entitlement.plan, 'pro');
+  assert.equal(entitlement.plan, planName);
   assert.deepEqual(entitlement.limits, planLimits.pro);
   assert.equal(entitlement.remaining_batches, planLimits.pro.export_batches_per_month);
+  assert.equal((await (await api('/api/auth/me')).json()).plan, planName);
+  assert.equal((await (await api('/api/auth/me', 'account-b')).json()).plan, 'free');
+  const live = {...bindings, SHIPSITE_ENVIRONMENT:'production', PAYMENT_SECRET_KEY:'sk_live_fixture', STRIPE_LIVE_CHECKOUT:'enabled'};
+  const statusOf = async env => (await send(env, '/api/pay/status')).json();
+  assert.equal((await statusOf(live)).checkoutAvailable, true);
+  for (const bad of [{EXPORT_RECEIPT_SIGNING_KEY:undefined},{GOOGLE_CLIENT_ID:undefined},{STRIPE_WEBHOOK_SECRET:undefined},{STRIPE_LIVE_CHECKOUT:undefined}]) {
+    assert.equal((await statusOf({...live,...bad})).checkoutAvailable, false);
+    assert.equal((await page(checkout, null, {...live,...bad})).status, 303);
+  }
+  const receipt = async (id, vars=bindings) => send(vars, '/api/export/receipt', {
+    method:'POST', headers:{Origin:origin,...(id && {Cookie:cookie[id]})}, body:'{}',
+  });
+  assert.equal((await receipt(null,live)).status,401);
+  assert.equal((await receipt('account-b')).status,402);
+  const signed = await (await receipt(account)).json();
+  assert.ok(signed.receipt.sig);
+  const encoded = Buffer.from(JSON.stringify(signed.receipt)).toString('base64url');
+  const clip = {duration_ms:120000, notes:[{pitch:60,velocity:80,start_ms:0,end_ms:500}]};
+  const exportWith = (clips, key=crypto.randomUUID(), token=encoded, owner=account) => send(bindings,'/api/export',{
+    method:'POST', headers:{Origin:origin,Cookie:cookie[owner],'Content-Type':'application/json',
+      'Idempotency-Key':key,'X-Export-Receipt':token}, body:JSON.stringify({clips}),
+  });
+  const delivery = crypto.randomUUID();
+  assert.equal((await exportWith([clip],delivery,encoded,'account-b')).status,403);
+  assert.equal((await exportWith([clip],delivery,'invalid')).status,403);
+  assert.equal((await exportWith([{...clip,duration_ms:120001}])).status,400);
+  assert.equal((await exportWith(Array(6).fill(clip))).status,400);
+  assert.equal(db.prepare('SELECT COUNT(*) n FROM export_batches').get().n,0);
+  const checkMidi = data => {
+    const bytes = Buffer.from(data);
+    assert.equal(bytes.toString('ascii',0,4),'MThd');
+    assert.equal(bytes.readUInt16BE(12),500);
+    assert.equal(bytes.toString('ascii',14,18),'MTrk');
+    assert.equal(bytes.readUInt32BE(18),bytes.length-22);
+    assert.deepEqual([...bytes.subarray(29,38)], [0,144,60,80,131,116,128,60,0]);
+    assert.deepEqual([...bytes.subarray(-3)],[255,47,0]);
+  };
+  for (const res of await Promise.all([exportWith([clip],delivery),exportWith([clip],delivery)])) {
+    assert.equal(res.status,200);
+    assert.equal(res.headers.get('X-Remaining-Batches'),'19');
+    assert.equal(res.headers.get('Content-Type'),'audio/midi');
+    checkMidi(await res.arrayBuffer());
+  }
+  assert.equal((await exportWith([clip,clip],delivery)).status,409);
+  const batch = await exportWith(Array(5).fill(clip));
+  assert.equal(batch.headers.get('X-Remaining-Batches'),'18');
+  assert.equal(batch.headers.get('Content-Type'),'application/zip');
+  const files = unzipSync(new Uint8Array(await batch.arrayBuffer()));
+  assert.equal(Object.keys(files).length,5);
+  Object.values(files).forEach(checkMidi);
+  assert.equal((await (await api('/api/pay/entitlement')).json()).remaining_batches,18);
+  for (let n=0;n<18;n++) db.prepare("INSERT INTO export_batches VALUES(?,?,?,strftime('%Y-%m','now'),unixepoch())").run(account, crypto.randomUUID(), 'fixture');
+  assert.equal((await (await exportWith([clip])).json()).error,'monthly_quota_exhausted');
+  assert.equal((await exportWith([clip],delivery)).status,200);
+  db.exec("UPDATE export_batches SET quota_month='2000-01'");
+  assert.equal((await (await api('/api/pay/entitlement')).json()).remaining_batches,20);
+  cancel = true;
+  const updated = event('customer.subscription.updated',{id:'sub_fixture',metadata:meta});
+  assert.equal((await webhook(bindings,updated,sign(updated))).status,200);
+  assert.equal((await (await api('/api/pay/entitlement')).json()).cancel_at_period_end,true);
+  assert.equal((await receipt(account)).status,200);
+  refunded = true;
+  const refund = event('charge.refunded',{id:'ch_fixture',amount_refunded:amount});
+  assert.equal((await webhook(bindings,refund,sign(refund))).status,200);
+  assert.equal((await receipt(account)).status,402);
+  assert.equal((await exportWith([clip])).status,402);
+  assert.equal((await webhook(bindings,paid,sign(paid))).status,200);
+  assert.equal((await (await api('/api/pay/plan')).json()).plan,'free');
+  db.exec('DROP TABLE export_batches');
+  assert.equal((await statusOf(live)).checkoutAvailable,false);
+  assert.equal((await page('/api/auth/google/start?returnTo=%2F%23clip-export',null)).status,302);
+  assert.ok(db.prepare("SELECT 1 FROM auth_google_states WHERE return_to='/#clip-export'").get());
   const portal = await page('/api/pay/portal', account, {...bindings, STRIPE_WEBHOOK_SECRET: undefined});
   assert.equal(portal.status, 303);
   assert.equal(new URL(portal.headers.get('Location')).host, 'billing.stripe.com');
