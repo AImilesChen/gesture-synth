@@ -147,14 +147,7 @@
   .stage-actions button,.stage .tone-settings summary{padding-inline:9px}
   .home-page .guide-row .button{width:100%;justify-content:center}
 }
-@media(max-width:540px){
-  .chrome-row .account-link[data-shipsite-account=signed-in]>button{padding:4px!important}
-  .chrome-row .account-link[data-shipsite-account=signed-in]>button>span:last-child{display:none}
-  .chrome-row{flex-wrap:wrap;gap:4px 10px}
-  .chrome-row .brand{white-space:nowrap}
-}
 @media(max-width:365px){
-  .chrome-row nav a[href="/"]{display:none}
   .stage .pads .pad{padding-inline:4px}
   .stage .pads .pad:last-child{font-size:14px}
 }

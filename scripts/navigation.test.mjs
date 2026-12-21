@@ -1,0 +1,38 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import parser from 'next/dist/compiled/node-html-parser/index.js';
+const { parse } = parser;
+
+const page = route => parse(readFileSync('dist'+route+'index.html','utf8'));
+const home=page('/');
+const paths=['/','/pricing/','/contact/','/refunds/','/refund/','/privacy/','/terms/','/cookies/'];
+const sections=['#instrument','#gestures','#midi'];
+
+test('primary links reach the instrument and guides from all pages',()=>{
+  for(const section of sections) assert.equal(home.querySelectorAll(section).length,1);
+  for(const path of paths){
+    const header=page(path).querySelector('.site-header');
+    const links=header.querySelectorAll('nav a:not(.nav-upgrade)');
+    assert.deepEqual(links.map(a=>a.text.trim()),['Play','How to Play','MIDI Export','Pricing']);
+    assert.deepEqual(links.map(a=>a.getAttribute('href')),[...sections.map(id=>path==='/'?id:'/'+id),'/pricing/']);
+    const toggle=header.querySelector('.nav-toggle');
+    assert.equal(toggle.getAttribute('aria-expanded'),'false');
+    assert.equal(toggle.getAttribute('aria-controls'),header.querySelector('nav').id);
+    assert.equal(header.querySelectorAll('[aria-current]').length,['/','/pricing/'].includes(path)?1:0);
+  }
+});
+
+test('upgrade leads to pricing without a direct purchase or duplicate pricing exposure',()=>{
+  const header=home.querySelector('.site-header');
+  assert.equal(header.querySelectorAll('.nav-upgrade').length,2);
+  for(const cta of header.querySelectorAll('.nav-upgrade')){
+    assert.equal(cta.getAttribute('href'),'/pricing/');
+    assert.equal(cta.getAttribute('data-shipsite-variant'),'header_upgrade');
+    assert.equal(cta.getAttribute('data-shipsite-cta'),'true');
+  }
+  assert.equal(header.querySelectorAll('[data-shipsite-checkout]').length,0);
+  const pricing=page('/pricing/').querySelector('.site-header');
+  assert.equal(pricing.querySelectorAll('[data-shipsite-cta],[data-shipsite-paywall],.nav-upgrade').length,0);
+  assert.equal(pricing.querySelector('[aria-current]').getAttribute('href'),'/pricing/');
+});

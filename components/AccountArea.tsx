@@ -1,7 +1,7 @@
 "use client";
 
 // The Worker validates an HttpOnly session. There is no readable hint cookie.
-import { useCallback, useEffect, useId, useRef, useState, useSyncExternalStore, type CSSProperties } from "react";
+import { useCallback, useEffect, useId, useRef, useState, useSyncExternalStore, type CSSProperties, type ReactNode } from "react";
 
 export type AccountUser = { email: string; name: string | null; picture: string | null };
 export type Account =
@@ -102,6 +102,7 @@ export type AccountAreaProps = {
   /** The plan's name for its id (the pricing contract's tier names); "free" → "Free" when absent. */
   planName?: (planId: string) => string;
   pricingHref?: string;
+  accountDetails?: ReactNode;
   portalHref?: string;
   className?: string;
 };
@@ -124,7 +125,7 @@ export function displayName(user: AccountUser): string {
   return (user.name?.trim() || user.email.split("@")[0] || user.email).slice(0, 40);
 }
 
-function Avatar({ user }: { user: AccountUser }) {
+export function Avatar({ user }: { user: AccountUser }) {
   const [broken, setBroken] = useState(false);
   return (
     <span aria-hidden="true" style={look.avatar}>
@@ -141,7 +142,7 @@ export function AccountArea(props: AccountAreaProps) {
 }
 
 /** The account area for a given account (what AccountArea renders; a page that already holds the account may use it). */
-export function AccountAreaView({ account, layout = "menu", labels, planName, pricingHref = "/pricing/", portalHref = "/api/pay/portal", className }: AccountAreaProps & { account: Account }) {
+export function AccountAreaView({ account, layout = "menu", labels, planName, accountDetails, pricingHref = "/pricing/", portalHref = "/api/pay/portal", className }: AccountAreaProps & { account: Account }) {
   const words = { ...ENGLISH, ...labels };
   const [open, setOpen] = useState(false);
   const [here, setHere] = useState("/");
@@ -174,9 +175,10 @@ export function AccountAreaView({ account, layout = "menu", labels, planName, pr
   const items = (
     <>
       <p style={look.meta}>{user.email}<br />{words.plan(shownPlan)}</p>
+      {accountDetails}
       {subscription
         ? <a href={portalHref} data-shipsite-billing-portal="true" style={look.item}>{words.manage}</a>
-        : plan === "free" ? <a href={pricingHref} style={look.item}>{words.upgrade}</a> : null}
+        : plan === "free" && pricingHref ? <a href={pricingHref} style={look.item}>{words.upgrade}</a> : null}
       <button type="button" data-shipsite-sign-out="true" onClick={leave} style={look.item}>{words.signOut}</button>
     </>
   );

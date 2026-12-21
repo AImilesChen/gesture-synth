@@ -1,0 +1,95 @@
+html:has(.site-header) { scroll-padding-top: 74px }
+.skip-link:focus { z-index: 70 }
+.site-header {
+  position: sticky; top: 0; z-index: 60; background: #0c2924;
+  border-bottom: 1px solid #33554b; color: #f4fff8;
+}
+.synth-nav {
+  min-height: 68px; display: grid; align-items: center;
+  grid-template-columns: minmax(0,1fr) auto minmax(0,1fr); gap: 12px;
+  font-size: 15px; font-weight: 550;
+}
+.synth-nav .brand { justify-self: start; font-size: 19px; letter-spacing: -.035em; white-space: nowrap; min-height: 44px; gap: 7px }
+.synth-nav .brand img { width: 32px; height: 32px }
+.synth-nav :is(a,button):focus-visible { outline: 3px solid var(--mint); outline-offset: 2px }
+.synth-nav :is(button,.nav-upgrade) svg { stroke: currentColor; stroke-width: 1.8; fill: none; stroke-linecap: round; stroke-linejoin: round }
+.synth-nav :is(.main-links,.nav-actions,.profile-toggle,.nav-upgrade),
+.synth-nav .main-links a { display: flex; align-items: center }
+.synth-nav .main-links { gap: 4px }
+.synth-nav a { text-decoration: none }
+.synth-nav .main-links a {
+  gap: 8px; justify-content: center; padding: 0 clamp(11px,1.2vw,16px); min-height: 42px;
+  color: #e1f0e9; white-space: nowrap; border-radius: 10px;
+}
+.synth-nav .main-links a:hover,.synth-nav button:hover { background: #20443b; color: white }
+.synth-nav .main-links [aria-current] { color: var(--mint); background: #204c3e; font-weight: 700 }
+.synth-nav .nav-actions { gap: 12px; justify-self: end }
+.synth-nav .nav-actions .nav-login [data-shipsite-google-login] {
+  background: transparent !important; color: inherit !important; border: none !important; padding-inline: 6px !important; font-weight: 550 !important;
+}
+.synth-nav .nav-login a:hover { text-decoration: underline; text-underline-offset: 4px }
+.synth-nav .nav-actions .nav-upgrade,.synth-nav .main-links .nav-upgrade {
+  background: var(--accent); color: var(--on-accent); padding: 0 16px; gap: 10px; font-weight: 700;
+  min-height: 42px; border-radius: 10px; white-space: nowrap;
+}
+.synth-nav .nav-upgrade:hover { filter: brightness(1.08) }
+.synth-nav .main-links .nav-upgrade,.synth-nav .nav-toggle { display: none }
+.synth-nav button { background: transparent; border: 0; cursor: pointer; font: inherit; color: inherit }
+.synth-nav .profile-toggle { gap: 8px; padding: 5px 8px; border: 1px solid #456e61; border-radius: 32px }
+.synth-nav .profile-toggle[aria-expanded=true] { background: #20443b; border-color: var(--mint) }
+.profile-toggle[aria-expanded=true] svg { transform: rotate(180deg) }
+.plan-badge { color: var(--accent); padding-inline: 4px; font-size: 14px; font-weight: 700; white-space: nowrap }
+.synth-nav .nav-actions { position: relative }
+.nav-profile,.synth-nav .main-links[data-open=true] {
+  background: var(--bar); border: 1px solid #4a7667; border-radius: 16px;
+  box-shadow: 0 18px 48px #031f1acc; overflow-y: auto; max-height: calc(100dvh - 86px);
+}
+.nav-profile {
+  --text: #f1fff8; --text-muted: #bed9d0;
+  position: absolute; right: 0; top: calc(100% + 12px); width: min(326px,calc(100vw - 36px));
+  padding: 12px; font-weight: 500; overflow-wrap: anywhere;
+}
+.nav-profile [data-shipsite-account] > span { min-width: 0; padding: 3px 10px 0; font-weight: 700; font-size: 17px }
+.nav-profile [data-shipsite-account] > :is(a,button) { min-height: 44px }
+.nav-profile [data-shipsite-account] > :is(a,button):hover { background: #20473d !important }
+.nav-profile [data-shipsite-sign-out] { border-top: 1px solid #3d6358 !important; border-radius: 0 !important }
+.export-balance { padding: 13px; background: var(--stage); border-radius: 10px; color: #d7eee4; font-size: 14px }
+.export-balance div { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 6px }
+.export-balance strong { color: var(--mint); font-variant-numeric: tabular-nums }
+.export-balance progress { display: block; width: 100%; height: 7px; margin: 12px 0 7px; accent-color: var(--mint); border: none; border-radius: 5px; overflow: hidden; background: #395b51 }
+.export-balance progress::-webkit-progress-bar { background: #395b51 }
+.export-balance progress::-webkit-progress-value { background: var(--mint) }
+.export-balance progress::-moz-progress-bar { background: var(--mint) }
+.export-balance small { font-size: 13px; color: #b6d4c6 }
+.export-balance button { text-decoration: underline; color: var(--mint) }
+@media(max-width: 1060px) {
+  .synth-nav { font-size: 14px; gap: 6px }
+  .synth-nav .nav-actions { gap: 6px }
+  .synth-nav .main-links a { padding-inline: 10px }
+}
+@media(max-width: 960px) {
+  html:has(.site-header) { scroll-padding-top: 62px }
+  .synth-nav { min-height: 56px; grid-template-columns: 1fr auto auto; gap: 8px; padding-inline: 16px }
+  .synth-nav .brand { font-size: 17px; gap: 4px }
+  .synth-nav .brand img { width: 27px; height: 27px }
+  .synth-nav .nav-actions { grid-row: 1; grid-column: 2; position: static }
+  .synth-nav .nav-profile { top: calc(100% + 6px); right: var(--gutter); width: min(326px,calc(100% - 2 * var(--gutter))) }
+  .synth-nav .nav-toggle { display: grid; grid-column: 3; place-items: center; width: 44px; height: 44px; border-radius: 10px }
+  .synth-nav .main-links { display: none }
+  .synth-nav .main-links[data-open=true] { display: grid; padding: 10px; position: absolute; inset: calc(100% + 6px) var(--gutter) auto auto; width: min(360px,calc(100% - 2 * var(--gutter))) }
+  .synth-nav .main-links a { min-height: 46px; justify-content: flex-start; font-size: 16px; padding-inline: 14px }
+  .synth-nav .nav-actions .nav-upgrade { display: none }
+  .synth-nav .main-links .nav-upgrade { display: flex; justify-content: center; margin-top: 5px }
+  .synth-nav .profile-toggle { border: none; padding: 6px 4px }
+  .synth-nav .nav-login button { white-space: normal !important; line-height: 1.2 }
+}
+@media(max-width: 440px) {
+  .synth-nav { padding-inline: 10px; gap: 3px }
+  .synth-nav .brand { font-size: 15px }
+  .synth-nav .brand img { width: 23px; height: 23px }
+  .synth-nav .profile-toggle { gap: 3px }
+  .synth-nav .plan-badge { font-size: 12px; padding: 0 }
+}
+@media(max-width: 340px) {
+  .synth-nav .plan-badge { display: none }
+}

@@ -17,6 +17,11 @@
 
 /** Every string the site's code uses, in the primary language. */
 const primary = {
+  menu: 'Navigation', upgradePro: 'Upgrade to Pro', account: 'Account',
+  planFree: 'Free', planMonthly: 'Pro Monthly', planAnnual: 'Pro Annual',
+  monthlyBalance: 'MIDI exports left this month', quotaLoading: 'Checking export balance…',
+  quotaUnavailable: 'Export balance unavailable.', tryAgain: 'Try again',
+  quotaReset: 'Resets on the 1st at 00:00 UTC',
   howTo: 'How to play', returnInstrument: 'Back to the instrument',
   goPractice: 'Go to practice controls', goRecord: 'Go to recording controls',
   hintKey: 'Hold 1 to play {chord}', hintTouch: 'Hold a pad to play',

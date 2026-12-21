@@ -243,7 +243,15 @@
   "nav": [
     {
       "label": "Play",
-      "href": "/"
+      "href": "/#instrument"
+    },
+    {
+      "label": "How to Play",
+      "href": "/#gestures"
+    },
+    {
+      "label": "MIDI Export",
+      "href": "/#midi"
     },
     {
       "label": "Pricing",
