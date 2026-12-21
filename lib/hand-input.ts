@@ -1,15 +1,37 @@
 // The camera remains a local input. Nothing reads or uploads the video outside this module.
-type Point = { x: number; y: number; z: number };
+export type Point = { x: number; y: number; z: number };
 type Update = (lane: number | null, pinched: boolean) => void;
+type Draw = (points: Point[] | null, pinched: boolean) => void;
 export type HandState = 'requesting' | 'initializing' | 'ready' | 'denied' | 'unavailable' | 'lost';
 const distance = (a: Point,b: Point) => Math.hypot(a.x-b.x,a.y-b.y,a.z-b.z);
 
-export function openHandInput(video: HTMLVideoElement, update: Update, status: (s: HandState) => void) {
+// Draw every frame, but only send changes to the synth and React.
+export function createHandTracker(update: Update, draw: Draw) {
+  let lane: number | null = null, pinched = false;
+  return (points?: Point[]) => {
+    if (!points || points.length < 21) {
+      if (lane !== null) { update(null,false); draw(null,false); }
+      lane = null; pinched = false;
+      return;
+    }
+    const x = Math.max(0,Math.min(6.999,(1-points[9].x-.19)*7/.62));
+    const ratio = distance(points[4],points[8])/Math.max(.025,distance(points[0],points[9]));
+    const nextPinch = ratio < (pinched ? .46 : .30);
+    const nextLane = lane === null || x < lane-.12 || x >= lane+1.12 ? Math.floor(x) : lane;
+    if (nextLane !== lane || nextPinch !== pinched) update(nextLane,nextPinch);
+    lane = nextLane; pinched = nextPinch;
+    draw(points,pinched);
+  };
+}
+
+export function openHandInput(video: HTMLVideoElement, update: Update, status: (s: HandState) => void, draw: Draw) {
+  const trackHand = createHandTracker(update,draw);
   let cancelled = false, stream: MediaStream | undefined, closeModel: (() => void) | undefined;
   let frame = 0;
   function stop() {
     cancelled = true;
     cancelAnimationFrame(frame);
+    draw(null,false);
     stream?.getTracks().forEach(track => track.stop());
     video.srcObject = null;
     closeModel?.();
@@ -37,28 +59,17 @@ export function openHandInput(video: HTMLVideoElement, update: Update, status: (
       if (cancelled) { model.close(); return; }
       closeModel = () => model.close();
       status('ready');
-      let last = -Infinity, time = -1, lane: number | null = null, pinched = false, seen = false;
+      let last = -Infinity, time = -1;
       function loop(now: number) {
         if (cancelled) return;
         if (now-last >= 32 && video.readyState >= 2 && video.currentTime !== time) {
           time = video.currentTime;
           last = now;
           try {
-            const points = model.detectForVideo(video,now).landmarks[0];
-            if (!points) {
-              if (seen) update(null,false);
-              seen = false; lane = null; pinched = false;
-            } else {
-              const x = Math.max(0,Math.min(6.999,(1-points[9].x-.19)*7/.62));
-              const ratio = distance(points[4],points[8])/Math.max(.025,distance(points[0],points[9]));
-              const nextPinch: boolean = ratio < (pinched ? .46 : .30);
-              const nextLane: number = lane === null || x < lane-.12 || x >= lane+1.12 ? Math.floor(x) : lane;
-              if (!seen || nextLane !== lane || nextPinch !== pinched) update(nextLane,nextPinch);
-              seen = true; lane = nextLane; pinched = nextPinch;
-            }
+            trackHand(model.detectForVideo(video,now).landmarks[0]);
           } catch { fail('lost'); return; }
-        } else if (seen && now-last > 240) {
-          update(null,false); seen = false; lane = null; pinched = false;
+        } else if (now-last > 240) {
+          trackHand();
         }
         frame = requestAnimationFrame(loop);
       }

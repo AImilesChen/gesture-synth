@@ -2,6 +2,8 @@
 import { useEffect, useRef, useState } from 'react';
 import { chords, keys, practicePhrase as phrase, InstrumentAudio, type Clip, type Tone } from '../../lib/synth';
 import { openHandInput, type HandState } from '../../lib/hand-input';
+import { drawHand } from '../../lib/hand-overlay';
+import GestureGuide from './GestureGuide';
 import { formatMessage, type UiStrings } from '../../lib/ui-strings';
 
 import { ClipSession, clipLimitMs, getClips, saveClip } from '../../lib/clip-session';
@@ -24,6 +26,7 @@ export default function Instrument({ t, exportPage = false, exportEnabled = fals
   const [cameraRelease,setCameraRelease] = useState('');
   const ctx = useRef<InstrumentAudio|null>(null), current = useRef<Voice|null>(null);
   const attempt = useRef(0), cameraStop = useRef<(() => void)|null>(null), video = useRef<HTMLVideoElement>(null);
+  const overlay = useRef<HTMLCanvasElement>(null);
   const state = useRef({key,tone,step});
   const handLane = useRef<number|null>(null), handPinch = useRef(false), practiceLatch = useRef(false);
   const run = useRef<{ mode: 'camera' | 'manual'; at: number; lane: number | null; changes: number } | null>(null);
@@ -145,6 +148,8 @@ export default function Instrument({ t, exportPage = false, exportEnabled = fals
         cameraStop.current = null; release('camera'); setHand(null); setPinch(false);
         handLane.current = null; handPinch.current = false;
       }
+    },(points,closed) => {
+      if (overlay.current && video.current) drawHand(overlay.current,video.current,points,closed);
     });
   }
   useEffect(() => {
@@ -169,8 +174,10 @@ export default function Instrument({ t, exportPage = false, exportEnabled = fals
     // eslint-disable-next-line react-hooks/exhaustive-deps
   },[]);
   const bank = chords(key), running = ['requesting','initializing','ready'].includes(camera);
+  const showVideo = camera === 'initializing' || camera === 'ready';
+  const playingHand = voice?.owner === 'camera';
   const output = (label: string, held: boolean) => formatMessage(held ? t.sounding : t.released,{chord:label});
-  const cameraStatus = camera === 'off' ? t.cameraOff : camera === 'ready' ? hand === null ? t.noHand : pinch ? t.pinched : t.openHand : t[camera];
+  const cameraStatus = camera === 'off' ? t.cameraOff : camera === 'ready' ? hand === null ? t.noHand : pinch ? playingHand ? t.pinched : t.pinchAgain : t.openHand : t[camera];
   const pads = <div className="pads" role="group" aria-label={t.pads}>{bank.map(({label},lane) => <button type="button" className="pad" key={lane} data-pad={lane+1} aria-pressed={voice?.lane === lane} data-target={step !== null && phrase[step] === lane}
         onPointerDown={e => { if (e.button === 0) { e.currentTarget.setPointerCapture(e.pointerId); play(lane,`pointer-${e.pointerId}`); } }}
         onPointerUp={e => release(`pointer-${e.pointerId}`)} onPointerCancel={e => release(`pointer-${e.pointerId}`)} onLostPointerCapture={e => release(`pointer-${e.pointerId}`)}
@@ -194,30 +201,35 @@ export default function Instrument({ t, exportPage = false, exportEnabled = fals
   const target = activeStep ? bank[phrase[step]].label : '';
   return <>
   <section id="instrument" className="stage" aria-label={t.instrument} data-tool-id="manual-play" data-capability="manual-play" data-operation="manual-play">
-    <div className="performance" data-camera-ready={camera === 'ready'}>
+    <div className="performance" data-camera-ready={showVideo} data-tracking={running} data-hand-playing={playingHand}>
       <div className="play-console">
         <div className="performance-controls">
           <h2>{done ? t.phraseComplete : activeStep ? formatMessage(t.practiceTarget,{chord:target,number:phrase[step]+1}) : running ? t.gesture : <>
             <span className="key-instruction">{formatMessage(t.hintKey,{chord:bank[0].label})}</span>
             <span className="touch-instruction">{t.hintTouch}</span>
           </>}</h2>
-          <p>{running ? t.gestureHint : t.hintBody}</p>
+          {!running && <p>{t.hintBody}</p>}
           {cameraHead}
           <div className="feedback">
-            <p role="status" data-tool-output data-state={voice ? 'sounding' : released ? 'released' : 'ready'}>{voice ? output(voice.label,true) : released ? output(released,false) : t.ready}</p>
+            <p role="status" className={running && !voice ? 'sr-only' : undefined} data-tool-output data-state={voice ? 'sounding' : released ? 'released' : 'ready'}>{voice ? output(voice.label,true) : released ? output(released,false) : running ? '' : t.ready}</p>
             <p role="status" data-camera-status>{cameraStatus}</p>
             <p data-camera-output className="sr-only" data-state={voice?.owner === 'camera' ? 'sounding' : cameraRelease ? 'released' : camera} data-chord={voice?.owner === 'camera' ? voice.label : cameraRelease} hidden={!running || (!cameraRelease && voice?.owner !== 'camera')}>{voice?.owner === 'camera' ? output(voice.label,true) : cameraRelease ? output(cameraRelease,false) : cameraStatus}</p>
             {camera === 'initializing' && <div><progress aria-label={t.progress}/><p>{t.cameraLoadingHint}</p></div>}
             {audioError && <p role="status">{t.audioError}</p>}
           </div>
+          {running && <GestureGuide t={t} active={camera !== 'ready' ? -1 : hand === null ? 0 : playingHand ? 2 : 1}/>}
         </div>
-        <div className="camera-area" hidden={camera !== 'ready'}>
+        <div className="camera-area" hidden={!showVideo}>
           <div className="camera-preview">
             <video ref={video} muted playsInline aria-label={t.cameraPreview}/>
-            <div className="camera-lanes" aria-hidden="true">{bank.map(({label},lane) => <span key={label} data-current={hand === lane}>{label}</span>)}</div>
+            <div className="camera-lanes" aria-hidden="true">{bank.map(({label},lane) => <span key={label} data-current={hand === lane}><b>{label}</b></span>)}</div>
+            <canvas ref={overlay} className="hand-overlay" aria-hidden="true"/>
+            {hand !== null && <div className="hand-label" aria-hidden="true">
+              {playingHand ? output(voice.label,true) : formatMessage(t.handSelected,{chord:bank[hand].label})}
+            </div>}
           </div>
         </div>
-        {camera !== 'ready' && <ChordPreview root={key} lane={voice?.lane ?? Math.max(0,lastLane)} tone={tone} held={!!voice} played={lastLane>=0} t={t}/>}
+        {!showVideo && <ChordPreview root={key} lane={voice?.lane ?? Math.max(0,lastLane)} tone={tone} held={!!voice} played={lastLane>=0} t={t}/>}
       </div>
       {pads}
       <div className="stage-actions">
