@@ -115,7 +115,8 @@ export async function collectStaticAssets(root = ".") {
 export async function emitStaticAssets(root = ".") {
   const dir = join(root, STATIC_DIR);
   const manifest = {};
-  const keep = new Set();
+  // Font files are checked in with content hashes, not generated from the recipe.
+  const keep = new Set(["fonts"]);
   for (const [name, extension, text] of await collectStaticAssets(root)) {
     const hash = shipsiteAssetHash(text);
     const file = `${name}.${hash}.${extension}`;

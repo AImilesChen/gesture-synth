@@ -1,3 +1,4 @@
+import { preload } from "react-dom";
 import type { Route, SiteConfig, SiteLocale } from "../lib/site-config";
 import { absoluteSiteUrl, hreflangAlternates, localeNav, localeNavGroups, localeNavMore, normalizeRoutePath, ogLocaleFor } from "../lib/site-config";
 import type { PageContent } from "../lib/content";
@@ -289,7 +290,10 @@ export function PageRenderer({ route, content, config, locale }: { route: Route;
   // was made at all: QA advises on an SVG, and fails a page with no og:image.
   const ogCard = shareCard(content.hero?.src) ?? shareCard(config.ogImage) ?? shareCard(config.brandLogo);
   const ogImage = ogCard?.src ?? config.brandLogo ?? null;
-  const fontLinks = config.fontLinks ?? [];
+  // Only the Latin subsets are needed on first paint. React emits these once.
+  for (const href of config.fontLinks ?? []) {
+    preload(href, { as: "font", type: "font/woff2", crossOrigin: "anonymous" });
+  }
   // The site's recipe as a cached file (scripts/emit-static-assets.mjs,
   // lib/static-assets.ts). Inlined, it rode every page three times: once in
   // <head> and twice more in the React data, the page's and the 404
@@ -391,13 +395,6 @@ export function PageRenderer({ route, content, config, locale }: { route: Route;
         <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
         <link rel="manifest" href="/site.webmanifest" />
         <meta name="theme-color" content={v?.colors?.background ?? "#0f141a"} />
-        {fontLinks.length ? <link rel="preconnect" href="https://fonts.googleapis.com" /> : null}
-        {fontLinks.length ? <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" /> : null}
-        {/* W6-2: preload the font stylesheets so discovery does not wait for
-            HTML parse order — the single cheapest FOUT/CLS cut available
-            without self-hosting. display=swap already rides in each URL. */}
-        {fontLinks.map((href) => <link key={`preload-${href}`} rel="preload" as="style" href={href} />)}
-        {fontLinks.map((href) => <link key={href} rel="stylesheet" href={href} />)}
         <meta property="og:site_name" content={config.brandName} />
         <meta property="og:title" content={pageTitle} />
         <meta property="og:description" content={pageDescription} />

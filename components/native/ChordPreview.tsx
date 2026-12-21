@@ -1,4 +1,4 @@
-import { memo } from 'react';
+import { memo, useMemo } from 'react';
 import { chords, type Tone } from '../../lib/synth';
 import { formatMessage, type UiStrings } from '../../lib/ui-strings';
 
@@ -7,8 +7,9 @@ import { formatMessage, type UiStrings } from '../../lib/ui-strings';
 function ChordPreview({root,lane,tone,held,played,t}: {
   root:number; lane:number; tone:Tone; held:boolean; played:boolean; t:UiStrings
 }) {
-  const {label,notes} = chords(root)[lane];
-  const curves = notes.map(n => {
+  const {label,notes} = useMemo(() => chords(root)[lane], [root, lane]);
+  // Press/release only changes the highlight. Reuse the same 603 SVG points.
+  const curves = useMemo(() => notes.map(n => {
     const frequency = 440 * 2 ** ((n - 69) / 12);
     return Array.from({length:201}, (_,i) => {
       const phase = i / 200 * .016 * frequency;
@@ -16,7 +17,7 @@ function ChordPreview({root,lane,tone,held,played,t}: {
       const y = tone === 'soft' ? sine : tone === 'reed' ? Math.asin(sine) * 2 / Math.PI : 2 * (phase - Math.round(phase));
       return (i*2) + ',' + (42 - y * 32).toFixed(1);
     }).join(' ');
-  });
+  }), [notes, tone]);
   return <div className="chord-screen" aria-hidden="true" data-playing={held}>
     <div><span>{held ? t.playingChord : played ? t.lastChord : t.previewChord}</span>
       <strong>{label}</strong><span>{formatMessage(t.chordSound,{chord:chords(root)[0].label,tone:t[tone]})}</span>

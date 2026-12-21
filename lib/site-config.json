@@ -788,8 +788,8 @@
     "backendMode": "WORKER_REQUIRED"
   },
   "fontLinks": [
-    "https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;700&display=swap",
-    "https://fonts.googleapis.com/css2?family=Chivo:wght@400;700&display=swap"
+    "/__shipsite/static/fonts/public-sans-latin.5ed4d31c988e73b2.woff2",
+    "/__shipsite/static/fonts/chivo-latin.499c79a165e69a65.woff2"
   ],
   "ogImage": "/images/rest-phrase.png",
   "brandLogo": "/brand/logo.svg",

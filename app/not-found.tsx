@@ -2,8 +2,6 @@ import { siteConfig } from "@/lib/site-config";
 import { recipeStyles } from "@/components/native/recipe-styles";
 import { staticAssetHref } from "@/lib/static-assets";
 import { Brand, Footer, Header, Section } from "@/components/Layout";
-import "./frame.css";
-import "./globals.css";
 
 // Why this file exists at all.
 //

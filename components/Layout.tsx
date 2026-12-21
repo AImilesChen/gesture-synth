@@ -35,7 +35,6 @@
 //     tool's steps from ToolFrame's `state`, export on a download press, the paywall's and the buy button's marks. The
 //     site passes the tool's state and calls track() (lib/shipsite-events.ts) only for the plan's own events.
 
-import "../app/frame.css";
 import { Children, Fragment, isValidElement } from "react";
 import type { ButtonHTMLAttributes, ReactNode } from "react";
 import { PageIndex } from "./PageIndex";

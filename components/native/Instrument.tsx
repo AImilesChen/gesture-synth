@@ -1,10 +1,10 @@
 'use client';
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { chords, keys, practicePhrase as phrase, InstrumentAudio, type Clip, type Tone } from '../../lib/synth';
 import { openHandInput, type HandState } from '../../lib/hand-input';
 import { drawHand } from '../../lib/hand-overlay';
 import GestureGuide from './GestureGuide';
-import { formatMessage, type UiStrings } from '../../lib/ui-strings';
+import { formatMessage, uiStringsFor } from '../../lib/ui-strings';
 
 import { ClipSession, clipLimitMs, getClips, saveClip } from '../../lib/clip-session';
 import { track } from '../../lib/shipsite-events';
@@ -15,7 +15,8 @@ import ClipExport from './ClipExport';
 
 type Voice = { owner: string; label: string; lane: number };
 type Camera = HandState | 'off';
-export default function Instrument({ t, exportPage = false, exportEnabled = false }: {t: UiStrings; exportPage?: boolean; exportEnabled?: boolean}) {
+export default function Instrument({ language, exportPage = false, exportEnabled = false }: {language: string; exportPage?: boolean; exportEnabled?: boolean}) {
+  const t = useMemo(() => uiStringsFor(language), [language]);
   const account = useAccount();
   const paid = account.status === 'signed-in' && account.subscription;
   const [key,setKey] = useState(0), [tone,setTone] = useState<Tone>('soft');
@@ -174,8 +175,10 @@ export default function Instrument({ t, exportPage = false, exportEnabled = fals
     // These handlers read the current instrument settings from refs.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   },[]);
-  const bank = chords(key), running = ['requesting','initializing','ready'].includes(camera);
-  const showVideo = camera === 'initializing' || camera === 'ready';
+  const bank = chords(key);
+  const settingUp = camera === 'initializing' || camera === 'starting';
+  const showVideo = settingUp || camera === 'ready';
+  const running = showVideo || camera === 'requesting';
   const playingHand = voice?.owner === 'camera';
   const output = (label: string, held: boolean) => formatMessage(held ? t.sounding : t.released,{chord:label});
   const cameraStatus = camera === 'off' ? t.cameraOff : camera === 'ready' ? hand === null ? t.noHand : pinch ? playingHand ? t.pinched : t.pinchAgain : t.openHand : t[camera];
@@ -218,7 +221,7 @@ export default function Instrument({ t, exportPage = false, exportEnabled = fals
               <input type="checkbox" ref={skeleton} role="switch" />{t.showSkeleton}
             </label>}
             <p data-camera-output className="sr-only" data-state={voice?.owner === 'camera' ? 'sounding' : cameraRelease ? 'released' : camera} data-chord={voice?.owner === 'camera' ? voice.label : cameraRelease} hidden={!running || (!cameraRelease && voice?.owner !== 'camera')}>{voice?.owner === 'camera' ? output(voice.label,true) : cameraRelease ? output(cameraRelease,false) : cameraStatus}</p>
-            {camera === 'initializing' && <div><progress aria-label={t.progress}/><p>{t.cameraLoadingHint}</p></div>}
+            {settingUp && <div><progress aria-label={t.progress}/><p>{t.cameraLoadingHint}</p></div>}
             {audioError && <p role="status">{t.audioError}</p>}
           </div>
           {running && <GestureGuide t={t} active={camera !== 'ready' ? -1 : hand === null ? 0 : playingHand ? 2 : 1}/>}

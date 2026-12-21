@@ -66,7 +66,7 @@ const primary = {
   clipQuota: 'This month’s export allowance has been used.', clipRate: 'Too many requests. Wait a minute and retry.',
   backToPlay: 'Play Gesture Synth', returnToStage: 'Record and play clips', relatedPolicies: 'Related policies',
   cameraOff: 'Camera off', ready: 'Ready to play', sounding: 'Sounding: {chord}', released: 'Released: {chord}',
-  requesting: 'Waiting for camera permission', initializing: 'Loading hand tracking on this device', progress: 'Hand tracking setup',
+  requesting: 'Waiting for camera permission', initializing: 'Loading hand tracking…', starting: 'Starting hand tracking on this device…', progress: 'Hand tracking setup',
   noHand: 'Waiting for your hand', openHand: 'Hand detected', pinched: 'Pinched',
   showHand: 'Show one hand', showHandHint: 'Keep your wrist and fingertips in view.',
   pinchPlay: 'Pinch to play', pinchHint: 'Touch your thumb to your index finger.',

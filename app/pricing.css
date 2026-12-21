@@ -43,6 +43,8 @@
 .pro-annual li::before { color: var(--accent) }
 .free-plan li:last-child::before { content: '–'; color: var(--muted) }
 .plan-action { margin-top: auto; text-align: center }
+.plan-action .plan-check { display:grid; align-items:center; min-height:48px; margin:0 0 47px; color:var(--muted) }
+@media(max-width:900px){ .plan-action .plan-check { margin-bottom:28px } }
 .plan-action .button { width: 100%; min-height: 48px; justify-content: center; text-decoration: none; border-radius: 10px }
 .plan-action .button:not(.primary) { border: 1px solid #709a8c; color: white }
 .plan-action .button:not(.primary):hover { background: #19463d }

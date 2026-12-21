@@ -6,7 +6,6 @@ import CheckoutLink from './CheckoutLink';
 import { Faq } from '../Layout';
 import type { NativeRouteProps } from './registry';
 import type { PageSection } from '../../lib/content';
-import '../../app/pricing.css';
 
 const rates = [
   { plan:'pro', name:'Monthly', monthly:'$9', rate:'$9/month', note:'Billed $9 monthly' },

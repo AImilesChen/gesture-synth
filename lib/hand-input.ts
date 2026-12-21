@@ -2,7 +2,9 @@
 export type Point = { x: number; y: number; z: number };
 type Update = (lane: number | null, pinched: boolean) => void;
 type Draw = (points: Point[] | null, pinched: boolean) => void;
-export type HandState = 'requesting' | 'initializing' | 'ready' | 'denied' | 'unavailable' | 'lost';
+export type HandState = 'requesting' | 'initializing' | 'starting' | 'ready' | 'denied' | 'unavailable' | 'lost';
+// The build validates this directory against the hashes of all five files.
+export const handAssets = '/__shipsite/static/hands-34bb69407b3f7d79';
 const distance = (a: Point,b: Point) => Math.hypot(a.x-b.x,a.y-b.y,a.z-b.z);
 
 // Draw every frame, but only send changes to the synth and React.
@@ -26,10 +28,12 @@ export function createHandTracker(update: Update, draw: Draw) {
 
 export function openHandInput(video: HTMLVideoElement, update: Update, status: (s: HandState) => void, draw: Draw) {
   const trackHand = createHandTracker(update,draw);
+  const download = new AbortController();
   let cancelled = false, stream: MediaStream | undefined, closeModel: (() => void) | undefined;
   let frame = 0;
   function stop() {
     cancelled = true;
+    download.abort();
     cancelAnimationFrame(frame);
     draw(null,false);
     stream?.getTracks().forEach(track => track.stop());
@@ -48,12 +52,20 @@ export function openHandInput(video: HTMLVideoElement, update: Update, status: (
       await video.play();
       if (cancelled) return;
       status('initializing');
-      const { FilesetResolver, HandLandmarker } = await import('@mediapipe/tasks-vision');
+      // Fetch the model alongside the runtime, only after permission and playback.
+      // Pass the stream to MediaPipe so it can load WASM while data is arriving.
+      const [{ FilesetResolver, HandLandmarker }, response] = await Promise.all([
+        import('@mediapipe/tasks-vision'),
+        fetch(`${handAssets}/hand_landmarker.task`, {signal:download.signal}),
+      ]);
       if (cancelled) return;
-      const runtime = await FilesetResolver.forVisionTasks('/runtime/hands');
+      if (!response.ok) throw new Error('Hand model unavailable');
+      const runtime = await FilesetResolver.forVisionTasks(handAssets);
+      const modelAssetBuffer = response.body?.getReader() ?? new Uint8Array(await response.arrayBuffer());
       if (cancelled) return;
+      status('starting');
       const model = await HandLandmarker.createFromOptions(runtime, {
-        baseOptions: { modelAssetPath: '/runtime/hands/hand_landmarker.task', delegate: 'CPU' },
+        baseOptions: { modelAssetBuffer, delegate: 'CPU' },
         runningMode: 'VIDEO', numHands: 1,
       });
       if (cancelled) { model.close(); return; }

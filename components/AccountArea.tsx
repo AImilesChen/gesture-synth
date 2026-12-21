@@ -54,6 +54,22 @@ export function refreshAccount(): Promise<void> {
   return pending;
 }
 
+// Begin the same no-store requests as soon as the client module is ready.
+// Hydration and all account consumers share this one in-flight read.
+if (typeof window !== "undefined") void refreshAccount();
+
+function subscribe(listener: () => void) {
+  if (!listeners.size) window.addEventListener("pageshow", onRestore);
+  listeners.add(listener);
+  return () => {
+    listeners.delete(listener);
+    if (!listeners.size) window.removeEventListener("pageshow", onRestore);
+  };
+}
+function onRestore(event: PageTransitionEvent) {
+  if (event.persisted) void refreshAccount();
+}
+
 export async function signOut(): Promise<void> {
   try {
     const response = await fetch("/api/auth/logout", { method: "POST", credentials: "same-origin" });
@@ -65,16 +81,10 @@ export async function signOut(): Promise<void> {
 /** The visitor's account, read once per page load and shared by every caller (the header, the phone menu, a paywall). */
 export function useAccount(): Account {
   const account = useSyncExternalStore(
-    (listener) => { listeners.add(listener); return () => { listeners.delete(listener); }; },
+    subscribe,
     () => current,
     () => loading,
   );
-  useEffect(() => {
-    if (current.status === "loading") void refreshAccount();
-    const restored = (event: PageTransitionEvent) => { if (event.persisted) void refreshAccount(); };
-    window.addEventListener("pageshow", restored);
-    return () => window.removeEventListener("pageshow", restored);
-  }, []);
   return account;
 }
 
