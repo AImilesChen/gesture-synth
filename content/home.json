@@ -12,9 +12,14 @@
   ],
   "sections": [
     {
+      "id": "what-is-gesture-synth",
+      "title": "What is a gesture synth?",
+      "body": "A gesture synth is an instrument you play by moving your hands. In this browser synthesizer, one hand does two jobs. Its position across the webcam view picks one of seven chords. A pinch tells the synth when to play it and how long to hold it."
+    },
+    {
       "id": "gestures",
       "title": "How to play Gesture Synth",
-      "body": "Choose Start camera and allow camera access. Hold one hand in view so you can see your fingertips above the chord labels.",
+      "body": "Choose Start camera and allow camera access. Hold one hand in view with your fingertips above the chord labels. Video stays on your device. Gesture Synth never needs your microphone.",
       "steps": [
         {
           "title": "Pinch to play",
@@ -26,24 +31,54 @@
         },
         {
           "title": "Open to stop",
-          "body": "Separate your fingers to release the chord. For a big jump, move with your hand open and pinch again."
+          "body": "Separate your fingers to release the chord. To jump from C to G without sounding the chords in between, move with your fingers apart and pinch again over G."
         }
       ]
     },
     {
       "id": "first-phrase",
-      "title": "Try C–G–Am–F without a camera",
-      "body": "In the key of C, hold each pad for two beats. On a keyboard, use the numbers below. Start practice highlights your next chord and tracks all four steps."
+      "title": "Play C–G–Am–F without a webcam",
+      "body": "Leave the key set to C. Press and hold each number for two beats, then release it before playing the next. On a phone, hold the matching pads instead. Choose Start practice to highlight the next chord and track all four steps."
+    },
+    {
+      "id": "change-key",
+      "title": "Try the same pattern in 12 keys",
+      "body": "Hum along as you play 1, 5, 6, 4 in C. Now open Key & sound, set Key to G and play the same numbers again. The chords change, but your fingers follow the same pattern. Try a few keys to find one that fits your voice."
+    },
+    {
+      "id": "synth-sounds",
+      "title": "Compare three synth sounds",
+      "body": "Open Key & sound before recording. Under Sound, try each setting with the same chord. Listen to how quickly the notes come in and how they sound as you hold them.",
+      "items": [
+        {
+          "title": "Soft",
+          "body": "Hold a chord for four beats. The smooth tone leaves room to sing a melody over it."
+        },
+        {
+          "title": "Reed",
+          "body": "Play two short chords and a long one. Listen for the gradual start and the gentle buzz as the last chord rings out."
+        },
+        {
+          "title": "Bright",
+          "body": "Tap a pad in time with a beat. The sharper attack makes each chord change easier to pick out."
+        }
+      ]
     },
     {
       "id": "recording",
       "title": "Record and replay a chord progression",
-      "body": "Choose Record clip, play a phrase, then select Stop recording. Press Play clip to hear it back. Each clip can last up to two minutes. This tab keeps your latest 20 recordings until you close it."
+      "body": "Choose Record clip, or Record this phrase after practice. Play the four chords, select Stop recording, then press Play clip to hear your timing. Try a second take with a longer pause before the last chord. Switch between recordings to compare the two endings.",
+      "items": [
+        {
+          "title": "Keep the tab open",
+          "body": "You can record and replay for free. Each clip lasts up to two minutes. This tab keeps your latest 20 clips. Signing in does not save them to the cloud."
+        }
+      ]
     },
     {
       "id": "midi",
-      "title": "Take your chords into a music project",
-      "body": "Import the sample into a MIDI track in your music software and choose an instrument. Change the notes, timing or sound without replaying the part. MIDI contains notes and timing, not recorded audio."
+      "title": "Edit your chord progression as MIDI",
+      "body": "Download the free C–G–Am–F sample below. Import it into a MIDI track in your music software and choose a piano sound. Open the piano roll and shorten the last chord, then switch to a synth. MIDI stores the notes and timing, so you can try both sounds without playing the part again."
     },
     {
       "id": "camera-and-compatibility",
@@ -67,8 +102,8 @@
   ],
   "faq": [
     {
-      "question": "What is a gesture synth?",
-      "answer": "A gesture synth is a musical instrument that turns movement into sound. Here, a webcam tracks your hand position to select a chord and a pinch triggers the notes."
+      "question": "Which chords can I play in C?",
+      "answer": "From left to right, the seven pads play C, Dm, Em, F, G, Am and Bdim. Press a number from 1 to 7 to play the corresponding pad."
     },
     {
       "question": "Can I play on a phone without a webcam?",
@@ -77,6 +112,10 @@
     {
       "question": "Does Gesture Synth upload my camera video?",
       "answer": "Hand tracking runs on your device. The camera feed stays there and the instrument does not request microphone access. A Pro export sends only the selected notes and timing for file creation."
+    },
+    {
+      "question": "Does a MIDI file include the sound I recorded?",
+      "answer": "No. A MIDI file tells your music software which notes to play and when. Choose an instrument on the MIDI track to hear the notes. The file contains no audio or camera video."
     },
     {
       "question": "Which features are free?",
@@ -102,51 +141,6 @@
           "priceCurrency": "USD"
         },
         "description": "Play Gesture Synth online with a webcam or keys 1–7. Learn C–G–Am–F, record a chord progression and replay it free. Export MIDI with Pro."
-      },
-      {
-        "@type": "FAQPage",
-        "mainEntity": [
-          {
-            "@type": "Question",
-            "name": "What is a gesture synth?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "A gesture synth is a musical instrument that turns movement into sound. Here, a webcam tracks your hand position to select a chord and a pinch triggers the notes."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Can I play on a phone without a webcam?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Yes. Touch and hold a pad, then lift your finger to stop. You can play, practice, record and replay without camera permission or an account."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Does Gesture Synth upload my camera video?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Hand tracking runs on your device. The camera feed stays there and the instrument does not request microphone access. A Pro export sends only the selected notes and timing for file creation."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Which features are free?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Playing, practicing, recording and replaying are free. Exporting your own recordings as MIDI or ZIP files requires a signed-in Pro account."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Can I keep my recordings after closing this tab?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Download the clips you want to keep before closing the tab. Signing in does not back up your recordings. Once downloaded, the files stay on your device."
-            }
-          }
-        ]
       }
     ]
   }

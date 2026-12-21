@@ -87,6 +87,10 @@
 .guide-row .practice-figure{margin:18px 0 4px}
 .guide-row .practice-figure ol{margin:0}
 .guide-row .practice-figure li{background:#21473e}
+.guide-row .key-example{display:table;width:100%;table-layout:fixed;margin-top:18px;border-collapse:separate;border-spacing:4px;background:var(--stage);padding:6px;border-radius:12px}
+.key-example :is(th,td){padding:8px 2px;border:0;text-align:center;line-height:1.4}
+.key-example thead th{color:var(--accent);font:700 15px/1.4 monospace}
+.key-example td{border-radius:6px;background:#21473e;font-weight:650}
 .guide-row .ss-faq-item+.ss-faq-item{border-top:1px solid #467266}
 .guide-row .ss-faq summary{font-weight:650;line-height:1.4}
 .guide-actions{flex-wrap:wrap;gap:12px 24px}

@@ -18,9 +18,34 @@ test('home has one search title, H1, robots policy, canonical and matching FAQ',
   const scripts=[...html.matchAll(/<script[^>]*type="application\/ld\+json"[^>]*>(.*?)<\/script>/gs)].map(m=>JSON.parse(m[1]));
   const graph=scripts.flatMap(s=>s['@graph']||s);
   assert.ok(graph.some(e=>e['@type']==='SoftwareApplication'));
-  const faq=graph.find(e=>e['@type']==='FAQPage');
+  const faqs=graph.filter(e=>e['@type']==='FAQPage');
+  assert.equal(faqs.length,1);
+  const [faq]=faqs;
   assert.deepEqual(faq.mainEntity.map(e=>[e.name,e.acceptedAnswer.text]),content.faq.map(e=>[e.question,e.answer]));
   for(const {question,answer} of content.faq)assert.ok(html.includes(question)&&html.includes(answer));
+});
+test('home guide follows the instrument and teaches the actual pad sequence in C and G',()=>{
+  const main=html.match(/<main\b[^>]*>(.*?)<\/main>/s)[1];
+  const guide=main.slice(main.indexOf('id="manual-guide"'));
+  assert.ok(main.indexOf('id="instrument"') < main.indexOf('id="manual-guide"'));
+  assert.equal(guide.includes('data-pad='),false);
+  for(const section of content.sections){
+    assert.ok(guide.includes('id="'+section.id+'"'),section.id);
+    assert.ok(guide.includes('<h2>'+section.title+'</h2>'),section.title);
+  }
+  const table=guide.match(/<table class="key-example">(.*?)<\/table>/s)[1];
+  const rows=[...table.matchAll(/<tr>(.*?)<\/tr>/gs)].map(row=>
+    [...row[1].matchAll(/<t[hd]\b[^>]*>([^<]+)<\/t[hd]>/g)].map(cell=>cell[1]));
+  assert.deepEqual(rows,[['Key','1','5','6','4'],['C','C','G','Am','F'],['G','G','D','Em','C']]);
+  for(const sound of ['Soft','Reed','Bright'])assert.ok(guide.includes('<dt>'+sound+'</dt>'));
+});
+test('MIDI guide preserves the public sample, Pro terms and tagged pricing link',()=>{
+  const midi=html.match(/<section[^>]*id="midi"[^>]*>(.*?)<\/section>/s)[1];
+  assert.match(midi,/href="\/samples\/gesture-synth-c-g-am-f.mid"[^>]+data-shipsite-sample="true"/);
+  assert.ok(midi.includes('$9 monthly or $90 yearly') && midi.includes('20 batches per month'));
+  const link=midi.match(/<a\b[^>]*href="\/pricing\/"[^>]*>/)[0];
+  for(const tag of ['paywall="true"','offer="pro"','cta="true"','variant="midi_guide"','moment="page"'])
+    assert.ok(link.includes('data-shipsite-'+tag),tag);
 });
 test('all local jump targets exist, seven pads, camera alternative, pricing access',()=>{
   for(const [,id] of html.matchAll(/href="\/?#([^"]+)"/g))assert.ok(html.includes('id="'+id+'"'),id);

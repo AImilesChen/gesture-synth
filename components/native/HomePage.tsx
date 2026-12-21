@@ -2,7 +2,7 @@ import { Fragment } from 'react';
 import { SiteHeader, SiteFooter } from '../site/SiteChrome';
 import { SiteEvents } from '../SiteEvents';
 import type { NativeRouteProps } from './registry';
-import { chords, practicePhrase } from '../../lib/synth';
+import { chords, keys, practicePhrase } from '../../lib/synth';
 import { formatMessage, uiStringsFor } from '../../lib/ui-strings';
 import { Faq } from '../Layout';
 import Instrument from './Instrument';
@@ -16,7 +16,8 @@ export function Inline({text}: {text:string}) {
 
 export default function HomePage({content,config}: NativeRouteProps) {
   const t = uiStringsFor(config.language);
-  const defaultBank = chords(0);
+  const examples = ['C', 'G'].map(key => ({ key, bank: chords(keys.indexOf(key)) }));
+  const defaultBank = examples[0].bank;
   return <><SiteEvents/><SiteHeader config={config}/><main id="main-content" className="home-page">
     <div className="shell">
       <header className="synth-intro">
@@ -37,6 +38,17 @@ export default function HomePage({content,config}: NativeRouteProps) {
             </figure>
             <a href="#guided-practice">{t.goPractice}</a>
           </>}
+          {section.id === 'change-key' && <table className="key-example">
+            <caption className="sr-only">{section.title}</caption>
+            <thead><tr>
+              <th scope="col">{t.key}</th>
+              {practicePhrase.map(lane => <th scope="col" key={lane}>{lane + 1}</th>)}
+            </tr></thead>
+            <tbody>{examples.map(({key,bank}) => <tr key={key}>
+              <th scope="row">{key}</th>
+              {practicePhrase.map(lane => <td key={lane}>{bank[lane].label}</td>)}
+            </tr>)}</tbody>
+          </table>}
           {section.id === 'recording' && <a href="#record-control">{t.goRecord}</a>}
           {section.id === 'midi' && <>
             <p>{t.proDetails}</p>
