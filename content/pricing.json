@@ -1,8 +1,8 @@
 {
-  "title": "Gesture Synth Pricing",
-  "description": "Compare Free practice with Pro production exports. See monthly and yearly prices, export allowances, and subscription terms.",
+  "title": "Gesture Synth Pricing – Free Recording & Pro MIDI Export",
+  "description": "Play and record for free. Export editable MIDI with Pro for $9/month or $90/year. Get 20 exports a month, with up to 5 clips per export.",
   "h1": "Gesture Synth Pricing",
-  "heroText": "Choose Free for practice or Pro to take your playing into a music project.",
+  "heroText": "Play and record for free. Get Pro to edit your chords as MIDI in your music software.",
   "ctas": [
     {
       "label": "Play free",
@@ -13,88 +13,121 @@
   "sections": [
     {
       "id": "plans",
-      "title": "Plans",
-      "body": "Compare free recording with Pro MIDI downloads.",
+      "title": "Compare Free and Pro",
+      "body": "Same Pro features and monthly limits either way."
+    },
+    {
+      "id": "free",
+      "title": "Free",
+      "body": "Practice in your browser",
       "items": [
         {
-          "title": "Free",
-          "body": "$0. Play with your webcam, keyboard, mouse, or touchscreen. Practice and replay clips without signing in."
+          "title": "Play",
+          "body": "with a webcam, keyboard, mouse or touch."
         },
         {
-          "title": "Pro",
-          "body": "$9 a month. For a project you're working on now. The plan includes 20 export batches per month, up to 5 clips per batch, and up to 120 seconds per clip."
+          "title": "Practice chord changes",
+          "body": "with a guided exercise."
         },
         {
-          "title": "Pro",
-          "body": "$7.50 a month equivalent, billed $90 yearly. Save $18 over a year compared with 12 payments at the regular $9 monthly price ($108 total). Includes 20 batches per month, up to 5 clips per batch and 120 seconds per clip."
+          "title": "Record and replay",
+          "body": "up to 2 minutes per clip."
+        },
+        {
+          "title": "Keep your latest 20 clips",
+          "body": "in this browser tab."
+        },
+        {
+          "title": "No MIDI or ZIP downloads",
+          "body": "of your recordings."
+        }
+      ]
+    },
+    {
+      "id": "pro",
+      "title": "Pro",
+      "body": "Export editable MIDI",
+      "items": [
+        {
+          "title": "Everything in Free",
+          "body": "plus editable MIDI downloads."
+        },
+        {
+          "title": "Choose 1 clip",
+          "body": "to download one MIDI file (.mid)."
+        },
+        {
+          "title": "Choose 2–5 clips",
+          "body": "for a ZIP of MIDI files, one per clip."
+        },
+        {
+          "title": "20 exports per month.",
+          "body": "One MIDI file or one ZIP uses one export."
+        },
+        {
+          "title": "Up to 2 minutes per clip,",
+          "body": "even in a ZIP."
         }
       ]
     },
     {
       "id": "comparison",
-      "title": "Compare export options",
-      "body": "Pro exports the notes and timing of your recordings. MIDI files do not contain audio or camera footage.",
-      "table": {
-        "caption": "Export formats",
-        "columns": [
-          "Output",
-          "Free",
-          "Pro"
-        ],
-        "rows": [
-          {
-            "cells": [
-              "One selected clip",
-              "No export",
-              "MIDI file"
-            ],
-            "status": "working",
-            "recordKey": "single-clip-export",
-            "evidenceRefs": [
-              "ev_072"
-            ],
-            "observedAt": "2026-12-11",
-            "sourceUrl": "https://gesturesynthonline.com/pricing/"
-          },
-          {
-            "cells": [
-              "Multiple selected clips",
-              "No export",
-              "ZIP of MIDI files"
-            ],
-            "status": "working",
-            "recordKey": "batch-clip-export",
-            "evidenceRefs": [
-              "ev_072"
-            ],
-            "observedAt": "2026-12-11",
-            "sourceUrl": "https://gesturesynthonline.com/pricing/"
-          }
-        ]
-      }
+      "title": "How far do 20 exports go?",
+      "body": "Start the month with 20 exports. If you recorded five takes, you can download them together or one at a time.",
+      "items": [
+        {
+          "title": "5 clips together",
+          "body": "1 ZIP uses 1 export"
+        },
+        {
+          "title": "5 clips separately",
+          "body": "5 MIDI downloads use 5 exports"
+        }
+      ]
+    },
+    {
+      "id": "sample",
+      "title": "Try a MIDI file before you subscribe",
+      "body": "Import this four-chord example into a MIDI track. Choose a piano or synth, then move a note or change its length. MIDI stores notes and timing. It contains no audio or camera footage."
     },
     {
       "id": "faq",
-      "title": "Billing questions",
-      "body": "Gesture Synth is an independent site run by its owner."
+      "title": "Recording, exports and billing",
+      "body": ""
     }
   ],
   "faq": [
     {
-      "question": "When does my subscription renew?",
-      "answer": "It renews at the end of the billing period you choose, unless canceled. See the [subscription terms](/terms/) for renewal details. Hosted checkout shows any tax before payment."
+      "question": "Can I export 100 clips in a month?",
+      "answer": "Yes, if you use all 20 exports and select five clips every time. Selecting just one clip each time gives you 20 MIDI files."
     },
     {
-      "question": "When does a batch count?",
-      "answer": "A successful delivery counts as one batch. An exact retry of that delivery does not use another batch. Your allowance resets on the first of each month at 00:00 UTC, including with yearly billing."
+      "question": "When does an export count or reset?",
+      "answer": "Each successful delivery counts as one export batch. An exact retry of that delivery does not use another batch. Monthly and yearly Pro both reset to 20 exports on the first of each month at 00:00 UTC. Unused exports do not carry over."
+    },
+    {
+      "question": "What changes if I pay yearly?",
+      "answer": "Only the billing schedule and cost change. Pay $90 once a year, equivalent to $7.50 per month. You save $18 compared with 12 monthly payments of $9. The export allowance still resets every month."
+    },
+    {
+      "question": "Does Pro save my recordings online?",
+      "answer": "Free and Pro keep your latest 20 clips in the current browser tab. Keep that tab open while you sign in or subscribe. Download your MIDI files before you close it. Pro does not include cloud storage."
+    },
+    {
+      "question": "Can I download audio files?",
+      "answer": "Pro exports MIDI files. To make an audio file, import the MIDI into music software, assign an instrument and export the audio there."
+    },
+    {
+      "question": "When does my subscription renew?",
+      "answer": "Your plan renews monthly or yearly until you cancel. Stripe shows any applicable tax before you pay."
     },
     {
       "question": "How do I stop renewal?",
-      "answer": "Choose Manage billing to cancel renewal. Use the [contact form](/contact/) if you need help. Don't include card details. Keep a copy of files you've already downloaded."
+      "answer": "Choose Manage billing to cancel future renewals. If you need help, use the contact form below. Leave out any card details."
     },
     {
       "question": "How do I request a refund?",
-      "answer": "Follow the steps in the [refund policy](/refunds/). Canceling renewal does not by itself request a refund. Your statutory rights still apply."
+      "answer": "Follow the steps in the refund policy below. Canceling renewal does not automatically request a refund. Your statutory rights still apply."
     }
   ],
   "schema": {
@@ -114,43 +147,6 @@
             "position": 2,
             "name": "Pricing",
             "item": "https://gesturesynthonline.com/pricing/"
-          }
-        ]
-      },
-      {
-        "@type": "FAQPage",
-        "mainEntity": [
-          {
-            "@type": "Question",
-            "name": "When does my subscription renew?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "It renews at the end of the billing period you choose, unless canceled. See the <a href=\"https://gesturesynthonline.com/terms/\">subscription terms</a> for renewal details. Hosted checkout shows any tax before payment."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "When does a batch count?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "A successful delivery counts as one batch. An exact retry of that delivery does not use another batch. Your allowance resets on the first of each month at 00:00 UTC, including with yearly billing."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "How do I stop renewal?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Choose Manage billing to cancel renewal. Use the <a href=\"https://gesturesynthonline.com/contact/\">contact form</a> if you need help. Don't include card details. Keep a copy of files you've already downloaded."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "How do I request a refund?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Follow the steps in the <a href=\"https://gesturesynthonline.com/refunds/\">refund policy</a>. Canceling renewal does not by itself request a refund. Your statutory rights still apply."
-            }
           }
         ]
       }

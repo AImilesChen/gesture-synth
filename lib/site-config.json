@@ -47,8 +47,8 @@
     {
       "path": "/pricing/",
       "contentKey": "pricing",
-      "title": "Gesture Synth Pricing",
-      "description": "Compare Free practice with Pro production exports. See monthly and yearly prices, export allowances, and subscription terms.",
+      "title": "Gesture Synth Pricing – Free Recording & Pro MIDI Export",
+      "description": "Play and record for free. Export editable MIDI with Pro for $9/month or $90/year. Get 20 exports a month, with up to 5 clips per export.",
       "index": true,
       "canonical": "/pricing/",
       "navLabel": "Pricing",
@@ -71,7 +71,7 @@
       "copyContractRef": "copy:dbb44fd08b60cef3708bc8b36a1a569988999fad56bcaed479e5788b15c08b06",
       "verdict": "not_applicable",
       "publicExposure": true,
-      "lastModified": "2026-12-11"
+      "lastModified": "2026-12-21"
     },
     {
       "path": "/privacy/",

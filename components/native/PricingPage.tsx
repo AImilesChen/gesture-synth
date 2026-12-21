@@ -5,35 +5,87 @@ import { Inline } from './HomePage';
 import CheckoutLink from './CheckoutLink';
 import { Faq } from '../Layout';
 import type { NativeRouteProps } from './registry';
+import type { PageSection } from '../../lib/content';
+import '../../app/pricing.css';
+
+const rates = [
+  { plan:'pro', price:'$9', period:'month', note:'Billed monthly. Cancel future renewals anytime.' },
+  { plan:'pro-annual', price:'$90', period:'year', note:'Billed $90 yearly. Equivalent to $7.50/month.' },
+] as const;
+
+function Benefits({section}: {section:PageSection}) {
+  return <ul>{section.items?.map(item => <li key={item.title}>
+    <strong>{item.title}</strong> <span>{item.body}</span>
+  </li>)}</ul>;
+}
+
+function PianoRoll() {
+  const chords = [['C', [48,52,55]], ['G', [55,59,62]], ['Am', [57,60,64]], ['F', [53,57,60]]] as const;
+  return <svg className="sample-roll" viewBox="0 0 400 135" role="img" aria-label="C, G, A minor and F chords in the sample MIDI">
+    <path d="M0 32H400M0 52H400M0 72H400M0 92H400M0 112H400M100 0V135M200 0V135M300 0V135" stroke="#335952"/>
+    {chords.map(([label,notes],i)=><g key={label} transform={`translate(${i*100} 0)`}>
+      <text x="50" y="22" fontSize="15" textAnchor="middle" fill="#d8eee5">{label}</text>
+      {notes.map(note=><rect key={note} x="4" y={118-(note-48)*5} width="92" height="6" rx="2"
+        fill={i%2 ? 'var(--accent)' : 'var(--mint)'}/>)}
+    </g>)}
+  </svg>;
+}
 
 export default function PricingPage({config,content}: NativeRouteProps) {
   const t=uiStringsFor(config.language);
-  const faqItems = content.faq?.map(f => ({question: f.question, answer: <Inline text={f.answer}/>}));
-  return <><SiteEvents/><SiteHeader config={config}/><main className="shell pricing-page" id="main-content">
-    <div className="opening"><h1 className="text-display">{content.h1}</h1><p className="lead"><Inline text={content.heroText}/></p></div>
-    {content.sections.map(section => <section key={section.id} id={section.id} className="interior-section">
-      <h2>{section.title}</h2>
-      {section.id==='plans' && <fieldset className="billing"><legend>{t.billingPeriod}</legend>
-        <input type="radio" name="billing" id="monthly" defaultChecked/><label htmlFor="monthly">{t.monthly}</label>
-        <input type="radio" name="billing" id="annual"/><label htmlFor="annual">{t.annual}</label>
-        <div className="plan-grid">{section.items?.map((item,i)=>{
-          const plan=i===1?'pro':'pro-annual';
-          const [price,...rest]=item.body.split(/(?<=\.)\s+(?=[A-Z])/);
-          const amount=price.match(/^\$[\d.]+(?=\s|\/|\.$)/)?.[0] ?? price;
-          const yearly = i===2 && price.match(/^(.*), billed (\$[\d.]+) yearly\.$/);
-          return <article key={i} className={'plan-card plan-'+i}><h3>{item.title}</h3>
-            <p className="plan-price">{yearly ? <><strong>{yearly[2]}/year</strong><small>{yearly[1]}</small></>
-              : <><strong>{amount}</strong> {price.slice(amount.length).replace(/^\.$/,'')}</>}</p>
-            {i===2 && <p className="billing-note">{rest[0]}</p>}
-            <ul>{rest.slice(i===2?1:0).map(line=><li key={line}><Inline text={line}/></li>)}</ul>
-            {i===0 ? <a className="button primary" href="/">{t.playFree}</a> : <CheckoutLink plan={plan} enabled={Boolean(config.publicSalesAllowed)}/>}
-          </article>;
-        })}</div>
-        <p>Cancel future renewals in <a href="/api/pay/portal" data-shipsite-billing-portal>Manage billing</a>. See the <a href="/refunds/">refund policy</a> for eligibility and how to request a refund.</p>
-      </fieldset>}
-      {section.id!=='plans' && <p><Inline text={section.body}/></p>}
-      {section.table && <div className="comparison-table"><table><caption>{section.table.caption}</caption><thead><tr>{section.table.columns.map(c=><th key={c} scope="col">{c}</th>)}</tr></thead><tbody>{section.table.rows.map((row,i)=><tr key={i}>{row.cells.map((c,j)=>j===0?<th key={j} scope="row">{c}</th>:<td key={j}><Inline text={c}/></td>)}</tr>)}</tbody></table>{section.table.lastCheckedAt&&<p>{t.lastChecked} <time dateTime={section.table.lastCheckedAt}>{new Intl.DateTimeFormat('en',{dateStyle:'long',timeZone:'UTC'}).format(new Date(section.table.lastCheckedAt))}</time></p>}</div>}
-      {section.id==='faq' && faqItems?.length ? <Faq items={faqItems}/> : null}
-    </section>)}
-  </main><SiteFooter config={config}/></>;
+  const {plans,free,pro,comparison,sample,faq}=Object.fromEntries(content.sections.map(s=>[s.id,s]));
+  const faqItems=content.faq?.map(f=>({question:f.question,answer:<Inline text={f.answer}/>}));
+  return <><SiteEvents/><SiteHeader config={config}/>
+    <main className="shell pricing-page" id="main-content">
+      <div className="pricing-intro"><h1>{content.h1}</h1><p>{content.heroText}</p></div>
+      <section id="plans" aria-label={plans.title}>
+        <fieldset className="billing">
+          <legend className="sr-only">{t.billingPeriod}</legend>
+          <input type="radio" name="billing" id="monthly" defaultChecked/>
+          <label htmlFor="monthly">{t.monthly}</label>
+          <input type="radio" name="billing" id="annual"/>
+          <label htmlFor="annual">{t.annual} · Save $18</label>
+          <p className="allowance-note">{plans.body}</p>
+          <div className="plan-grid">
+            <article className="plan-card free-plan">
+              <div className="plan-heading"><h2>{free.title}</h2><span>{free.body}</span></div>
+              <p className="plan-price"><strong>$0</strong></p>
+              <p className="plan-note">No account required to play or record.</p>
+              <Benefits section={free}/>
+              <div className="plan-action"><a className="button" href="/">{t.playFree}</a>
+                <small>Keep this tab open to keep your clips.</small>
+              </div>
+            </article>
+            {rates.map(({plan,price,period,note})=><article key={plan} className={`plan-card paid-plan ${plan}`}>
+              <div className="plan-heading"><h2>{pro.title}</h2><span>{pro.body}</span></div>
+              <p className="plan-price"><strong>{price}</strong> / {period}</p>
+              <p className="plan-note">{note}</p>
+              <Benefits section={pro}/>
+              <div className="plan-action"><CheckoutLink plan={plan} rate={`${price}/${period}`} enabled={Boolean(config.publicSalesAllowed)}/></div>
+            </article>)}
+          </div>
+          <p className="renewals">Subscriptions renew automatically. Cancel future renewals in <a href="/api/pay/portal" data-shipsite-billing-portal>Manage billing</a>. See the <a href="/refunds/">refund policy</a>.</p>
+        </fieldset>
+      </section>
+      <section className="pricing-sample" id="sample">
+        <div><h2>{sample.title}</h2><p>{sample.body}</p>
+          <a href="/samples/gesture-synth-c-g-am-f.mid" download data-shipsite-sample="true">Download sample MIDI <span aria-hidden="true">↓</span></a>
+        </div>
+        <PianoRoll/>
+      </section>
+      <section id="comparison" className="quota-example">
+        <h2>{comparison.title}</h2><p>{comparison.body}</p>
+        <dl>{comparison.items?.map((item,i)=><div key={item.title}>
+          <dt>{item.title}</dt><dd>{item.body}</dd><dd><strong>{i===0?19:15} left</strong></dd>
+        </div>)}</dl>
+        <p>Both subscriptions reset to 20 exports on the first of each month at 00:00 UTC.</p>
+      </section>
+      <section id="faq">
+        <h2>{faq.title}</h2>
+        {faqItems?.length ? <Faq items={faqItems}/> : null}
+        <div className="pricing-help">
+          <a href="/terms/">Subscription terms</a><a href="/refunds/">Refund policy</a><a href="/contact/">Contact form</a>
+        </div>
+      </section>
+    </main><SiteFooter config={config}/></>;
 }
