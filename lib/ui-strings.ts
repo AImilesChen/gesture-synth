@@ -71,7 +71,7 @@ const primary = {
   showHand: 'Show one hand', showHandHint: 'Keep your wrist and fingertips in view.',
   pinchPlay: 'Pinch to play', pinchHint: 'Touch your thumb to your index finger.',
   slideChange: 'Slide to switch', slideHint: 'Move sideways to change chords. Open to stop.',
-  handSelected: '{chord} selected', pinchAgain: 'Open your fingers and pinch again.',
+  showSkeleton: 'Show skeleton', pinchAgain: 'Open your fingers and pinch again.',
   denied: 'Camera permission denied. Allow access in site settings and retry, or keep playing the pads.',
   unavailable: 'Camera unavailable. Check that it is connected and not being used elsewhere, then retry or keep playing the pads.',
   lost: 'Tracking stopped. Restart the camera or keep playing the pads.',

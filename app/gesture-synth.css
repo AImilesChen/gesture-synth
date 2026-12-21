@@ -115,7 +115,7 @@
   .synth-intro a{display:none!important}
   .play-console{flex-direction:column;gap:12px}
   .chord-screen{display:none}
-  .camera-preview{max-width:380px;margin:auto}
+  .camera-area{max-width:380px;margin:auto}
   .stage .pads{grid-template-columns:repeat(4,minmax(0,1fr));gap:10px 7px}
   .stage .pads .pad{height:75px;font-size:clamp(16px,4.6vw,23px);padding:8px}
   .stage .pad span{font-size:12px}
@@ -155,7 +155,7 @@
   .home-page+.site-footer .footer-grid{grid-template-columns:2fr 1fr 1fr 1.15fr}
 }
 
-/* Live view. Keep the overlay and lanes in the video's coordinate space. */
+/* Keep the overlay within the video and chord names in their own row. */
 [data-tracking=true] .performance-controls{display:flex;flex-direction:column}
 [data-tracking=true] .camera-box{order:2;margin:16px 0 0}
 [data-tracking=true] .camera{background:transparent;color:#edf9f4;border:1px solid #638579}
@@ -176,18 +176,23 @@
 .hand-guide [aria-current] :is(svg,strong){color:var(--mint)}
 [data-hand-playing=true] .hand-guide [aria-current]{box-shadow:inset 3px 0 var(--accent);background:#393629}
 [data-hand-playing=true] .hand-guide [aria-current] :is(svg,strong){color:var(--accent)}
-.performance .camera-preview{overflow:hidden;isolation:isolate;border-radius:14px;background:#071c18;--lane:#a2fbd2;--wash:#64ffc332}
-[data-hand-playing=true] .camera-preview{--lane:#ffbb71;--wash:#ffa03d47}
-.camera-preview .camera-lanes{grid-template-columns:27.85714% repeat(5,1fr) 27.85714%;background:linear-gradient(transparent 73%,#041812ed);container-type:inline-size}
-.camera-preview .camera-lanes span{background:transparent;border-color:#ffffff42;min-width:0}
-.camera-preview .camera-lanes span:first-child{border:0}
-.camera-preview .camera-lanes [data-current=true]{background:linear-gradient(var(--wash),transparent 55%,var(--wash));box-shadow:inset 0 -4px var(--lane)}
-.camera-lanes b{position:relative;z-index:2;font-size:clamp(11px,3.4cqw,18px);line-height:1.6;text-align:center;margin-bottom:10px;text-shadow:0 1px 4px #000}
-.camera-lanes [data-current=true] b{color:#102a22;background:var(--lane);border-radius:6px;min-width:80%;text-shadow:none}
+.camera-area{background:#061c17;overflow:hidden;border-radius:14px;box-shadow:0 0 0 1px #34584e;container-type:inline-size}
+.camera-area .camera-preview video{border-radius:0}
 .hand-overlay{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-.hand-label{position:absolute;top:12px;left:12px;display:flex;align-items:center;gap:8px;background:#071e19eb;border-radius:8px;color:var(--lane);font-size:15px;font-weight:700;padding:7px 12px;pointer-events:none}
-.hand-label::before{content:"";width:8px;height:8px;border-radius:50%;background:currentColor}
+.camera-chords{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;padding:7px;color:#b4cfc6;font-size:clamp(11px,4cqw,15px);font-weight:600;text-align:center}
+.camera-chords span{border-radius:6px;line-height:30px}
+.camera-chords [data-current=true]{color:#102a22;background:var(--mint);font-weight:750}
+[data-hand-playing=true] .camera-chords [data-current=true]{background:var(--accent)}
+.skeleton-option{display:inline-flex;align-items:center;gap:8px;margin-inline-start:auto;min-height:36px;color:#c4ddd4;font-size:13px;cursor:pointer}
+.skeleton-option input{appearance:none;cursor:pointer;margin:0;padding:3px;width:34px;height:20px;border-radius:20px;border:1px solid #739489;background:#1e3932}
+.skeleton-option input::before{content:"";display:block;width:12px;height:12px;background:#e2f2ec;border-radius:50%}
+.skeleton-option input:checked{background:var(--mint);border-color:var(--mint)}
+.skeleton-option input:checked::before{transform:translateX(14px);background:#10332b}
+.skeleton-option input:focus-visible{outline:2px solid white;outline-offset:3px}
+@media(forced-colors:active){.skeleton-option input{appearance:auto}.skeleton-option input::before{display:none}}
 @media(max-width:1000px){
+  [data-hand-playing=true] .feedback [data-camera-status]{display:none}
+  [data-hand-playing=true] .feedback [data-tool-output]::before{display:inline-block}
   .hand-guide li{padding:6px 10px;gap:10px}
   .hand-guide strong{font-size:16px}
   .hand-guide span{font-size:13px}
@@ -205,5 +210,7 @@
   [data-hand-playing=true] .hand-guide [aria-current]{box-shadow:inset 0 -2px var(--accent)}
   .hand-guide span{display:none}
   .performance-controls .hand-tip{display:block;margin-top:6px;font-size:13px;line-height:1.35;min-height:2.7em;text-align:center;text-wrap:balance}
-  .hand-label{top:8px;left:8px;font-size:13px;padding:4px 8px}
+  .camera-chords{gap:1px;padding:5px 2px}
+  .performance[data-tracking=true] .feedback{gap:0 7px}
+  .skeleton-option{font-size:12px;min-height:40px;gap:5px}
 }

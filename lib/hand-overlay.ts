@@ -5,7 +5,7 @@ const mint = '#86ffcf', amber = '#ffb25c', ink = '#041d1acc';
 
 // The video is mirrored in CSS. Map normalized landmarks to the same view
 // without reading video pixels or updating component state.
-export function drawHand(canvas: HTMLCanvasElement, video: HTMLVideoElement, points: Point[] | null, pinched: boolean) {
+export function drawHand(canvas: HTMLCanvasElement, video: HTMLVideoElement, points: Point[] | null, pinched: boolean, showSkeleton = false) {
   const ctx = canvas.getContext('2d');
   if (!ctx) return;
   ctx.clearRect(0,0,canvas.width,canvas.height);
@@ -16,7 +16,7 @@ export function drawHand(canvas: HTMLCanvasElement, video: HTMLVideoElement, poi
     canvas.width = width;
     canvas.height = height;
   }
-  const xy = points.map(({x,y}) => [(1-x)*width,y*height] as const);
+  const position = ({x,y}: Point) => [(1-x)*width,y*height] as const;
   ctx.save();
   ctx.lineCap = ctx.lineJoin = 'round';
   const stroke = (color: string, size: number) => {
@@ -31,39 +31,29 @@ export function drawHand(canvas: HTMLCanvasElement, video: HTMLVideoElement, poi
     ctx.fill();
     stroke(edge,size);
   };
-  ctx.beginPath();
-  for (const chain of bones) {
-    ctx.moveTo(...xy[chain[0]]);
-    for (let j=1; j<chain.length; j++) ctx.lineTo(...xy[chain[j]]);
-  }
-  stroke(ink,9);
-  stroke(mint,4);
-  const thumb = xy[4], index = xy[8];
-  if (pinched) {
+  if (showSkeleton) {
+    const xy = points.map(position);
     ctx.beginPath();
-    for (const i of [2,5]) {
-      ctx.moveTo(...xy[i]);
-      for (let j=i+1; j<=(i===2?4:8); j++) ctx.lineTo(...xy[j]);
+    for (const chain of bones) {
+      ctx.moveTo(...xy[chain[0]]);
+      for (let j=1; j<chain.length; j++) ctx.lineTo(...xy[chain[j]]);
     }
-    stroke(amber,5);
-    const center = [(thumb[0]+index[0])/2,(thumb[1]+index[1])/2];
-    const radius = Math.hypot(thumb[0]-index[0],thumb[1]-index[1])/2+20;
-    dot(center,radius+10,'#ffae482b','#ffb25c88',3);
-    dot(center,radius,'#ffae4855',ink,8);
-    stroke(amber,4);
-  } else {
-    ctx.beginPath();
-    ctx.moveTo(...thumb);
-    ctx.lineTo(...index);
-    ctx.setLineDash([6,12]);
-    stroke(ink,7);
-    stroke('#fff7db',3);
-    ctx.setLineDash([]);
+    stroke('#08251f88',6);
+    stroke('#aeffe0dc',2.6);
+    xy.forEach((p,i) => {
+      if (i !== 4 && i !== 8) dot(p,4,'#dbfff0',ink,2);
+    });
   }
-  xy.forEach((p,i) => {
-    const tip = i===4 || i===8;
-    if (tip && !pinched) dot(p,16,'#0c352d80',mint,3);
-    dot(p,tip ? 9 : 6, tip && pinched ? amber : '#e6fff2',ink,3);
-  });
+  const thumb = position(points[4]), index = position(points[8]);
+  if (pinched) {
+    // A fixed marker remains compact even when landmark estimates diverge.
+    const center = [(thumb[0]+index[0])/2,(thumb[1]+index[1])/2];
+    dot(center,19,'#39200b42',ink,8);
+    stroke(amber,5);
+    dot(center,6,amber,ink,2);
+  } else {
+    dot(thumb,10,mint,ink,4);
+    dot(index,10,mint,ink,4);
+  }
   ctx.restore();
 }

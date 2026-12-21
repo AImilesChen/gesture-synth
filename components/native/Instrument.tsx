@@ -27,6 +27,7 @@ export default function Instrument({ t, exportPage = false, exportEnabled = fals
   const ctx = useRef<InstrumentAudio|null>(null), current = useRef<Voice|null>(null);
   const attempt = useRef(0), cameraStop = useRef<(() => void)|null>(null), video = useRef<HTMLVideoElement>(null);
   const overlay = useRef<HTMLCanvasElement>(null);
+  const skeleton = useRef<HTMLInputElement>(null);
   const state = useRef({key,tone,step});
   const handLane = useRef<number|null>(null), handPinch = useRef(false), practiceLatch = useRef(false);
   const run = useRef<{ mode: 'camera' | 'manual'; at: number; lane: number | null; changes: number } | null>(null);
@@ -149,7 +150,7 @@ export default function Instrument({ t, exportPage = false, exportEnabled = fals
         handLane.current = null; handPinch.current = false;
       }
     },(points,closed) => {
-      if (overlay.current && video.current) drawHand(overlay.current,video.current,points,closed);
+      if (overlay.current && video.current) drawHand(overlay.current,video.current,points,closed,skeleton.current?.checked);
     });
   }
   useEffect(() => {
@@ -213,6 +214,9 @@ export default function Instrument({ t, exportPage = false, exportEnabled = fals
           <div className="feedback">
             <p role="status" className={running && !voice ? 'sr-only' : undefined} data-tool-output data-state={voice ? 'sounding' : released ? 'released' : 'ready'}>{voice ? output(voice.label,true) : released ? output(released,false) : running ? '' : t.ready}</p>
             <p role="status" data-camera-status>{cameraStatus}</p>
+            {camera === 'ready' && <label className="skeleton-option">
+              <input type="checkbox" ref={skeleton} role="switch" />{t.showSkeleton}
+            </label>}
             <p data-camera-output className="sr-only" data-state={voice?.owner === 'camera' ? 'sounding' : cameraRelease ? 'released' : camera} data-chord={voice?.owner === 'camera' ? voice.label : cameraRelease} hidden={!running || (!cameraRelease && voice?.owner !== 'camera')}>{voice?.owner === 'camera' ? output(voice.label,true) : cameraRelease ? output(cameraRelease,false) : cameraStatus}</p>
             {camera === 'initializing' && <div><progress aria-label={t.progress}/><p>{t.cameraLoadingHint}</p></div>}
             {audioError && <p role="status">{t.audioError}</p>}
@@ -222,12 +226,10 @@ export default function Instrument({ t, exportPage = false, exportEnabled = fals
         <div className="camera-area" hidden={!showVideo}>
           <div className="camera-preview">
             <video ref={video} muted playsInline aria-label={t.cameraPreview}/>
-            <div className="camera-lanes" aria-hidden="true">{bank.map(({label},lane) => <span key={label} data-current={hand === lane}><b>{label}</b></span>)}</div>
             <canvas ref={overlay} className="hand-overlay" aria-hidden="true"/>
-            {hand !== null && <div className="hand-label" aria-hidden="true">
-              {playingHand ? output(voice.label,true) : formatMessage(t.handSelected,{chord:bank[hand].label})}
-            </div>}
           </div>
+          <div className="camera-chords" aria-hidden="true">{bank.map(({label},lane) =>
+            <span key={lane} data-current={hand === lane}>{label}</span>)}</div>
         </div>
         {!showVideo && <ChordPreview root={key} lane={voice?.lane ?? Math.max(0,lastLane)} tone={tone} held={!!voice} played={lastLane>=0} t={t}/>}
       </div>
