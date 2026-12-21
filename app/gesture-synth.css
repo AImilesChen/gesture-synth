@@ -101,6 +101,11 @@
   .stage-hints{margin-top:-4px}
 }
 @media(max-width:760px){
+  main.home-page{padding-inline:0}
+  .home-page>.shell{padding-inline:16px}
+  .synth-intro h1{font-size:clamp(24px,8vw,34px);letter-spacing:-.035em}
+  .key-instruction{display:none}
+  .touch-instruction{display:inline}
   .synth-intro{align-items:start;gap:6px;flex-direction:column;padding:18px 0 14px}
   .synth-intro p{font-size:15px;margin-top:6px}
   .synth-intro a{display:none!important}
@@ -148,4 +153,7 @@
   .chrome-row nav a[href="/"]{display:none}
   .stage .pads .pad{padding-inline:4px}
   .stage .pads .pad:last-child{font-size:14px}
+}
+@media(min-width:880px){
+  .home-page+.site-footer .footer-grid{grid-template-columns:2fr 1fr 1fr 1.15fr}
 }

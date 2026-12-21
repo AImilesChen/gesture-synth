@@ -24,6 +24,7 @@ const primary = {
   localVideo: 'Video stays on this device. No microphone needed.',
   previewChord: 'Chord preview', playingChord: 'Now playing', lastChord: 'Last chord',
   practiceDone: '4/4 complete', practiceAgain: 'Play again', practiceRecord: 'Record this phrase',
+  practiceTarget: 'Play {chord} · Key {number}', phraseComplete: 'You played all four chords',
   practiceLast: 'Play {chord} to finish.', practiceStep: 'Step {step} of 4',
   practiceExample: 'Follow the four chords from left to right.',
   recordTip: 'Up to 2 min per clip. Keep this tab open to keep your takes.',

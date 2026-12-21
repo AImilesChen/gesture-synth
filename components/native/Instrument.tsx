@@ -197,7 +197,7 @@ export default function Instrument({ t, exportPage = false, exportEnabled = fals
     <div className="performance" data-camera-ready={camera === 'ready'}>
       <div className="play-console">
         <div className="performance-controls">
-          <h2>{running ? t.gesture : <>
+          <h2>{done ? t.phraseComplete : activeStep ? formatMessage(t.practiceTarget,{chord:target,number:phrase[step]+1}) : running ? t.gesture : <>
             <span className="key-instruction">{formatMessage(t.hintKey,{chord:bank[0].label})}</span>
             <span className="touch-instruction">{t.hintTouch}</span>
           </>}</h2>

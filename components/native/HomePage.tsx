@@ -25,7 +25,7 @@ export default function HomePage({content,config}: NativeRouteProps) {
       </header>
       <Instrument t={t} exportEnabled={config.publicSalesAllowed}/>
     </div>
-    <div className="shell play-guide">
+    <div className="shell play-guide" id="manual-guide">
       {content.sections.map(section => <section key={section.id} id={section.id} className="guide-row">
         <h2>{section.title}</h2>
         <div>
