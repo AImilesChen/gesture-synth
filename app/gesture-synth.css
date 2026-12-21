@@ -1,0 +1,151 @@
+/* The keyboard, status display and practice controls share one instrument. */
+.synth-intro,.play-console,.camera-box,.stage-actions,.practice-controls,.stage-hints,
+.midi-bridge,.guide-actions,.phrase-strip,.phrase-strip li,.chord-screen,.performance .feedback {
+  display:flex;align-items:center;gap:16px;
+}
+.synth-intro,.stage-hints,.midi-bridge{justify-content:space-between}
+.synth-intro{padding:clamp(22px,3.3vw,42px) 0 24px}
+.synth-intro h1{margin:0;font-size:clamp(34px,4vw,54px);font-weight:800;line-height:1.08;letter-spacing:-.038em}
+.synth-intro p{margin:10px 0 0;color:#dcece5;max-width:76ch;font-size:clamp(16px,1.4vw,18px)}
+.home-page :is(.synth-intro,.guide-row,.midi-bridge) a:not(.button),.midi-bridge button{
+  display:inline-flex;align-items:center;min-height:44px;color:var(--mint);font-weight:650;text-decoration:underline;text-underline-offset:4px
+}
+.synth-intro a,.midi-bridge a{flex:none}
+.home-page :is(.synth-intro,.guide-row,.midi-bridge) a:not(.button):hover,.midi-bridge button:hover{color:var(--accent)}
+.stage#instrument{min-height:0;border:1px solid #437065;border-radius:20px;padding:clamp(16px,2.2vw,26px);scroll-margin-top:20px}
+.stage .performance{display:grid;grid-template-columns:minmax(0,1fr);gap:20px}
+.play-console{gap:28px;align-items:stretch}
+.performance-controls,.camera-area,.chord-screen{min-width:0;flex:1}
+.performance-controls h2{font-size:clamp(23px,2vw,28px);margin:0 0 4px;letter-spacing:-.02em}
+.performance-controls p{margin:0;color:#daebe5}
+.touch-instruction{display:none}
+.camera-box{margin:14px 0 10px;gap:12px}
+.camera-box span{max-width:24ch;font-size:13px;line-height:1.45;color:#c7ddd5}
+.stage .camera,.stage-actions button,.tone-settings summary,.midi-bridge button{
+  font-weight:700;min-height:44px;border-radius:9px;cursor:pointer;line-height:1.3
+}
+.stage .camera{padding:10px 19px;min-width:0;flex:none}
+.performance .feedback{margin:0;gap:6px 16px;flex-wrap:wrap;font-size:14px}
+.performance .feedback p{color:#b7d0c6}
+.performance .feedback [data-tool-output]{color:#98edc1;display:flex;align-items:center;gap:7px}
+.feedback [data-tool-output]::before,.take-control::before{content:"";display:inline-block;width:8px;height:8px;background:currentColor;border-radius:50%}
+.feedback [data-state="sounding"]::before{box-shadow:0 0 9px currentColor}
+.performance .feedback [data-camera-output]{position:absolute}
+.chord-screen{padding:20px;gap:12px;background:#071c18;border:1px solid #35584e;border-radius:12px;overflow:hidden}
+.chord-screen>div{display:grid;justify-items:start;gap:4px;min-width:110px}
+.chord-screen span{color:#aecbc2;font-size:13px;font-weight:550}
+.chord-screen strong{color:var(--mint);font:700 clamp(32px,3vw,46px)/1.1 Chivo,sans-serif;letter-spacing:-.04em}
+.chord-screen svg{width:100%;height:100%;max-height:105px;min-width:0;opacity:.85;
+  background-image:linear-gradient(#6ea89020 1px,transparent 1px),linear-gradient(90deg,#6ea89020 1px,transparent 1px);background-size:24px 20px}
+.chord-screen[data-playing=true] svg{opacity:1}
+.chord-screen[data-playing=true] strong{color:var(--accent)}
+.camera-area{align-self:center}
+.stage .pads{gap:10px;padding-bottom:5px}
+.stage .pads .pad{background:#e3f2df;color:#102e27;height:clamp(114px,11vw,144px);border-radius:10px;
+  padding:14px;font-size:clamp(24px,2.2vw,31px);box-shadow:0 5px #83ae99;letter-spacing:-.035em}
+.stage .pad span{color:#355b50;font-variant-numeric:tabular-nums;letter-spacing:0}
+.stage .pads .pad:hover{background:#c4f5d7}
+.stage .pads .pad[data-target=true]{background:var(--accent);box-shadow:0 5px #b5783f;outline:2px dashed #76420f;outline-offset:-6px}
+.stage .pads .pad[aria-pressed=true]{background:#82e3ac;transform:translateY(4px);box-shadow:0 1px #518566}
+.stage .pads .pad:focus-visible{outline:3px solid white;outline-offset:3px}
+.performance .stage-actions{gap:12px;align-items:flex-start}
+.stage-actions button,.stage .tone-settings summary{border:1px solid #608478;padding:10px 16px;background:#153a31}
+.stage .tone-settings summary{text-decoration:none}
+.stage-actions button:hover,.stage .tone-settings summary:hover{background:#28584a;color:white}
+.stage-actions .coach{background:var(--mint);border-color:var(--mint);color:#102e27}
+.stage-actions .coach:hover{background:#93d9ae;color:#102e27}
+.practice-controls{margin-right:auto;flex-wrap:wrap}
+.phrase-strip{list-style:none;padding:0;margin:0;gap:6px}
+.phrase-strip li{padding:7px 10px;gap:8px;color:#f5fbf8;background:#163a31;border:1px solid #31594e;border-radius:7px;font-weight:700}
+.phrase-strip kbd{font-size:13px;color:#bfdbd0}
+.phrase-strip [aria-current]{border-color:var(--accent);color:var(--accent)}
+.phrase-strip [data-past=true]{background:#275844;color:#adffcb}
+.stage-actions .take-control{display:inline-flex;gap:9px;align-items:center}
+.take-control::before{background:#ff967e;width:10px;height:10px}
+.take-control[aria-pressed=true]::before{border-radius:2px}
+.stage .instrument-options{margin-top:12px}
+.stage-hints{font-size:14px;color:#bdcec9;flex-wrap:wrap;gap:6px 15px;margin-top:-9px}
+.stage-hints p{margin:0}
+.stage-hints [role=status]{color:var(--mint);font-weight:600}
+.stage-hints [data-recording]{color:#ffbea9;font-weight:700}
+.stage :is(#guided-practice,#record-control){scroll-margin-top:50vh}
+.stage :is(.clip-player,.clip-export){border-top:1px solid #395f54;padding-top:14px}
+.stage .clip-export summary{color:var(--accent);font-weight:700}
+.midi-bridge{color:#daeee5;gap:6px 18px;padding:14px 4px;flex-wrap:wrap}
+.midi-bridge strong{color:white}
+.play-guide{padding-block:clamp(28px,4.5vw,62px) 68px}
+.guide-row{border-top:1px solid #467266;display:grid;grid-template-columns:2fr 3fr;gap:20px 6%;padding-block:clamp(30px,4vw,54px);scroll-margin-top:12px}
+.guide-row h2{font-size:clamp(24px,2.4vw,34px);letter-spacing:-.025em;margin:0;line-height:1.15}
+.guide-row :is(p,dd){margin:0;color:#d7e9e1;line-height:1.65}
+.guide-row p+p,.guide-row dl,.guide-row .guide-actions{margin-top:16px}
+.guide-row dl div+div{margin-top:20px}
+.guide-row dt{font-weight:700;margin-bottom:3px}
+.guide-row .gesture-steps{grid-column:1/-1;list-style:none;counter-reset:gesture;display:grid;grid-template-columns:repeat(3,1fr);gap:34px;padding:0;margin:12px 0 0}
+.gesture-steps li{counter-increment:gesture}
+.gesture-steps h3{margin:0 0 8px;font-size:20px}
+.gesture-steps h3::before{content:counter(gesture,decimal-leading-zero);color:var(--accent);margin-right:10px;font:700 15px/1 monospace}
+.guide-row .practice-figure{margin:18px 0 4px}
+.guide-row .practice-figure ol{margin:0}
+.guide-row .practice-figure li{background:#21473e}
+.guide-row .ss-faq-item+.ss-faq-item{border-top:1px solid #467266}
+.guide-row .ss-faq summary{font-weight:650;line-height:1.4}
+.guide-actions{flex-wrap:wrap;gap:12px 24px}
+.guide-row a.button.primary{color:var(--on-accent)}
+#play-again{text-align:center}
+#play-again a{border:1px solid #7aab99}
+@media(max-width:960px){
+  .play-console{gap:16px}
+  .chord-screen{padding:14px;flex:.76}
+  .stage .pads .pad{padding:10px;font-size:22px}
+  .practice-controls{width:100%;justify-content:space-between}
+  .stage-hints{margin-top:-4px}
+}
+@media(max-width:760px){
+  .synth-intro{align-items:start;gap:6px;flex-direction:column;padding:18px 0 14px}
+  .synth-intro p{font-size:15px;margin-top:6px}
+  .synth-intro a{display:none!important}
+  .play-console{flex-direction:column;gap:12px}
+  .chord-screen{display:none}
+  .camera-preview{max-width:380px;margin:auto}
+  .stage .pads{grid-template-columns:repeat(4,minmax(0,1fr));gap:10px 7px}
+  .stage .pads .pad{height:75px;font-size:clamp(16px,4.6vw,23px);padding:8px}
+  .stage .pad span{font-size:12px}
+  .performance-controls>p{font-size:15px}
+  .performance .feedback{font-size:13px}
+  .camera-box{margin:10px 0 8px}
+  .camera-box span{font-size:12px}
+  .stage .camera{padding:10px 12px}
+  .stage .performance{gap:15px}
+  .stage-actions button,.stage .tone-settings summary{font-size:14px;padding:10px 12px}
+  .practice-controls{gap:10px}
+  .phrase-strip{gap:4px}
+  .phrase-strip li{min-width:31px;flex-direction:column;gap:0;padding:4px 6px;font-size:14px}
+  .phrase-strip kbd{font-size:12px}
+  .guide-row,.guide-row .gesture-steps{grid-template-columns:1fr;gap:16px}
+  .midi-bridge{font-size:15px}
+  .stage-hints{font-size:13px}
+  .guide-row .practice-figure{padding:9px}
+  .guide-row .practice-figure li{font-size:13px;padding:6px}
+}
+@media(pointer:coarse){
+  .key-instruction{display:none}
+  .touch-instruction{display:inline}
+}
+@media(max-width:420px){
+  .stage#instrument{padding:12px}
+  .stage .pads .pad{padding:7px;font-size:clamp(15px,4.4vw,18px)}
+  .phrase-strip li{min-width:27px;padding-inline:4px}
+  .stage-actions button,.stage .tone-settings summary{padding-inline:9px}
+  .home-page .guide-row .button{width:100%;justify-content:center}
+}
+@media(max-width:540px){
+  .chrome-row .account-link[data-shipsite-account=signed-in]>button{padding:4px!important}
+  .chrome-row .account-link[data-shipsite-account=signed-in]>button>span:last-child{display:none}
+  .chrome-row{flex-wrap:wrap;gap:4px 10px}
+  .chrome-row .brand{white-space:nowrap}
+}
+@media(max-width:365px){
+  .chrome-row nav a[href="/"]{display:none}
+  .stage .pads .pad{padding-inline:4px}
+  .stage .pads .pad:last-child{font-size:14px}
+}

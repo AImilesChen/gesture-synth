@@ -17,6 +17,21 @@
 
 /** Every string the site's code uses, in the primary language. */
 const primary = {
+  howTo: 'How to play', returnInstrument: 'Back to the instrument',
+  goPractice: 'Go to practice controls', goRecord: 'Go to recording controls',
+  hintKey: 'Hold 1 to play {chord}', hintTouch: 'Hold a pad to play',
+  hintBody: 'Press any pad or use keys 1–7. Release to stop.',
+  localVideo: 'Video stays on this device. No microphone needed.',
+  previewChord: 'Chord preview', playingChord: 'Now playing', lastChord: 'Last chord',
+  practiceDone: '4/4 complete', practiceAgain: 'Play again', practiceRecord: 'Record this phrase',
+  practiceLast: 'Play {chord} to finish.', practiceStep: 'Step {step} of 4',
+  practiceExample: 'Follow the four chords from left to right.',
+  recordTip: 'Up to 2 min per clip. Keep this tab open to keep your takes.',
+  midiPrompt: 'Want to edit your notes?', midiBenefit: 'Export MIDI with Pro for $9/month or $90/year.',
+  sampleMidi: 'Download sample MIDI', plans: 'Compare plans', planPrice: 'See Pro plans',
+  proDetails: 'Pro costs $9 monthly or $90 yearly. Export one clip as MIDI or up to five as a ZIP of MIDI files. Both plans include 20 batches per month.',
+  activePro: 'Pro is active', activeHint: 'Record a clip to download MIDI or a ZIP of multiple clips.',
+  soundSettings: 'Key & sound', practiceLabel: 'Practice sequence', chordSound: 'Key {chord} · {tone}',
   billingPeriod: "Billing period", monthly: "Monthly", annual: "Annual", playFree: "Play free", comingSoon: "Coming soon", lastChecked: "Last checked",
   contactHelp: 'What to include', contactEmail: 'Reply email', contactMessage: 'Message', contactSend: 'Send message',
   contactSending: 'Sending message…', contactMissing: 'Enter a message before sending.',

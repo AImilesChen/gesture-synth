@@ -9,8 +9,8 @@
     {
       "path": "/",
       "contentKey": "home",
-      "title": "Gesture Synth — Play Chords Free in Your Browser",
-      "description": "Play chords free with Gesture Synth. Use one hand and a webcam, or start with a keyboard, mouse, or touchscreen without signing in.",
+      "title": "Gesture Synth Online – Play Chords with One Hand",
+      "description": "Play Gesture Synth online with a webcam or keys 1–7. Learn C–G–Am–F, record a chord progression and replay it free. Export MIDI with Pro.",
       "index": true,
       "canonical": "/",
       "navLabel": "Play",
@@ -42,7 +42,7 @@
       "copyContractRef": "copy:92cf57cf202af6764d70c0fdcdd0b5540507fe6bba285afa3570622686b93df5",
       "verdict": "not_applicable",
       "publicExposure": true,
-      "lastModified": "2026-12-11"
+      "lastModified": "2026-12-21"
     },
     {
       "path": "/pricing/",

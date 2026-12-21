@@ -7,6 +7,7 @@
 // every look.
 import "./frame.css";
 import "./globals.css";
+import "./gesture-synth.css";
 import { OwnerAnalytics } from "../components/OwnerAnalytics";
 
 export const metadata = {

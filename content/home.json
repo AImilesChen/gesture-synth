@@ -1,123 +1,90 @@
 {
-  "title": "Gesture Synth — Play Chords Free in Your Browser",
-  "description": "Play chords free with Gesture Synth. Use one hand and a webcam, or start with a keyboard, mouse, or touchscreen without signing in.",
-  "h1": "Gesture Synth: Play Chords by Hand",
-  "heroText": "Gesture Synth is a free instrument you can play with one hand and a webcam. Start without an account, or without a camera: the same chords are available by keyboard, mouse, and touch.",
+  "title": "Gesture Synth Online – Play Chords with One Hand",
+  "description": "Play Gesture Synth online with a webcam or keys 1–7. Learn C–G–Am–F, record a chord progression and replay it free. Export MIDI with Pro.",
+  "h1": "Gesture Synth Online",
+  "heroText": "Play chords with one hand on camera, or use your keyboard, mouse or touchscreen. Play and record free without signing in.",
   "ctas": [
     {
-      "label": "Play chords",
-      "href": "/#instrument",
+      "label": "Back to the instrument",
+      "href": "#instrument",
       "primary": true
     }
   ],
   "sections": [
     {
-      "id": "instrument",
-      "title": "Your first chord",
-      "body": "Choose any labeled chord and listen for the notes sounding together. With a key, mouse, or touchscreen, hold your input to sustain the chord and release it to stop.",
-      "items": [
-        {
-          "title": "Keyboard",
-          "body": "Use the key shown beside a chord rather than guessing from the chord name. If your keystroke goes to the address bar or another field, focus the instrument and try again."
-        },
-        {
-          "title": "Mouse or touch",
-          "body": "Start in the middle of one chord area. For your first few changes, let go before pressing the next area so you can hear where one sound ends and the next begins."
-        },
-        {
-          "title": "Take your playing further",
-          "body": "See the [plans for MIDI export](/pricing/). Gesture Synth is an independent site run by its owner."
-        }
-      ]
-    },
-    {
       "id": "gestures",
-      "title": "One hand, three moves",
-      "body": "Hand tracking uses the distance between your thumb and index finger to recognize a pinch gesture. Your sideways hand position determines which chord zone you play.",
+      "title": "How to play Gesture Synth",
+      "body": "Choose Start camera and allow camera access. Hold one hand in view so you can see your fingertips above the chord labels.",
       "steps": [
         {
-          "title": "Pinch to sound the chord",
-          "body": "Bring your thumb and index finger together while keeping the rest of your hand relaxed. Try it near the middle of a zone first, so a small movement to either side won't put you at the edge of another chord."
+          "title": "Pinch to play",
+          "body": "Move over a chord and touch your thumb to your index finger. Keep them together to hold the sound."
         },
         {
-          "title": "Move to change chords",
-          "body": "Keep the pinch closed and slide sideways into the next zone. Think of the zones as neighboring keys: you move across them to change the harmony rather than squeezing harder to change the sound."
+          "title": "Slide to change chords",
+          "body": "Move sideways while pinching. Each of the seven zones plays a different chord."
         },
         {
-          "title": "Open your fingers to stop",
-          "body": "Separate your thumb and finger when you want a rest."
+          "title": "Open to stop",
+          "body": "Separate your fingers to release the chord. For a big jump, move with your hand open and pinch again."
         }
       ]
-    },
-    {
-      "id": "resume-after-leaving-frame",
-      "title": "How to keep playing after your hand leaves the frame",
-      "body": "If the chord stops when your hand leaves the webcam frame, bring one hand back into view with your thumb and index finger apart and both fingertips visible. Once the instrument detects your hand again, pinch to sound a chord. Keep the pinch closed and slide sideways to change chords.\n\n**Quick guide:** Hand back in frame → Pinch → Slide sideways\n\n[Start camera](#instrument)"
     },
     {
       "id": "first-phrase",
-      "title": "Practice a short phrase",
-      "body": "Keep your elbow close to your body and your fingertips in the camera frame. Pinch to play a chord, then keep the pinch closed and gently slide into the neighboring chord zone. Listen for the chord to change.",
-      "steps": [
-        {
-          "title": "Count an even pulse",
-          "body": "Count four beats out loud at a comfortable pace. Start the first chord on one and give it two beats. Change on three and leave the counting pace alone, even if the change comes a little early or late."
-        },
-        {
-          "title": "Go back to the start",
-          "body": "On the next one, return to the first chord. Leave the final two beats silent. That gap makes it easier to hear whether you finished where you meant to or let the chord ring into the next count."
-        },
-        {
-          "title": "Repeat with one change",
-          "body": "Once the short phrase feels steady, start in a different zone and keep the same rhythm. Listen to how the progression changes even though the beats and the ending stay put."
-        }
-      ]
+      "title": "Try C–G–Am–F without a camera",
+      "body": "In the key of C, hold each pad for two beats. On a keyboard, use the numbers below. Start practice highlights your next chord and tracks all four steps."
+    },
+    {
+      "id": "recording",
+      "title": "Record and replay a chord progression",
+      "body": "Choose Record clip, play a phrase, then select Stop recording. Press Play clip to hear it back. Each clip can last up to two minutes. This tab keeps your latest 20 recordings until you close it."
+    },
+    {
+      "id": "midi",
+      "title": "Take your chords into a music project",
+      "body": "Import the sample into a MIDI track in your music software and choose an instrument. Change the notes, timing or sound without replaying the part. MIDI contains notes and timing, not recorded audio."
     },
     {
       "id": "camera-and-compatibility",
-      "title": "Camera and sound",
-      "body": "You don’t need a camera to play Gesture Synth online. With focus in the performance area, hold 1 to play C in the default key, then release to stop. Mouse and touch play the same chords: press and hold a pad, then let go to stop. [Go to the performance area](#instrument)",
+      "title": "Camera and sound troubleshooting",
+      "body": "You can keep playing with the pads while hand tracking loads.",
       "items": [
         {
-          "title": "Camera permission",
-          "body": "Choose Start camera to play with hand gestures. If you allow access, the preview opens once hand tracking is ready. The instrument asks for camera access, not microphone access. If you deny access, the keys and pads still work. To retry, allow camera access in your browser’s site settings, then choose Start camera again."
+          "title": "Camera permission denied?",
+          "body": "Allow camera access in your browser’s site settings, then choose Start camera again. The first load downloads about 17 MB."
         },
         {
-          "title": "If your hand drops out",
-          "body": "Use light from in front of you, not a bright window behind you. Keep your fingertips inside the picture during sideways moves, especially when playing near an outer zone."
+          "title": "Hand out of frame?",
+          "body": "Bring one open hand back into view with light in front of you. Wait for the hand indicator, then pinch again."
         },
         {
-          "title": "If you hear nothing",
-          "body": "Start playing directly on the page first. Browsers can require an interaction before [web audio starts](https://developer.mozilla.org/en-US/docs/Web/API/Web_Audio_API/Best_practices). Then check the tab's mute setting and where your device sends audio output."
-        },
-        {
-          "title": "If the problem persists",
-          "body": "Use the [contact form](/contact/) and include your browser, device, and whether the problem occurs with camera play, keyboard play, or both. You don't need to attach a picture from your camera."
+          "title": "No sound?",
+          "body": "Press and hold a chord pad to start audio. Check that the tab is unmuted and the right speakers are selected. If it still fails, [contact support](/contact/) with your browser and device."
         }
       ]
-    },
-    {
-      "id": "play-again",
-      "title": "Play your next phrase",
-      "body": "Try the phrase again at your own pace."
     }
   ],
   "faq": [
     {
-      "question": "What is a chord zone?",
-      "answer": "A chord zone is a region that stands for a group of notes you hear together. In this instrument, crossing a zone boundary can change the whole group, so a sideways move sounds like a chord change rather than a gradual bend in pitch."
+      "question": "What is a gesture synth?",
+      "answer": "A gesture synth is a musical instrument that turns movement into sound. Here, a webcam tracks your hand position to select a chord and a pinch triggers the notes."
     },
     {
-      "question": "Can I use either hand?",
-      "answer": "Yes. Try the hand that lets you keep your wrist relaxed and your fingertips in view. When you switch hands, start near the middle rather than reaching straight for a zone at the edge of the picture."
+      "question": "Can I play on a phone without a webcam?",
+      "answer": "Yes. Touch and hold a pad, then lift your finger to stop. You can play, practice, record and replay without camera permission or an account."
     },
     {
-      "question": "Do I need to know chord names?",
-      "answer": "No. Use the labels as landmarks. Remember where you started and which neighboring chord you moved to; that is enough to find the same pair the next time you practice."
+      "question": "Does Gesture Synth upload my camera video?",
+      "answer": "Hand tracking runs on your device. The camera feed stays there and the instrument does not request microphone access. A Pro export sends only the selected notes and timing for file creation."
     },
     {
-      "question": "Should I use this for a live set?",
-      "answer": "Treat it as a practice instrument first. Before relying on any camera instrument in a performance, try it on the same device, under the same lighting, and with the same sound setup you plan to use. Review the [terms of use](/terms/) for the service's limits."
+      "question": "Which features are free?",
+      "answer": "Playing, practicing, recording and replaying are free. Exporting your own recordings as MIDI or ZIP files requires a signed-in Pro account."
+    },
+    {
+      "question": "Can I keep my recordings after closing this tab?",
+      "answer": "Download the clips you want to keep before closing the tab. Signing in does not back up your recordings. Once downloaded, the files stay on your device."
     }
   ],
   "schema": {
@@ -133,41 +100,50 @@
           "@type": "Offer",
           "price": 0,
           "priceCurrency": "USD"
-        }
+        },
+        "description": "Play Gesture Synth online with a webcam or keys 1–7. Learn C–G–Am–F, record a chord progression and replay it free. Export MIDI with Pro."
       },
       {
         "@type": "FAQPage",
         "mainEntity": [
           {
             "@type": "Question",
-            "name": "What is a chord zone?",
+            "name": "What is a gesture synth?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "A chord zone is a region that stands for a group of notes you hear together. In this instrument, crossing a zone boundary can change the whole group, so a sideways move sounds like a chord change rather than a gradual bend in pitch."
+              "text": "A gesture synth is a musical instrument that turns movement into sound. Here, a webcam tracks your hand position to select a chord and a pinch triggers the notes."
             }
           },
           {
             "@type": "Question",
-            "name": "Can I use either hand?",
+            "name": "Can I play on a phone without a webcam?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Yes. Try the hand that lets you keep your wrist relaxed and your fingertips in view. When you switch hands, start near the middle rather than reaching straight for a zone at the edge of the picture."
+              "text": "Yes. Touch and hold a pad, then lift your finger to stop. You can play, practice, record and replay without camera permission or an account."
             }
           },
           {
             "@type": "Question",
-            "name": "Do I need to know chord names?",
+            "name": "Does Gesture Synth upload my camera video?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "No. Use the labels as landmarks. Remember where you started and which neighboring chord you moved to; that is enough to find the same pair the next time you practice."
+              "text": "Hand tracking runs on your device. The camera feed stays there and the instrument does not request microphone access. A Pro export sends only the selected notes and timing for file creation."
             }
           },
           {
             "@type": "Question",
-            "name": "Should I use this for a live set?",
+            "name": "Which features are free?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Treat it as a practice instrument first. Before relying on any camera instrument in a performance, try it on the same device, under the same lighting, and with the same sound setup you plan to use. Review the <a href=\"https://gesturesynthonline.com/terms/\">terms of use</a> for the service's limits."
+              "text": "Playing, practicing, recording and replaying are free. Exporting your own recordings as MIDI or ZIP files requires a signed-in Pro account."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I keep my recordings after closing this tab?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Download the clips you want to keep before closing the tab. Signing in does not back up your recordings. Once downloaded, the files stay on your device."
             }
           }
         ]

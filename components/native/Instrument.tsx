@@ -6,12 +6,16 @@ import { formatMessage, type UiStrings } from '../../lib/ui-strings';
 
 import { ClipSession, clipLimitMs, getClips, saveClip } from '../../lib/clip-session';
 import { track } from '../../lib/shipsite-events';
+import ChordPreview from './ChordPreview';
+import { useAccount } from '../AccountArea';
 import ClipPlayer from './ClipPlayer';
 import ClipExport from './ClipExport';
 
 type Voice = { owner: string; label: string; lane: number };
 type Camera = HandState | 'off';
 export default function Instrument({ t, exportPage = false, exportEnabled = false }: {t: UiStrings; exportPage?: boolean; exportEnabled?: boolean}) {
+  const account = useAccount();
+  const paid = account.status === 'signed-in' && account.subscription;
   const [key,setKey] = useState(0), [tone,setTone] = useState<Tone>('soft');
   const [step,setStep] = useState<number|null>(null);
   const [voice,setVoice] = useState<Voice|null>(null), [released,setReleased] = useState('');
@@ -42,9 +46,11 @@ export default function Instrument({ t, exportPage = false, exportEnabled = fals
     const clip = saveClip(take.current,performance.now());
     take.current = null;
     setRecording(false); setEmpty(!clip); setClips(getClips());
+    if (clip) track('clip_recorded', { mode: cameraStop.current ? 'camera' : 'manual' });
   }
   function toggleTake() {
     if (take.current) { stopTake(); return; }
+    if (state.current.step === phrase.length) practice(0);
     haltPreview.current?.(); release();
     take.current = new ClipSession(performance.now(),state.current.tone);
     setSeconds(0); setEmpty(false); setRecording(true);
@@ -104,10 +110,10 @@ export default function Instrument({ t, exportPage = false, exportEnabled = fals
         }
       }
       if (step !== null && phrase[step] === lane && (!practiceLatch.current || owner !== 'camera')) {
-        const nextStep = (step+1)%phrase.length;
+        const nextStep = step + 1;
         practiceLatch.current = owner === 'camera';
         state.current.step = nextStep; setStep(nextStep);
-        if (nextStep === 0) track('practice_complete', { mode });
+        if (nextStep === phrase.length) track('practice_complete', { mode });
       }
     } catch { release(); setAudioError(true); }
   }
@@ -172,47 +178,87 @@ export default function Instrument({ t, exportPage = false, exportEnabled = fals
         onKeyUp={e => { if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); release(`pad-${lane}`); } }}
         onBlur={() => release(`pad-${lane}`)} onClick={e => { if (!e.detail) { play(lane,`click-${lane}`); window.setTimeout(() => release(`click-${lane}`),160); } }}>
         {label}<span>{formatMessage(t.padKey,{key:lane+1})}</span></button>)}</div>;
-  const cameraHead = <div className={exportPage ? "head" : "ss-stack"} data-tool-id="camera-play" data-capability="camera-play" data-operation="camera-play">
-      <div><h2>{!exportPage || running ? t.gesture : t.manual}</h2><p>{!exportPage || running ? t.gestureHint : t.manualHint}</p></div>
-      <button type="button" className={running ? "camera" : "camera self-start"} data-tool-primary onClick={toggleCamera}>{running ? t.stopCamera : t.startCamera}</button>
-    </div>;
-  return <section id="instrument" className="stage" aria-label={t.instrument} data-tool-id="manual-play" data-capability="manual-play" data-operation="manual-play">
-    {exportPage && cameraHead}
-    <div className="ss-stack performance" data-camera-ready={camera === 'ready'}>
-      {exportPage && pads}
-      <div className="ss-body" data-aside={camera === 'ready' ? true : undefined}>
+  const done = step === phrase.length;
+  const lastLane = bank.findIndex(chord => chord.label === released);
+  function practice(next: number | null) {
+    practiceLatch.current = false;
+    state.current.step = next;
+    setStep(next);
+    if (next === 0) track('practice_start', {mode:running ? 'camera' : 'manual'});
+  }
+  const cameraHead = <div className="camera-box" data-tool-id="camera-play" data-capability="camera-play" data-operation="camera-play">
+    <button type="button" className="camera" data-tool-primary onClick={toggleCamera}>{running ? t.stopCamera : t.startCamera}</button>
+    <span>{t.localVideo}</span>
+  </div>;
+  const activeStep = step !== null && !done;
+  const target = activeStep ? bank[phrase[step]].label : '';
+  return <>
+  <section id="instrument" className="stage" aria-label={t.instrument} data-tool-id="manual-play" data-capability="manual-play" data-operation="manual-play">
+    <div className="performance" data-camera-ready={camera === 'ready'}>
+      <div className="play-console">
+        <div className="performance-controls">
+          <h2>{running ? t.gesture : <>
+            <span className="key-instruction">{formatMessage(t.hintKey,{chord:bank[0].label})}</span>
+            <span className="touch-instruction">{t.hintTouch}</span>
+          </>}</h2>
+          <p>{running ? t.gestureHint : t.hintBody}</p>
+          {cameraHead}
+          <div className="feedback">
+            <p role="status" data-tool-output data-state={voice ? 'sounding' : released ? 'released' : 'ready'}>{voice ? output(voice.label,true) : released ? output(released,false) : t.ready}</p>
+            <p role="status" data-camera-status>{cameraStatus}</p>
+            <p data-camera-output className="sr-only" data-state={voice?.owner === 'camera' ? 'sounding' : cameraRelease ? 'released' : camera} data-chord={voice?.owner === 'camera' ? voice.label : cameraRelease} hidden={!running || (!cameraRelease && voice?.owner !== 'camera')}>{voice?.owner === 'camera' ? output(voice.label,true) : cameraRelease ? output(cameraRelease,false) : cameraStatus}</p>
+            {camera === 'initializing' && <div><progress aria-label={t.progress}/><p>{t.cameraLoadingHint}</p></div>}
+            {audioError && <p role="status">{t.audioError}</p>}
+          </div>
+        </div>
         <div className="camera-area" hidden={camera !== 'ready'}>
           <div className="camera-preview">
             <video ref={video} muted playsInline aria-label={t.cameraPreview}/>
             <div className="camera-lanes" aria-hidden="true">{bank.map(({label},lane) => <span key={label} data-current={hand === lane}>{label}</span>)}</div>
           </div>
         </div>
-        <div className="performance-controls">
-          {!exportPage && cameraHead}
-          <div className="feedback">
-            <p role="status" data-tool-output data-state={voice ? 'sounding' : released ? 'released' : 'ready'}>{voice ? output(voice.label,true) : released ? output(released,false) : t.ready}</p>
-            <p role="status" data-camera-status>{cameraStatus}</p>
-            <p data-camera-output data-state={voice?.owner === 'camera' ? 'sounding' : cameraRelease ? 'released' : camera} data-chord={voice?.owner === 'camera' ? voice.label : cameraRelease} hidden={!running || (!cameraRelease && voice?.owner !== 'camera')}>{voice?.owner === 'camera' ? output(voice.label,true) : cameraRelease ? output(cameraRelease,false) : cameraStatus}</p>
-            {camera === 'initializing' && <div><progress aria-label={t.progress}/><p>{t.cameraLoadingHint}</p></div>}
-            {audioError && <p role="status">{t.audioError}</p>}
-            {step !== null && <p role="status">{formatMessage(t.goal,{current:bank[phrase[step]].label,next:bank[phrase[(step+1)%phrase.length]].label})}</p>}
-          </div>
-          <div className="stage-actions">
-            <button type="button" className="quiet" onClick={toggleTake}>{recording ? t.stopTake : t.recordTake}</button>
-            {recording && <span data-recording>{formatMessage(t.recordingTime,{time: `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2,'0')}`})}</span>}
-            <button type="button" className="quiet" onClick={() => { const next = step === null ? 0 : null; practiceLatch.current = false; state.current.step = next; setStep(next); if (next !== null) track('practice_start', { mode: running ? 'camera' : 'manual' }); }}>{step === null ? t.practiceOn : t.practiceOff}</button>
-            <details><summary>{t.options}</summary><div className="instrument-options">
-              <label>{t.key}<select value={key} onChange={e => { release(); state.current.key = Number(e.target.value); setKey(state.current.key); }}>{keys.map((k,i) => <option key={k} value={i}>{k}</option>)}</select></label>
-              <label>{t.tone}<select disabled={recording} value={tone} onChange={e => { release(); state.current.tone = e.target.value as Tone; setTone(state.current.tone); }}>{(['soft','reed','bright'] as const).map(s => <option key={s} value={s}>{t[s]}</option>)}</select></label>
-            </div></details>
-          </div>
-        </div>
+        {camera !== 'ready' && <ChordPreview root={key} lane={voice?.lane ?? Math.max(0,lastLane)} tone={tone} held={!!voice} played={lastLane>=0} t={t}/>}
       </div>
-    {!exportPage && pads}
+      {pads}
+      <div className="stage-actions">
+        <div className="practice-controls">
+          <button type="button" id="guided-practice" className="coach" onClick={() => practice(activeStep ? null : 0)}>
+            {done ? t.practiceAgain : activeStep ? t.practiceOff : t.practiceOn}
+          </button>
+          <ol className="phrase-strip" aria-label={t.practiceLabel}>
+            {phrase.map((lane,i) => <li key={lane} data-past={step!==null && step>i} aria-current={i===step?'step':undefined}>
+              <span>{bank[lane].label}</span><kbd>{lane+1}</kbd>
+            </li>)}
+          </ol>
+        </div>
+        <button id="record-control" type="button" className="take-control" aria-pressed={recording} onClick={toggleTake}>
+          {recording ? t.stopTake : done ? t.practiceRecord : t.recordTake}
+        </button>
+        <details className="tone-settings"><summary>{t.soundSettings}</summary><div className="instrument-options">
+          <label>{t.key}<select value={key} onChange={e => { release(); setReleased(''); setCameraRelease(''); state.current.key = Number(e.target.value); setKey(state.current.key); if(step!==null) practice(null); }}>{keys.map((k,i) => <option key={k} value={i}>{k}</option>)}</select></label>
+          <label>{t.tone}<select disabled={recording} value={tone} onChange={e => { release(); state.current.tone = e.target.value as Tone; setTone(state.current.tone); }}>{(['soft','reed','bright'] as const).map(s => <option key={s} value={s}>{t[s]}</option>)}</select></label>
+        </div></details>
+      </div>
+      <div className="stage-hints">
+        <p role="status">{done ? t.practiceDone : activeStep ? <>
+          {formatMessage(t.practiceStep,{step:step+1})} · {step+1 === phrase.length ? formatMessage(t.practiceLast,{chord:target}) : formatMessage(t.goal,{current:target,next:bank[phrase[step+1]].label})}
+        </> : t.practiceExample}</p>
+        {recording ? <span data-recording>{formatMessage(t.recordingTime,{time: `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2,'0')}`})}</span> : <p>{t.recordTip}</p>}
+      </div>
     </div>
     {recording && <p>{t.clipLimit}</p>}
     {empty && <p role="status">{t.noNotes}</p>}
     {clips.length > 0 && !recording && <ClipPlayer key={clips.at(-1)?.id} t={t} clips={clips} stop={haltPreview} release={release} />}
     {!recording && (exportPage || clips.length > 0) && <ClipExport t={t} clips={clips} alwaysOpen={exportPage} enabled={exportEnabled}/> }
-  </section>;
+  </section>
+  {!exportPage && exportEnabled && !recording && <div className="midi-bridge">
+    {account.status === 'loading' ? <span>{t.clipCheck}</span> : paid ? <><strong>{t.activePro}</strong>{clips.length ? <button type="button" onClick={()=>{
+      const target=document.getElementById('clip-export');
+      if(target instanceof HTMLDetailsElement){target.open=true;target.querySelector('summary')?.focus();target.scrollIntoView({block:'nearest'});}
+    }}>{t.midiExport}</button> : <span>{t.activeHint}</span>}</> : <>
+      <span><strong>{t.midiPrompt}</strong> {t.midiBenefit}</span>
+      <a href="/pricing/" data-shipsite-cta="true" data-shipsite-moment={clips.length?'result':'page'} data-shipsite-variant={clips.length?'after_clip':'instrument'}>{t.planPrice}</a>
+    </>}
+  </div>}
+  </>;
 }
