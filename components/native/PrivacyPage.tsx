@@ -15,5 +15,5 @@ export default function PrivacyPage({ config, content }: NativeRouteProps) {
 function DataCategories({text}: {text: string}) {
   const split = text.indexOf(': ') + 1;
   const categories = text.slice(split).trim().split(/(?<=\);) (?=Account email|Payment details)/);
-  return <><p>{text.slice(0, split)}</p><ul className="ss-stack">{categories.map(category => <li key={category}><Inline text={category}/></li>)}</ul></>;
+  return <><p>{text.slice(0, split)}</p><ul className="ss-stack max-w-prose">{categories.map(category => <li key={category}><Inline text={category}/></li>)}</ul></>;
 }
