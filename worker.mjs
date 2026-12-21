@@ -1,4 +1,5 @@
 import { storeEvent } from "./backend/events.mjs";
+import { recordLogin } from "./backend/funnel.mjs";
 import { paymentRoute } from "./backend/pay.mjs";
 import { auth } from "./backend/auth.mjs";
 import { exportRoute } from "./backend/export.mjs";
@@ -116,8 +117,18 @@ export function cacheControlFor(pathname, status) {
 }
 
 export default {
-  async fetch(request, env) {
+  async fetch(request, env, ctx) {
     const url = new URL(request.url);
+    // Canonicalize public URLs only. Webhooks, OAuth callbacks and API bodies
+    // must remain on their original origin. Never resolve //paths as hosts.
+    if (env.SHIPSITE_ENVIRONMENT === "production" && url.hostname === "www.gesturesynthonline.com"
+        && !/^\/api(?:\/|$)/.test(url.pathname)) {
+      const canonical = new URL("https://gesturesynthonline.com/");
+      canonical.pathname = url.pathname === "/pricing" ? "/pricing/" : url.pathname;
+      canonical.search = url.search;
+      return new Response(null, {status: httpsRedirectStatus(request.method),
+        headers: {Location: canonical.href, "Cache-Control": "public, max-age=300"}});
+    }
     if (env.SHIPSITE_ENVIRONMENT === "production" && url.hostname.endsWith(".workers.dev") && env.NEXT_PUBLIC_SITE_URL) {
       const site = new URL(env.NEXT_PUBLIC_SITE_URL);
       if (site.protocol === "https:" && site.hostname !== url.hostname) {
@@ -136,7 +147,10 @@ export default {
       ? request.method === "POST"
         ? await storeContact(request, env, url)
         : Response.json({ error: "method_not_allowed" }, { status: 405, headers: { Allow: "POST", "Cache-Control": "no-store" } })
-      : (await auth(request, env, url)) ?? (await paymentRoute(request, env, url)) ?? (await exportRoute(request, env, url)) ?? await env.ASSETS.fetch(request);
+      : (await auth(request, env, url)) ?? (await paymentRoute(request, env, url, ctx)) ?? (await exportRoute(request, env, url, ctx)) ?? await env.ASSETS.fetch(request);
+    if (url.pathname === "/api/auth/google/callback" && response.status === 303) {
+      await recordLogin(ctx, env.DB, response.headers.get("Location"));
+    }
     const headers = new Headers(response.headers);
     const cacheControl = cacheControlFor(new URL(request.url).pathname, response.status);
     if (cacheControl) headers.set("Cache-Control", cacheControl);

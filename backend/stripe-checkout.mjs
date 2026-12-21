@@ -1,4 +1,5 @@
 import { getSession } from './auth.mjs';
+import { recordCheckout } from './funnel.mjs';
 import { fail, json, redirect, sameOrigin, wantsPage } from './http.mjs';
 import { catalog, fulfillmentReady, hostedUrl, stripe, stripeKey, stripeMode, StripeError, tiers } from './stripe.mjs';
 import { salesError } from './billing-readiness.mjs';
@@ -22,7 +23,7 @@ export function checkoutUnavailable(url) {
     : 'We couldn’t open checkout. Return to pricing to try again, or contact us for help.');
 }
 
-export async function openBilling(request, env, url) {
+export async function openBilling(request, env, url, ctx) {
   const page = wantsPage(request) || request.headers.get('Sec-Fetch-Mode') === 'navigate';
   const checkout = url.pathname.endsWith('/checkout');
   const error = (status, reason, upstreamStatus) => {
@@ -74,6 +75,7 @@ export async function openBilling(request, env, url) {
         success_url: `${url.origin}/api/pay/return?session_id={CHECKOUT_SESSION_ID}`, cancel_url: `${url.origin}/pricing/`,
       }, `${project}:checkout:${session.id}:${plan}:${Math.floor(Date.now() / 60000)}`);
       const href = hostedUrl(opened.url, 'checkout.stripe.com');
+      await recordCheckout(ctx, env.DB, plan, opened.id, null, opened.created);
       return page ? redirect(href, 303) : json({ url: href });
     }
     const portal = await stripe(key, 'billing_portal/sessions', { customer, return_url: `${url.origin}/pricing/` });

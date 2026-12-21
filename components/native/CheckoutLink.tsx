@@ -25,5 +25,7 @@ export default function CheckoutLink({plan, enabled}: {plan:'pro'|'pro-annual'; 
   }
   if (!enabled || state === 'offline') return <p role="status">Checkout is temporarily unavailable. <a href="/contact/">Contact support</a></p>;
   if (state === 'checking' || account.status === 'loading') return <p role="status">Checking availability…</p>;
-  return <a className="button primary" href={`/api/pay/checkout?plan=${plan}`} data-shipsite-checkout data-product={plan}>Get Pro</a>;
+  return <a className="button primary" href={`/api/pay/checkout?plan=${plan}`} data-shipsite-checkout data-product={plan}
+    data-shipsite-offer={plan} data-shipsite-moment="page"
+    data-shipsite-variant={account.status === 'signed-out' ? 'pricing_guest' : 'pricing_free'}>Get Pro</a>;
 }

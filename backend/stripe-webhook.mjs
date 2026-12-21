@@ -1,11 +1,12 @@
 import { fail, json } from './http.mjs';
+import { invoiceTags, recordCheckout } from './funnel.mjs';
 import { catalog, fulfillmentReady, stripe, stripeEvent, stripeKey, stripeMode } from './stripe.mjs';
 
 const reference = value => typeof value === 'string' ? value : value?.id;
 const matches = (value, prefix) => typeof value === 'string' && value.startsWith(prefix) && /^[a-zA-Z0-9_]+$/.test(value);
 const acknowledged = () => json({ received: true });
 
-export async function handleStripeWebhook(request, env) {
+export async function handleStripeWebhook(request, env, ctx) {
   const event = await stripeEvent(request, env);
   if (event instanceof Response) return event;
   if (event?.livemode !== (stripeMode(env) === 'live') || !Number.isSafeInteger(event.created)) return fail(400, 'invalid_event');
@@ -14,13 +15,13 @@ export async function handleStripeWebhook(request, env) {
   if (!fulfillmentReady(env)) return fail(503, 'payments_not_connected');
   const key = stripeKey(env);
   try {
-    return await processEvent(event, object, key, env);
+    return await processEvent(event, object, key, env, ctx);
   } catch {
     return fail(503, 'payment_processing_unavailable');
   }
 }
 
-async function processEvent(event, object, key, env) {
+async function processEvent(event, object, key, env, ctx) {
   const fetchStripe = (resource, id) => stripe(key, `${resource}/${encodeURIComponent(id)}`);
   let invoice;
   let charge;
@@ -65,6 +66,7 @@ async function processEvent(event, object, key, env) {
   if (event.type === 'checkout.session.completed') {
     if (object.mode === 'subscription' && object.client_reference_id === id && reference(object.customer) === customer && matches(object.id, `cs_${stripeMode(env)}_`)) {
       await env.DB.prepare('INSERT OR IGNORE INTO payment_checkouts (session_id, account_id, subscription_id) VALUES (?, ?, ?)').bind(object.id, id, subscriptionId).run();
+      await recordCheckout(ctx, env.DB, plan, object.id, subscriptionId, event.created);
     }
     return acknowledged();
   }
@@ -101,7 +103,8 @@ async function processEvent(event, object, key, env) {
     const eventId = purchase ? `stripe:purchase:${invoice.id}` : `stripe:refund:${charge.id}`;
     statements.push(env.DB.prepare(`INSERT INTO shipsite_events (id, name, path, props, occurred_at) VALUES (?, ?, '/api/pay/webhook', ?, ?)
       ON CONFLICT(id) DO ${purchase ? 'NOTHING' : 'UPDATE SET props = excluded.props, occurred_at = excluded.occurred_at WHERE excluded.occurred_at >= shipsite_events.occurred_at'}`)
-      .bind(eventId, purchase ? 'purchase' : 'refund', JSON.stringify({ tier: plan, amount_usd: amount / 100 }), new Date(event.created * 1000).toISOString()));
+      .bind(eventId, purchase ? 'purchase' : 'refund', JSON.stringify({ tier: plan, amount_usd: amount / 100,
+        ...await invoiceTags(plan, subscriptionId, invoice.billing_reason) }), new Date(event.created * 1000).toISOString()));
   }
   if (statements.length) await env.DB.batch(statements);
   return acknowledged();

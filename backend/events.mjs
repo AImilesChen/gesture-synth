@@ -1,6 +1,7 @@
 import { allowed, networkSubject } from './http.mjs';
 
-const authoritative = new Set(['purchase', 'refund', 'checkout_started', 'checkout_completed']);
+const authoritative = new Set(['purchase', 'refund', 'checkout_started', 'checkout_completed',
+  'funnel_login', 'first_paid_use', 'export_delivered']);
 const id = () => Array.from(crypto.getRandomValues(new Uint8Array(8)), byte => byte.toString(16).padStart(2, '0')).join('');
 const response = (error, status, headers = {}) => Response.json({ error }, { status, headers: { 'Cache-Control': 'no-store', ...headers } });
 

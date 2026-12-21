@@ -13,7 +13,7 @@ const methods = new Map([
   ['/api/pay/plan', ['GET']], ['/api/pay/status', ['GET']], ['/api/pay/webhook', ['POST']],
 ]);
 
-export async function paymentRoute(request, env, url) {
+export async function paymentRoute(request, env, url, ctx) {
   const allowed = methods.get(url.pathname);
   if (!allowed) return null;
   if (!allowed.includes(request.method)) {
@@ -61,6 +61,6 @@ export async function paymentRoute(request, env, url) {
     });
   }
   if (url.pathname === '/api/pay/status') return paymentStatus(env);
-  if (url.pathname === '/api/pay/webhook') return handleStripeWebhook(request, env);
-  return openBilling(request, env, url);
+  if (url.pathname === '/api/pay/webhook') return handleStripeWebhook(request, env, ctx);
+  return openBilling(request, env, url, ctx);
 }

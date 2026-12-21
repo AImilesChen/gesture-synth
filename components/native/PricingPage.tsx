@@ -1,4 +1,5 @@
 import { SiteHeader, SiteFooter } from '../site/SiteChrome';
+import { SiteEvents } from '../SiteEvents';
 import { uiStringsFor } from '../../lib/ui-strings';
 import { Inline } from './HomePage';
 import CheckoutLink from './CheckoutLink';
@@ -8,7 +9,7 @@ import type { NativeRouteProps } from './registry';
 export default function PricingPage({config,content}: NativeRouteProps) {
   const t=uiStringsFor(config.language);
   const faqItems = content.faq?.map(f => ({question: f.question, answer: <Inline text={f.answer}/>}));
-  return <><SiteHeader config={config}/><main className="shell pricing-page" id="main-content">
+  return <><SiteEvents/><SiteHeader config={config}/><main className="shell pricing-page" id="main-content">
     <div className="opening"><h1 className="text-display">{content.h1}</h1><p className="lead"><Inline text={content.heroText}/></p></div>
     {content.sections.map(section => <section key={section.id} id={section.id} className="interior-section">
       <h2>{section.title}</h2>

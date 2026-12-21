@@ -1,4 +1,5 @@
 import { getSession } from './auth.mjs';
+import { recordExport } from './funnel.mjs';
 import { exportConfigurationError } from './billing-readiness.mjs';
 import { allowed, base64url, fail, json, nowSeconds, randomToken, sameOrigin, sha } from './http.mjs';
 import { encodeClips, normalizeClips } from './midi.mjs';
@@ -55,7 +56,7 @@ async function readClips(request) {
   finally { reader.releaseLock(); }
 }
 
-export async function exportRoute(request, env, url) {
+export async function exportRoute(request, env, url, ctx) {
   if (!['/api/export','/api/export/receipt'].includes(url.pathname)) return null;
   if (request.method !== 'POST') return new Response(null,{status:405,headers:{Allow:'POST','Cache-Control':'no-store'}});
   if (!sameOrigin(request,url)) return fail(403,'origin_not_allowed');
@@ -109,6 +110,7 @@ export async function exportRoute(request, env, url) {
       if (!current.previous) return current.used >= quota ? fail(429,'monthly_quota_exhausted') : fail(503,'delivery_unavailable');
     }
     const zip = clips.length > 1;
+    if (inserted) await recordExport(ctx, db, session.id, id, zip ? 'zip' : 'midi');
     return new Response(bytes,{headers:{'Content-Type':zip ? 'application/zip':'audio/midi',
       'Content-Disposition':`attachment; filename="gesture-synth.${zip ? 'zip':'mid'}"`, 'Cache-Control':'no-store',
       'X-Remaining-Batches':String(Math.max(0,quota-current.used)), 'X-Resets-At':current.resets}});

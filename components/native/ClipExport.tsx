@@ -119,9 +119,13 @@ export default function ClipExport({t, clips, alwaysOpen, enabled = false}: Prop
       <div className="export-action">
         {!enabled ? <p>{t.clipExportSoon}</p> : account.status === 'loading' ? <p>{t.clipCheck}</p>
           : account.status === 'signed-out' ? account.signInReady
-            ? <a className="button primary" href="/api/auth/google/start?returnTo=%2F%23clip-export">{t.clipLoginRequired}</a>
+            ? <a className="button primary" href="/api/auth/google/start?returnTo=%2F%23clip-export"
+                data-shipsite-cta="true" data-shipsite-paywall="true" data-shipsite-offer="pro"
+                data-shipsite-moment="export" data-shipsite-variant="export_login">{t.clipLoginRequired}</a>
             : <button type="button" className="button" onClick={() => void refreshAccount()}>{t.clipRetry}</button>
-          : !paid ? <a className="button primary" href="/pricing/">{t.clipProRequired}</a>
+          : !paid ? <a className="button primary" href="/pricing/" data-shipsite-cta="true"
+              data-shipsite-paywall="true" data-shipsite-offer="pro" data-shipsite-moment="export"
+              data-shipsite-variant="export_upgrade">{t.clipProRequired}</a>
           : <button className="button primary" type="button" disabled={!chosen.length || busy} onClick={() => void download()}>
             {busy ? t.clipExportBusy : chosen.length > 1 ? t.downloadZip : t.downloadMidi}</button>}
         {(!enabled || (status && status !== t.clipExportDone)) && <a href="/contact/">{t.clipContact}</a>}

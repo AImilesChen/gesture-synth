@@ -257,7 +257,8 @@ export default function Instrument({ t, exportPage = false, exportEnabled = fals
       if(target instanceof HTMLDetailsElement){target.open=true;target.querySelector('summary')?.focus();target.scrollIntoView({block:'nearest'});}
     }}>{t.midiExport}</button> : <span>{t.activeHint}</span>}</> : <>
       <span><strong>{t.midiPrompt}</strong> {t.midiBenefit}</span>
-      <a href="/pricing/" data-shipsite-cta="true" data-shipsite-moment={clips.length?'result':'page'} data-shipsite-variant={clips.length?'after_clip':'instrument'}>{t.planPrice}</a>
+      <a key={clips.length?'result':'page'} href="/pricing/" data-shipsite-paywall="true" data-shipsite-offer="pro"
+        data-shipsite-cta="true" data-shipsite-moment={clips.length?'result':'page'} data-shipsite-variant={clips.length?'after_clip':'instrument'}>{t.planPrice}</a>
     </>}
   </div>}
   </>;

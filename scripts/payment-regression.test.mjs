@@ -64,6 +64,7 @@ for (const planName of ['pro', 'pro-annual']) test(planName + ': checkout → in
   const migrations = new URL('../migrations/', import.meta.url);
   for (const file of readdirSync(migrations).filter(file => file.endsWith('.sql')).sort()) db.exec(readFileSync(new URL(file, migrations), 'utf8'));
   const DB = d1(db);
+  const events = name => db.prepare('SELECT props FROM shipsite_events WHERE name=?').all(name).map(row => JSON.parse(row.props));
   const bindings = {...env, DB, GOOGLE_CLIENT_ID: 'fixture', GOOGLE_CLIENT_SECRET: 'fixture'};
   const cookie = {};
   for (const [id, char] of [[account, 'a'], ['account-b', 'b']]) {
@@ -93,7 +94,7 @@ for (const planName of ['pro', 'pro-annual']) test(planName + ': checkout → in
         assert.equal(init.body.get('success_url'), `${origin}/api/pay/return?session_id={CHECKOUT_SESSION_ID}`);
         assert.equal(init.body.get('client_reference_id'), account);
         assert.equal(init.body.get('line_items[0][price]'), priceId);
-        return Response.json({url: 'https://checkout.stripe.com/c/pay/cs_test_fixture'});
+        return Response.json({id: sessionId, created: now(), url: 'https://checkout.stripe.com/c/pay/cs_test_fixture'});
       case '/v1/billing_portal/sessions':
         assert.equal(init.body.get('customer'), 'cus_fixture');
         return Response.json({url: 'https://billing.stripe.com/p/session/fixture'});
@@ -131,9 +132,19 @@ for (const planName of ['pro', 'pro-annual']) test(planName + ': checkout → in
   const status = await (await send(preview, '/api/pay/status')).json();
   assert.equal(status.fulfillmentReady, false);
   assert.equal((await page(checkout, null, preview)).status, 302);
+  assert.equal(events('checkout_started').length, 0);
+  const partial = {...DB,prepare(sql) {
+    if (sql.startsWith('INSERT OR IGNORE INTO shipsite_events')) throw Error('analytics unavailable');
+    return DB.prepare(sql);
+  }};
+  assert.equal((await page(checkout, account, {...preview,DB:partial})).status, 303);
+  assert.equal(events('checkout_started').length, 0);
   const stripe = await page(checkout, account, preview);
   assert.equal(stripe.status, 303);
   assert.equal(new URL(stripe.headers.get('Location')).host, 'checkout.stripe.com');
+  assert.equal((await page(checkout, account, preview)).status, 303);
+  assert.equal(events('checkout_started').length, 1);
+  assert.equal(events('checkout_started')[0].plan_id, planName);
   const signIn = await page(returnPath, null);
   assert.equal(signIn.status, 302);
   const start = new URL(signIn.headers.get('Location'), origin);
@@ -147,12 +158,21 @@ for (const planName of ['pro', 'pro-annual']) test(planName + ': checkout → in
   upstreamFailure = true;
   assert.equal((await webhook(bindings, complete, sign(complete))).status, 503);
   assert.equal(db.prepare('SELECT COUNT(*) n FROM payment_checkouts').get().n, 0);
+  assert.equal(events('checkout_completed').length, 0);
   upstreamFailure = false;
   assert.equal((await webhook(bindings, complete, sign(complete))).status, 200);
+  assert.equal((await webhook(bindings, complete, sign(complete))).status, 200);
+  assert.equal(events('checkout_completed').length, 1);
+  assert.ok(events('checkout_started')[0].order_id);
+  assert.equal(events('checkout_started')[0].order_id,events('checkout_completed')[0].order_id);
+  assert.equal(events('purchase').length,0);
   assert.deepEqual(await (await api(lookup)).json(), pending);
   const paid = event('invoice.paid', {id: 'in_fixture'});
   for (let i = 0; i < 2; i++) assert.equal((await webhook(bindings, paid, sign(paid))).status, 200);
   assert.equal(db.prepare("SELECT COUNT(*) n FROM shipsite_events WHERE name = 'purchase'").get().n, 1);
+  assert.ok(events('purchase')[0].subscription_key);
+  assert.equal(events('purchase')[0].subscription_key,events('checkout_completed')[0].subscription_key);
+  assert.equal(events('purchase')[0].amount_usd,amount/100);
   assert.deepEqual(await (await api(lookup)).json(), {status: 'paid', plan: planName, paid: true, limits: planLimits[planName]});
   assert.deepEqual(await (await api(lookup, 'account-b')).json(), pending);
   assert.deepEqual(await (await api('/api/pay/plan?session_id=cs_test_unknown', 'account-b')).json(), pending);
@@ -192,6 +212,7 @@ for (const planName of ['pro', 'pro-annual']) test(planName + ': checkout → in
   assert.equal((await exportWith([{...clip,duration_ms:120001}])).status,400);
   assert.equal((await exportWith(Array(6).fill(clip))).status,400);
   assert.equal(db.prepare('SELECT COUNT(*) n FROM export_batches').get().n,0);
+  assert.equal(events('first_paid_use').length,0);
   const checkMidi = data => {
     const bytes = Buffer.from(data);
     assert.equal(bytes.toString('ascii',0,4),'MThd');
@@ -214,6 +235,10 @@ for (const planName of ['pro', 'pro-annual']) test(planName + ': checkout → in
   const files = unzipSync(new Uint8Array(await batch.arrayBuffer()));
   assert.equal(Object.keys(files).length,5);
   Object.values(files).forEach(checkMidi);
+  assert.equal(events('first_paid_use').length,1);
+  assert.equal(events('first_paid_use')[0].subscription_key,events('purchase')[0].subscription_key);
+  assert.deepEqual(events('export_delivered').map(x=>x.format).sort(),['midi','zip']);
+  assert.doesNotMatch(JSON.stringify(db.prepare('SELECT props FROM shipsite_events').all()), /cs_test_fixture|sub_fixture|account-a|cus_fixture|example.test/);
   assert.equal((await (await api('/api/pay/entitlement')).json()).remaining_batches,18);
   for (let n=0;n<18;n++) db.prepare("INSERT INTO export_batches VALUES(?,?,?,strftime('%Y-%m','now'),unixepoch())").run(account, crypto.randomUUID(), 'fixture');
   assert.equal((await (await exportWith([clip])).json()).error,'monthly_quota_exhausted');

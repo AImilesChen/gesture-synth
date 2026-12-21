@@ -42,7 +42,7 @@ export default function HomePage({content,config}: NativeRouteProps) {
             <p>{t.proDetails}</p>
             <div className="guide-actions">
               <a href="/samples/gesture-synth-c-g-am-f.mid" download data-shipsite-sample="true">{t.sampleMidi}</a>
-              {config.publicSalesAllowed && <a className="button primary" href="/pricing/" data-shipsite-cta="true" data-shipsite-variant="midi_guide" data-shipsite-moment="page">{t.plans}</a>}
+              {config.publicSalesAllowed && <a className="button primary" href="/pricing/" data-shipsite-paywall="true" data-shipsite-offer="pro" data-shipsite-cta="true" data-shipsite-variant="midi_guide" data-shipsite-moment="page">{t.plans}</a>}
             </div>
           </>}
           {section.items && <dl>{section.items.map((item,i) => <div key={item.title} id={section.id==='camera-and-compatibility' && i===1?'resume-after-leaving-frame':undefined}><dt>{item.title}</dt><dd><Inline text={item.body}/></dd></div>)}</dl>}
