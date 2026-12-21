@@ -811,12 +811,12 @@
       "title": "Support",
       "links": [
         {
-          "label": "Contact",
-          "href": "/contact/"
+          "label": "FAQ",
+          "href": "/#faq"
         },
         {
-          "label": "Refund request help",
-          "href": "/refund/"
+          "label": "Contact",
+          "href": "/contact/"
         }
       ]
     },
@@ -832,7 +832,7 @@
           "href": "/terms/"
         },
         {
-          "label": "Cancellation and Refunds",
+          "label": "Refund Policy",
           "href": "/refunds/"
         },
         {

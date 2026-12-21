@@ -98,10 +98,6 @@ export default function PricingPage({config,content}: NativeRouteProps) {
       <section id="faq">
         <h2>{faq.title}</h2>
         {faqItems?.length ? <Faq items={faqItems}/> : null}
-        <div className="pricing-help">
-          <a href="/terms/">Subscription terms</a><a href="/refunds/">Refund policy</a><a href="/contact/">Contact form</a>
-        </div>
       </section>
-      <div className="pricing-end"><a href="/#instrument">{t.returnInstrument}</a><a href="#plans">{plans.title} ↑</a></div>
     </main><SiteFooter config={config}/></>;
 }

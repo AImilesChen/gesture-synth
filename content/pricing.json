@@ -161,11 +161,11 @@
     },
     {
       "question": "How do I stop renewal?",
-      "answer": "Choose Manage billing to cancel future renewals. If you need help, use the contact form below. Leave out any card details."
+      "answer": "Choose Manage billing to cancel future renewals. For help, select Contact in the footer. Leave out any card details."
     },
     {
-      "question": "How do I request a refund?",
-      "answer": "Follow the steps in the refund policy below. Canceling renewal does not automatically request a refund. Your statutory rights still apply."
+      "question": "Where can I find the refund policy?",
+      "answer": "Select Refund Policy in the footer for eligibility, deadlines and next steps. Canceling renewal and requesting a refund are separate actions. Your statutory rights still apply."
     }
   ],
   "schema": {

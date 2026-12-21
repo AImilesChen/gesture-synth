@@ -62,5 +62,5 @@ test('pricing explains annual break-even and the MIDI workflow in indexed page t
   assert.ok(text.includes('Import each take onto its own MIDI track'));
   assert.equal(html.match(/<meta name="description"/g)?.length,1);
   assert.match(html,/<meta name="description" content="Compare Gesture Synth Free and Pro\.[^"]+\$9\/month or \$90\/year/);
-  assert.ok(body.includes('href="/#instrument"'));
+  assert.ok(body.includes('href="/refunds/"'));
 });

@@ -150,9 +150,6 @@
   .stage .pads .pad{padding-inline:4px}
   .stage .pads .pad:last-child{font-size:14px}
 }
-@media(min-width:880px){
-  .home-page+.site-footer .footer-grid{grid-template-columns:2fr 1fr 1fr 1.15fr}
-}
 
 /* Keep the overlay within the video and chord names in their own row. */
 [data-tracking=true] .performance-controls{display:flex;flex-direction:column}

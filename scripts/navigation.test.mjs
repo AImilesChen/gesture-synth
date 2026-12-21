@@ -9,6 +9,21 @@ const home=page('/');
 const paths=['/','/pricing/','/contact/','/refunds/','/refund/','/privacy/','/terms/','/cookies/'];
 const sections=['#instrument','#gestures','#midi'];
 
+test('pricing ends with FAQ and every footer links to a single refund policy',()=>{
+  const pricing=page('/pricing/');
+  assert.ok(pricing.querySelector('main > #faq:last-child'));
+  assert.equal(pricing.querySelectorAll('#faq .ss-faq ~ *').length,0);
+  assert.ok(pricing.querySelector('.renewals a[href="/refunds/"]'));
+  assert.ok(home.querySelector('#faq'));
+  for(const path of paths){
+    const footer=page(path).querySelector('.site-footer');
+    assert.equal(footer.querySelectorAll('a[href="/refund/"]').length,0);
+    for(const href of ['/refunds/','/terms/','/contact/','/#faq']){
+      assert.equal(footer.querySelectorAll(`a[href="${href}"]`).length,1,path+' '+href);
+    }
+  }
+});
+
 test('primary links reach the instrument and guides from all pages',()=>{
   for(const section of sections) assert.equal(home.querySelectorAll(section).length,1);
   for(const path of paths){
