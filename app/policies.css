@@ -21,7 +21,8 @@
 .inner-page .message-form, .inner-page .contact-layout > * { min-width: 0 }
 .inner-page .message-form p { margin: 0; font-size: .93rem }
 .message-form .receipt { border-top: 1px solid #70aa96; padding-top: 1rem }
-.inner-page #withdraw { display: block }
+.contact-page #withdraw { display: none; max-width: 72ch; margin-block-end: 1.5rem }
+.contact-page #withdraw:target { display: block }
 .cookie-settings { display: block; background: transparent; cursor: pointer; border: 0; padding: .5rem 0; min-height: 40px }
 .cookie-bar {
   position: fixed; inset: auto 0 max(12px, env(safe-area-inset-bottom)); z-index: 70; margin: auto;

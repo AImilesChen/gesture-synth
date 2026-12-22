@@ -22,6 +22,10 @@ test('legal content, contact, canonical paths and privacy settings',()=>{
   assert.ok(page('/privacy/').querySelector('a[href="mailto:hello@gesturesynthonline.com"]'));
   assert.ok(page('/refunds/').querySelector('a[href="/contact/#withdraw"]'));
   assert.ok(page('/contact/').querySelector('#withdraw'));
+  assert.ok(page('/contact/').querySelector('main a[href="mailto:hello@gesturesynthonline.com"]'));
+  assert.ok(page('/contact/').querySelector('#withdraw form'));
+  assert.equal(page('/contact/').querySelectorAll('main form').length,1);
+  assert.ok(page('/refunds/').querySelector('#request a[href="mailto:hello@gesturesynthonline.com"]'));
   assert.ok(page('/contact/').querySelector('form[method="post"][data-clarity-mask]'));
   assert.equal(page('/refunds/').querySelectorAll('.refund-request').length,0);
   assert.ok(page('/cookies/').querySelector('main .cookie-settings'));

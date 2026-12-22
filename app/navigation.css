@@ -93,3 +93,4 @@ html:has(.site-header) { scroll-padding-top: 74px }
 @media(max-width: 340px) {
   .synth-nav .plan-badge { display: none }
 }
+.nav-profile .nav-withdrawal a { text-decoration: underline; text-underline-offset: .2em }

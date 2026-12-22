@@ -114,7 +114,12 @@ export default function SiteNav({ config, brand }: Props) {
             {panel==='account' && <div className="nav-profile" id={accountId}>
               <AccountAreaView account={account} layout="list" planName={planName}
                 pricingHref={showUpgrade?'/pricing/':''}
-                accountDetails={paid && <ExportBalance key={account.plan} plan={account.plan} t={t}/>}/>
+                accountDetails={<>
+                  {paid && <ExportBalance key={account.plan} plan={account.plan} t={t}/>}
+                  {account.subscription && <p className="nav-withdrawal">
+                    <a href="/contact/#withdraw">Withdraw from contract</a>
+                  </p>}
+                </>}/>
             </div>}
           </>}
         </div>

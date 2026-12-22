@@ -1,24 +1,14 @@
 {
   "title": "Gesture Synth Contact",
-  "description": "Send a message about playing chords, signing in, billing or your personal data.",
+  "description": "Email Gesture Synth about playing chords, signing in, billing or your personal data.",
   "h1": "Contact",
-  "heroText": "Reach mileschen, the operator of Gesture Synth, by email or through this form. Include a reply address you can access.",
+  "heroText": "Email mileschen, the operator of Gesture Synth, for help with the instrument, your account or billing.",
   "ctas": [],
   "sections": [
-    {
-      "id": "playing",
-      "title": "Playing and feature requests",
-      "body": "For browser compatibility or a chord that sounds wrong, name your device and browser, what you played, and what you expected to hear. For a feature request, describe the musical task you want to finish."
-    },
     {
       "id": "account",
       "title": "Sign-in and billing",
       "body": "For billing questions, include the account email and charge date. Never include passwords or full card details. To stop renewal, see [how to cancel](/refunds/#renewal)."
-    },
-    {
-      "id": "privacy",
-      "title": "Privacy requests",
-      "body": "For a correction or deletion request, tell us which information the request concerns. See the [Privacy Policy](/privacy/) for your options."
     }
   ],
   "schema": {

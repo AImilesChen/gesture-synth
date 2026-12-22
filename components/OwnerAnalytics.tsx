@@ -142,6 +142,12 @@ export function OwnerAnalytics() {
     trigger.current = null;
   }
   function save(next: Preference) {
+    if (next === 'allow' && privacySignal()) {
+      allowMeasurement(false);
+      stopProviders();
+      setBlocked(true);
+      return;
+    }
     const stored = remember(next);
     const allowed = stored && next === 'allow' && !privacySignal() && measurePage(location.pathname);
     allowMeasurement(allowed);
@@ -160,7 +166,7 @@ export function OwnerAnalytics() {
         <p>{blocked ? 'We respect your browser’s privacy signal.' : 'Allow analytics cookies and session replay to improve the site?'} <a href="/cookies/">Cookie policy</a></p>
         {error && <p role="alert">Couldn’t save your choice. Analytics are off for this page.</p>}
       </div>
-      {!choice && !error && !blocked && <button className="cookie-dismiss" aria-label="Dismiss without allowing analytics" type="button" onClick={close}>×</button>}
+      {!choice && !error && !blocked && <button className="cookie-dismiss" aria-label="Dismiss without allowing analytics" type="button" onClick={() => save('reject')}>×</button>}
       <div className="cookie-actions">
         {!blocked && <><button type="button" onClick={() => save('reject')}>Reject optional</button>
         <button type="button" onClick={() => save('allow')}>Allow analytics</button></>}
