@@ -38,7 +38,7 @@ test('pricing matches the catalog and actual account quota, with no downloads pr
 
 test('examples, retention and sample link explain the limits without initiating checkout',()=>{
   const text=clean(body);
-  for(const value of ['1 ZIP uses 1 export 19 left','5 MIDI downloads use 5 exports 15 left','00:00 UTC','do not carry over','does not include cloud storage','no audio or camera footage']) assert.ok(text.includes(value),value);
+  for(const value of ['1 ZIP uses 1 export 49 left','5 MIDI downloads use 5 exports 45 left','00:00 UTC','do not carry over','does not include cloud storage','no audio or camera footage']) assert.ok(text.includes(value),value);
   assert.match(body,/<a [^>]*href="\/samples\/gesture-synth-c-g-am-f.mid"[^>]*download[^>]*data-shipsite-sample="true"/);
   assert.equal((body.match(/<rect /g)||[]).length,12);
   assert.equal((body.match(/<h1\b/g)||[]).length,1);
@@ -62,5 +62,6 @@ test('pricing explains annual break-even and the MIDI workflow in indexed page t
   assert.ok(text.includes('Import each take onto its own MIDI track'));
   assert.equal(html.match(/<meta name="description"/g)?.length,1);
   assert.match(html,/<meta name="description" content="Compare Gesture Synth Free and Pro\.[^"]+\$9\/month or \$90\/year/);
+  assert.match(html,/<meta name="description" content="[^"]+50 monthly exports of up to 5 clips each\."/);
   assert.ok(body.includes('href="/refunds/"'));
 });

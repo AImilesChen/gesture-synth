@@ -42,7 +42,7 @@ test('home guide follows the instrument and teaches the actual pad sequence in C
 test('MIDI guide preserves the public sample, Pro terms and tagged pricing link',()=>{
   const midi=html.match(/<section[^>]*id="midi"[^>]*>(.*?)<\/section>/s)[1];
   assert.match(midi,/href="\/samples\/gesture-synth-c-g-am-f.mid"[^>]+data-shipsite-sample="true"/);
-  assert.ok(midi.includes('$9 monthly or $90 yearly') && midi.includes('20 batches per month'));
+  assert.ok(midi.includes('$9 monthly or $90 yearly') && midi.includes('50 exports per month'));
   const link=midi.match(/<a\b[^>]*href="\/pricing\/"[^>]*>/)[0];
   for(const tag of ['paywall="true"','offer="pro"','cta="true"','variant="midi_guide"','moment="page"'])
     assert.ok(link.includes('data-shipsite-'+tag),tag);

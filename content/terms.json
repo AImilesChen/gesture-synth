@@ -18,7 +18,7 @@
     {
       "id": "paid-access",
       "title": "Paid export access",
-      "body": "Pro lets you download editable MIDI files. Subscriptions renew monthly or yearly at the price shown at checkout until you cancel. Both plans include 20 exports per calendar month, resetting on the first day at 00:00 UTC. Unused exports do not roll over. See [Pricing](/pricing/) and [Cancellation and Refunds](/refunds/)."
+        "body": "Pro lets you download editable MIDI files. Subscriptions renew monthly or yearly at the price shown at checkout until you cancel. Both plans include 50 exports per calendar month, resetting on the first day at 00:00 UTC. Unused exports do not roll over. See [Pricing](/pricing/) and [Cancellation and Refunds](/refunds/)."
     },
     {
       "id": "service-limits",

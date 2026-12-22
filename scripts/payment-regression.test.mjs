@@ -224,13 +224,13 @@ for (const planName of ['pro', 'pro-annual']) test(planName + ': checkout → in
   };
   for (const res of await Promise.all([exportWith([clip],delivery),exportWith([clip],delivery)])) {
     assert.equal(res.status,200);
-    assert.equal(res.headers.get('X-Remaining-Batches'),'19');
+    assert.equal(res.headers.get('X-Remaining-Batches'),'49');
     assert.equal(res.headers.get('Content-Type'),'audio/midi');
     checkMidi(await res.arrayBuffer());
   }
   assert.equal((await exportWith([clip,clip],delivery)).status,409);
   const batch = await exportWith(Array(5).fill(clip));
-  assert.equal(batch.headers.get('X-Remaining-Batches'),'18');
+  assert.equal(batch.headers.get('X-Remaining-Batches'),'48');
   assert.equal(batch.headers.get('Content-Type'),'application/zip');
   const files = unzipSync(new Uint8Array(await batch.arrayBuffer()));
   assert.equal(Object.keys(files).length,5);
@@ -239,12 +239,19 @@ for (const planName of ['pro', 'pro-annual']) test(planName + ': checkout → in
   assert.equal(events('first_paid_use')[0].subscription_key,events('purchase')[0].subscription_key);
   assert.deepEqual(events('export_delivered').map(x=>x.format).sort(),['midi','zip']);
   assert.doesNotMatch(JSON.stringify(db.prepare('SELECT props FROM shipsite_events').all()), /cs_test_fixture|sub_fixture|account-a|cus_fixture|example.test/);
-  assert.equal((await (await api('/api/pay/entitlement')).json()).remaining_batches,18);
-  for (let n=0;n<18;n++) db.prepare("INSERT INTO export_batches VALUES(?,?,?,strftime('%Y-%m','now'),unixepoch())").run(account, crypto.randomUUID(), 'fixture');
+  assert.equal((await (await api('/api/pay/entitlement')).json()).remaining_batches,48);
+  const priorExport = db.prepare("INSERT INTO export_batches VALUES(?,?,?,strftime('%Y-%m','now'),unixepoch())");
+  for (let n = 0; n < 47; n++) priorExport.run(account, crypto.randomUUID(), 'fixture');
+  assert.equal((await (await api('/api/pay/entitlement')).json()).remaining_batches,1);
+  const lastExport = await exportWith([clip]);
+  assert.equal(lastExport.status,200);
+  assert.equal(lastExport.headers.get('X-Remaining-Batches'),'0');
   assert.equal((await (await exportWith([clip])).json()).error,'monthly_quota_exhausted');
   assert.equal((await exportWith([clip],delivery)).status,200);
+  // Simulate the next month and expire the short request window in the test database.
   db.exec("UPDATE export_batches SET quota_month='2000-01'");
-  assert.equal((await (await api('/api/pay/entitlement')).json()).remaining_batches,20);
+  db.prepare("DELETE FROM site_rate_limits WHERE scope='export-delivery' AND subject=?").run(account);
+  assert.equal((await (await api('/api/pay/entitlement')).json()).remaining_batches,50);
   cancel = true;
   const updated = event('customer.subscription.updated',{id:'sub_fixture',metadata:meta});
   assert.equal((await webhook(bindings,updated,sign(updated))).status,200);

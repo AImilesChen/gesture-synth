@@ -6,6 +6,7 @@ import CheckoutLink from './CheckoutLink';
 import { Faq } from '../Layout';
 import type { NativeRouteProps } from './registry';
 import type { PageSection } from '../../lib/content';
+import { monthlyExportLimit } from '../../backend/export-limits.mjs';
 
 const rates = [
   { plan:'pro', name:'Monthly', monthly:'$9', rate:'$9/month', note:'Billed $9 monthly' },
@@ -86,9 +87,9 @@ export default function PricingPage({config,content}: NativeRouteProps) {
       <section id="comparison" className="quota-example">
         <h2>{comparison.title}</h2><p>{comparison.body}</p>
         <dl>{comparison.items?.map((item,i)=><div key={item.title}>
-          <dt>{item.title}</dt><dd>{item.body}</dd><dd><strong>{i===0?19:15} left</strong></dd>
+          <dt>{item.title}</dt><dd>{item.body}</dd><dd><strong>{monthlyExportLimit - (i === 0 ? 1 : 5)} left</strong></dd>
         </div>)}</dl>
-        <p>Both subscriptions reset to 20 exports on the first of each month at 00:00 UTC.</p>
+        <p>Both subscriptions reset to {monthlyExportLimit} exports on the first of each month at 00:00 UTC.</p>
       </section>
       <section id="workflow" className="export-guide">
         <h2>{workflow.title}</h2><p>{workflow.body}</p>

@@ -8,12 +8,13 @@
 // How a page uses it: the page (a server component) knows its language
 // (the resolved locale's code, or siteConfig.language) and passes
 // `uiStringsFor(language)` to its "use client" tool as a prop; the tool
-// renders `t.someKey`. This module imports nothing, so a client component
-// that does import it ships only these strings, never lib/site-config.json.
+// renders `t.someKey`. This module does not import lib/site-config.json.
 // A new language is then a data change: add its entry below and its pages
 // under /{code}/, and no component changes.
 //
 // The site's to write and extend: the starter ships it empty.
+
+import { monthlyExportLimit } from '../backend/export-limits.mjs';
 
 /** Every string the site's code uses, in the primary language. */
 const primary = {
@@ -35,7 +36,7 @@ const primary = {
   recordTip: 'Up to 2 min per clip. Keep this tab open to keep your takes.',
   midiPrompt: 'Want to edit your notes?', midiBenefit: 'Export MIDI with Pro for $9/month or $90/year.',
   sampleMidi: 'Download sample MIDI', plans: 'Compare plans', planPrice: 'See Pro plans',
-  proDetails: 'Pro costs $9 monthly or $90 yearly. Export one clip as MIDI or up to five as a ZIP of MIDI files. Both plans include 20 batches per month.',
+  proDetails: `Pro costs $9 monthly or $90 yearly. Export one clip as MIDI or up to five as a ZIP of MIDI files. Both plans include ${monthlyExportLimit} exports per month.`,
   activePro: 'Pro is active', activeHint: 'Record a clip to download MIDI or a ZIP of multiple clips.',
   soundSettings: 'Key & sound', practiceLabel: 'Practice sequence', chordSound: 'Key {chord} · {tone}',
   billingPeriod: "Billing period", monthly: "Monthly", annual: "Annual", playFree: "Play free", comingSoon: "Coming soon", lastChecked: "Last checked",
@@ -55,7 +56,7 @@ const primary = {
   selectClips: 'Select up to 5 clips', clipExportEmpty: 'Record a clip above to select it for export.',
   clipPick: 'Select a clip to export.', clipSingle: '1 editable MIDI file (.mid)',
   clipMultiple: '{count} MIDI files in one ZIP', clipCost: '1 export',
-  clipPrice: '$9/month or $90/year', clipAllowance: '20 exports/month',
+  clipPrice: '$9/month or $90/year', clipAllowance: `${monthlyExportLimit} exports/month`,
   clipExportSoon: 'MIDI export is temporarily unavailable. Keep this tab open and try again.',
   clipExportPrivacy: 'Only selected notes and timing are sent for export. Audio and video stay on this device.',
   clipExportBusy: 'Preparing download…', clipExportDone: 'Download ready.',
@@ -64,7 +65,7 @@ const primary = {
   clipStorage: 'Keep this tab open for your last 20 clips.',
   clipLimit: 'Record up to 2 minutes per clip. Keep this tab open to keep your recordings.',
   clipNoStorage: 'This browser cannot save your recording for the return trip. Keep this page open.',
-  clipRemaining: '{count} of 20 exports left. Resets {date} UTC.',
+  clipRemaining: `{count} of ${monthlyExportLimit} exports left. Resets {date} UTC.`,
   clipCheck: 'Checking access…', clipRetry: 'Retry', clipContact: 'Contact support',
   clipQuota: 'This month’s export allowance has been used.', clipRate: 'Too many requests. Wait a minute and retry.',
   backToPlay: 'Play Gesture Synth', returnToStage: 'Record and play clips', relatedPolicies: 'Related policies',

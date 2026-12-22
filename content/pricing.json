@@ -1,6 +1,6 @@
 {
   "title": "Gesture Synth Pricing – Free vs. Pro MIDI Export Plans",
-  "description": "Compare Gesture Synth Free and Pro. Record for free or export MIDI for $9/month or $90/year. Both Pro plans include 20 monthly exports of up to 5 clips each.",
+  "description": "Compare Gesture Synth Free and Pro. Record for free or export MIDI for $9/month or $90/year. Both Pro plans include 50 monthly exports of up to 5 clips each.",
   "h1": "Gesture Synth Pricing",
   "heroText": "Play and record for free. Choose Pro to download your chords as editable MIDI.",
   "ctas": [
@@ -14,7 +14,7 @@
     {
       "id": "plans",
       "title": "Compare Free and Pro",
-      "body": "Both Pro plans include the same features and 20 exports per month."
+      "body": "Both Pro plans include the same features and 50 exports per month."
     },
     {
       "id": "free",
@@ -53,7 +53,7 @@
           "body": "plus MIDI export"
         },
         {
-          "title": "20 exports per month",
+          "title": "50 exports per month",
           "body": ""
         },
         {
@@ -73,7 +73,7 @@
     {
       "id": "comparison",
       "title": "How many MIDI files can I export?",
-      "body": "Each Pro plan gives you 20 exports per month. One MIDI file or one ZIP uses one export. Here’s how your balance changes if you start with 20 and download five takes of a song.",
+      "body": "Each Pro plan gives you 50 exports per month. One MIDI file or one ZIP uses one export. Here’s how your balance changes if you start with 50 and download five takes of a song.",
       "items": [
         {
           "title": "5 clips together",
@@ -136,16 +136,16 @@
       "answer": "Yes. You can play, practice, record and replay without signing in or entering payment details. You can also download the sample MIDI for free. Downloading your own performances requires Pro."
     },
     {
-      "question": "Can I export 100 clips in a month?",
-      "answer": "Yes, if you use all 20 exports and select five clips every time. Selecting just one clip each time gives you 20 MIDI files."
+      "question": "Can I export 250 clips in a month?",
+      "answer": "Yes, if you use all 50 exports and select five clips every time. Selecting just one clip each time gives you 50 MIDI files."
     },
     {
       "question": "When does an export count or reset?",
-      "answer": "Each successful delivery counts as one export batch. An exact retry of that delivery does not use another batch. Monthly and yearly Pro both reset to 20 exports on the first of each month at 00:00 UTC. Unused exports do not carry over."
+      "answer": "Each successful delivery counts as one export batch. An exact retry of that delivery does not use another batch. Monthly and yearly Pro both reset to 50 exports on the first of each month at 00:00 UTC. Unused exports do not carry over."
     },
     {
-      "question": "Does annual billing give me all 240 exports at once?",
-      "answer": "No. Both Pro plans give you 20 exports each calendar month. Annual billing changes the price and renewal date. It does not change the monthly limit or let you borrow future exports."
+      "question": "Does annual billing give me a full year of exports up front?",
+      "answer": "Both Pro plans give you 50 exports each calendar month. Annual billing changes the price and renewal date. The next month’s exports become available when the quota resets."
     },
     {
       "question": "Does Pro save my recordings online?",
