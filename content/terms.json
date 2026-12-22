@@ -2,7 +2,7 @@
   "title": "Gesture Synth Terms of Use",
   "description": "Read the terms for playing, using what you create and accessing paid exports.",
   "h1": "Terms of Use",
-  "heroText": "Gesture Synth is an independent site run by its owner. By using the site, you agree to these terms.",
+  "heroText": "Gesture Synth is operated by mileschen. By using this site, you agree to these terms.",
   "ctas": [],
   "sections": [
     {
@@ -18,17 +18,17 @@
     {
       "id": "paid-access",
       "title": "Paid export access",
-      "body": "Paid exports require an account and an eligible plan; they deliver note data, not lossless audio. See [Pricing](/pricing/) for plan details and [Cancellation and Refunds](/refunds/) for billing terms."
+      "body": "Pro lets you download editable MIDI files. Subscriptions renew monthly or yearly at the price shown at checkout until you cancel. Both plans include 20 exports per calendar month, resetting on the first day at 00:00 UTC. Unused exports do not roll over. See [Pricing](/pricing/) and [Cancellation and Refunds](/refunds/)."
     },
     {
       "id": "service-limits",
       "title": "Availability and liability",
-      "body": "The site is provided as is, without a guarantee of uninterrupted access; keep your own copies of work you need. To the extent permitted by law, the owner is not liable for indirect or consequential losses from using the site."
+      "body": "The site is provided as is, without a guarantee of uninterrupted access; keep your own copies of work you need. To the extent permitted by law, the owner is not liable for indirect or consequential losses from using the site. Nothing in these terms limits rights that cannot be excluded under applicable law."
     },
     {
       "id": "policy-details",
-      "title": "Data and affiliation",
-      "body": "See the [Privacy Policy](/privacy/) for how the site handles your information. Gesture Synth is not sponsored or endorsed by other products or trademark holders it discusses."
+      "title": "Privacy and support",
+      "body": "Read our [Privacy Policy](/privacy/) and [Cookie Policy](/cookies/) for details about your data. For help with the instrument or your subscription, [contact us](/contact/)."
     }
   ],
   "schema": {

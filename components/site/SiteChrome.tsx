@@ -1,6 +1,7 @@
 import type { SiteConfig } from '../../lib/site-config';
 import { uiStringsFor } from '../../lib/ui-strings';
 
+import { OwnerAnalytics } from '../OwnerAnalytics';
 import SiteNav from './SiteNav';
 
 type Props = { config: SiteConfig };
@@ -18,7 +19,7 @@ export function SiteHeader({ config }: Props) {
 export function SiteFooter({ config }: Props) {
   const t = uiStringsFor(config.language);
   return <footer className="site-footer"><div className="shell footer-grid">
-    <div><Brand config={config} />{config.footerNote && <p>{config.footerNote}</p>}{config.contactEmail && <p><a href={`mailto:${config.contactEmail}`}>{config.contactEmail}</a></p>}<a href="https://shipsite.ai/">{t.shipsite}</a></div>
+    <div><Brand config={config} />{config.footerNote && <p>{config.footerNote}</p>}<OwnerAnalytics /><a href="https://shipsite.ai/">{t.shipsite}</a></div>
     {config.footerGroups?.map(group => <nav key={group.title} aria-label={group.title}><h2>{group.title}</h2>{group.links.map(link => <a key={link.href} href={link.href}>{link.label}</a>)}</nav>)}
   </div></footer>;
 }

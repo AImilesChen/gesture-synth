@@ -119,6 +119,15 @@ export function cacheControlFor(pathname, status) {
 export default {
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
+    if (/^\/refund\/?$/.test(url.pathname) && ['GET', 'HEAD'].includes(request.method)) {
+      const target = new URL('/refunds/', url);
+      if (env.SHIPSITE_ENVIRONMENT === 'production') {
+        target.host = 'gesturesynthonline.com';
+        target.protocol = 'https:';
+      }
+      target.search = url.search;
+      return new Response(null, {status: 301, headers: {Location: target.href, 'Cache-Control': 'public, max-age=300'}});
+    }
     // Canonicalize public URLs only. Webhooks, OAuth callbacks and API bodies
     // must remain on their original origin. Never resolve //paths as hosts.
     if (env.SHIPSITE_ENVIRONMENT === "production" && url.hostname === "www.gesturesynthonline.com"

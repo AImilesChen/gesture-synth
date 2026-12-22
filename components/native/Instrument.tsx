@@ -204,7 +204,7 @@ export default function Instrument({ language, exportPage = false, exportEnabled
   const activeStep = step !== null && !done;
   const target = activeStep ? bank[phrase[step]].label : '';
   return <>
-  <section id="instrument" className="stage" aria-label={t.instrument} data-tool-id="manual-play" data-capability="manual-play" data-operation="manual-play">
+  <section data-clarity-mask="true" id="instrument" className="stage" aria-label={t.instrument} data-tool-id="manual-play" data-capability="manual-play" data-operation="manual-play">
     <div className="performance" data-camera-ready={showVideo} data-tracking={running} data-hand-playing={playingHand}>
       <div className="play-console">
         <div className="performance-controls">

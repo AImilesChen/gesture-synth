@@ -2,44 +2,44 @@
   "title": "Privacy Policy — Gesture Synth",
   "description": "Privacy Policy for Gesture Synth: data practices, commitments, and how to reach the operator.",
   "h1": "Privacy Policy",
-  "heroText": "This page states the privacy policy for Gesture Synth. Practices change only after this page is updated.",
+  "heroText": "Gesture Synth is operated by mileschen. This policy explains what stays on your device, what we receive and how to reach us.",
   "ctas": [],
   "sections": [
     {
-      "id": "data-categories",
-      "title": "Data Categories",
-      "body": "This site processes the following categories of data: What a visitor gives the tool (files, text, settings) (source: the visitor; purpose: to do the job the visitor asked for; retention: only for the request; not kept after it unless the visitor saves it; processor: the visitor's own browser; legal basis: contract); Account email (source: the visitor, at sign-in; purpose: sign-in, purchases and the receipts and notices that go with them; retention: while the account is open, then deleted on request; processor: the site's sign-in provider; legal basis: contract); Payment details (source: the visitor, at checkout; purpose: to take payment; retention: held by the payment provider, never by this site; processor: the hosted payment provider; legal basis: contract). No personal data beyond what is listed here is collected. To learn which pages help visitors, the live site counts page views and clicks in aggregate. These counts use no cookies, no visitor or session identifier and no storage on your device; individual counts are not linked to each other or to you, and browsers that send Do Not Track or Global Privacy Control are not counted."
+      "id": "playing",
+      "title": "Playing and recording",
+      "body": "Camera access starts when you choose Start camera and grant permission. Your browser detects hand movements locally. The instrument does not need microphone access or send your camera video to our servers. Stop the camera in the instrument or revoke permission in your browser.\n\nRecording saves note events and timing in this tab’s session storage. You can keep up to 20 clips of up to two minutes each. A new clip replaces the oldest when the list is full. Closing the tab normally clears clips, although browser session restore may bring them back. Clear site data to remove local copies."
     },
     {
-      "id": "processors",
-      "title": "Processors",
-      "body": "Who processes this data: the visitor's own browser handles What a visitor gives the tool (files, text, settings); the site's sign-in provider handles Account email; the hosted payment provider handles Payment details. No other party receives it."
+      "id": "account",
+      "title": "Sign-in and subscriptions",
+      "body": "If you sign in, Google provides an account identifier, email and profile information. We use these to identify your account and show your plan. Stripe handles checkout and billing. We keep customer and subscription references, payment status, plan and access dates to provide Pro, handle disputes and maintain transaction records. The checkout form sends your card details directly to Stripe.\n\nWe use account and billing information to provide your subscription and meet applicable recordkeeping duties. We keep it for the life of the account and as needed for tax, dispute and legal obligations. Cancelling renewal does not delete your account."
     },
     {
-      "id": "retention",
-      "title": "Retention",
-      "body": "How long each kind of data is kept: What a visitor gives the tool (files, text, settings): only for the request; not kept after it unless the visitor saves it; Account email: while the account is open, then deleted on request; Payment details: held by the payment provider, never by this site. When that period ends, the data is deleted."
+      "id": "exports",
+      "title": "MIDI and ZIP exports",
+      "body": "When you request a download, the selected clips’ notes, timing, duration and velocity go to our server to generate the file. We keep a batch reference, a digest of the request, account reference and usage month to count exports and avoid charging quota twice for a retry. The export log uses a 90-day retry window. Older entries are cleared in batches as exports run."
     },
     {
-      "id": "rights-contact",
-      "title": "Rights/Contact",
-      "body": "You may ask what data relates to you, request corrections, or request deletion. Use the contact options available on this site; the operator responds within a reasonable time."
+      "id": "support",
+      "title": "Support and security",
+      "body": "When you contact us we use the email address, message, time, request reference and any name supplied for a withdrawal request to respond and resolve the issue. Form submissions also include a daily digest derived from the network address to limit abuse. We retain support records while addressing the request and as needed for disputes or legal obligations. Do not send passwords, card details or camera footage.\n\nCloudflare hosts the service and database. Network requests involve technical information such as IP address and browser details. We use short-lived authentication checks and rate limits to protect accounts and prevent abuse."
     },
     {
-      "id": "non-affiliation",
-      "title": "Non-Affiliation",
-      "body": "This site is an independent, unofficial reference and is not affiliated with, sponsored by, or endorsed by any product or trademark holder it describes. All trademarks belong to their respective owners."
+      "id": "analytics",
+      "title": "Analytics and service records",
+      "body": "With your permission, the instrument and pricing pages measure visits, feature use and interactions using our own events, Google Analytics, Microsoft Clarity, Cloudflare Web Analytics and Plausible. Clarity can reconstruct page interactions. See the [Cookie Policy](/cookies/) to change your choice. Our events use a 90-day cleanup window, with cleanup triggered by incoming events. Provider retention depends on the service and its settings.\n\nSeparately, we record sign-in outcomes for purchase or export flows, checkout events, payments, refunds and export delivery. Some records are linked using order and subscription references or their digests. We use these records to operate the service, reconcile payments and understand whether paid features work."
     },
     {
-      "id": "your-files",
-      "title": "Your Files",
-      "body": "Files processed in the cloud are uploaded to the operator's own storage.\n\nThe switch beside the upload control is on by default: while it is on, a file is kept for at most 7 days, used only to test and improve this tool's quality, shared with no one else, and then deleted automatically with the deletion checked; with it off, the file is deleted as soon as the job finishes.\n\nProcessing that runs on your device uploads no file. The site records only an anonymous summary of each job (such as its length, format and whether it succeeded), never a file's content or name."
+      "id": "rights",
+      "title": "Your choices and rights",
+      "body": "Where applicable, we rely on performance of our agreement to provide features, legal obligations for required records, consent for optional analytics and legitimate interests for security, support and service reliability. Service providers may process data outside your country.\n\nUse the [contact form](/contact/) or email [hello@gesturesynthonline.com](mailto:hello@gesturesynthonline.com) to request access, correction, deletion, restriction or a portable copy, or to object to processing. We may need to verify your identity. Depending on your location, you may also complain to your local data protection authority. Withdrawing consent does not affect earlier processing."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
     "@type": "WebPage",
     "name": "Privacy Policy",
-    "dateModified": "2026-12-11"
+    "dateModified": "2026-12-21"
   }
 }

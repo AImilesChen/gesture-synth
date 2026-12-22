@@ -77,7 +77,7 @@ export default function SiteNav({ config, brand }: Props) {
   </a>;
   return <>
     <a className="skip-link" href="#main-content">{t.skip}</a>
-    <header ref={header} className="site-header" onClick={e=>{
+    <header data-clarity-mask="true" ref={header} className="site-header" onClick={e=>{
       if ((e.target as Element).closest('a, [data-shipsite-sign-out]')) setPanel(null);
     }}>
       <div className="shell synth-nav">

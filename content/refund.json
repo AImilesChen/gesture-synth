@@ -1,25 +1,47 @@
 {
-  "title": "Refund Policy — Gesture Synth",
-  "description": "Refund Policy for Gesture Synth: data practices, commitments, and how to reach the operator.",
-  "h1": "Refund Policy",
-  "heroText": "This page states the refund policy for Gesture Synth. Practices change only after this page is updated.",
+  "title": "Gesture Synth Cancellation and Refunds",
+  "description": "Find out what happens when you cancel, when a charge qualifies for a refund and how to request one.",
+  "h1": "Cancellation and Refunds",
+  "heroText": "Cancel renewal to stop future charges. You keep Pro until the end of the period you have already paid for.",
   "ctas": [],
   "sections": [
     {
-      "id": "refund",
-      "title": "Refund",
-      "body": "Payments are taken by a hosted payment provider; this site never sees or stores your card details. Prices and any tax that applies are shown at checkout. A subscription is billed in advance for the period you choose and renews until you cancel. You can cancel at any time from your account: no further charge is made, and what you paid for stays available until the end of the period already paid. Refunds: within 14 days of a charge, if you have not used the paid allowance that charge covers, ask through the site's contact options for a full refund. A period or allowance already used is not refunded, except where the law requires it. If a fault of ours keeps a paid feature from working, ask for a refund in proportion. Nothing here limits the rights you have under the consumer law of where you live."
+      "id": "renewal",
+      "title": "How to cancel",
+      "body": "Subscriptions renew automatically each month or year. Sign in with the Google account you used to purchase Pro, open [Manage billing](/api/pay/portal) and follow the cancellation steps in Stripe. Check the end date there. If you cannot sign in, [contact us](/contact/)."
     },
     {
-      "id": "non-affiliation",
-      "title": "Non-Affiliation",
-      "body": "This site is an independent, unofficial reference and is not affiliated with, sponsored by, or endorsed by any product or trademark holder it describes. All trademarks belong to their respective owners."
+      "id": "eligibility",
+      "title": "When a charge qualifies",
+      "body": "You can request a full refund within 14 days of a charge if you have not used the paid export allowance covered by that charge. For an annual charge, this refers to the year it covers. A monthly quota reset does not restart the refund period. Used allowances are generally non-refundable, subject to the exceptions below."
+    },
+    {
+      "id": "request",
+      "title": "How to request a refund",
+      "body": "Use the [contact form](/contact/) with your account email and the charge date. Do not send card details. If a fault on our side prevents you from using a paid feature, you can ask for a proportionate refund."
+    },
+    {
+      "id": "consumer-rights",
+      "title": "Your consumer rights",
+      "body": "Your legal rights, including any right to withdraw from an online contract, are unaffected by our refund conditions. If you want to exercise a withdrawal right, [withdraw from your contract](/contact/#withdraw) or email us with the subscription details."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@type": "WebPage",
-    "name": "Refund Policy",
-    "dateModified": "2026-12-11"
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Gesture Synth",
+        "item": "https://gesturesynthonline.com/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Cancellation and Refunds",
+        "item": "https://gesturesynthonline.com/refunds/"
+      }
+    ]
   }
 }

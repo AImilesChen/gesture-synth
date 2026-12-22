@@ -6,7 +6,6 @@
 // lines, spacing and type scale) comes first, so the site's own sheet wins on
 // every look.
 import "./site.css";
-import { OwnerAnalytics } from "../components/OwnerAnalytics";
 
 export const metadata = {
   title: "Shipsite Generated Site",
@@ -14,5 +13,5 @@ export const metadata = {
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
-  return <>{children}<OwnerAnalytics /></>;
+  return children;
 }

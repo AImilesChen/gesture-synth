@@ -1,25 +1,40 @@
 {
   "title": "Cookie Policy — Gesture Synth",
-  "description": "Cookie Policy for Gesture Synth: data practices, commitments, and how to reach the operator.",
+  "description": "Manage optional analytics and learn how Gesture Synth stores your sign-in, clips and choices.",
   "h1": "Cookie Policy",
-  "heroText": "This page states the cookie policy for Gesture Synth. Practices change only after this page is updated.",
+  "heroText": "You can use Gesture Synth without optional analytics. Change your choice here or in the footer on any page.",
   "ctas": [],
   "sections": [
     {
-      "id": "cookies",
-      "title": "Cookies",
-      "body": "This site uses no non-essential cookies, so no consent banner is required. If analytics or advertising cookies are ever introduced, this policy will be updated first and consent collected as described. To learn which pages help visitors, the live site counts page views and clicks in aggregate. These counts use no cookies, no visitor or session identifier and no storage on your device; individual counts are not linked to each other or to you, and browsers that send Do Not Track or Global Privacy Control are not counted."
+      "id": "essential",
+      "title": "Sign-in and essential storage",
+      "body": "A short-lived Google sign-in cookie helps verify your return to this browser for up to 10 minutes. A signed-in session cookie lasts up to 30 days. These support account access, subscription checks and exports. Google and Stripe may use their own storage for authentication, checkout and fraud prevention on their services."
     },
     {
-      "id": "non-affiliation",
-      "title": "Non-Affiliation",
-      "body": "This site is an independent, unofficial reference and is not affiliated with, sponsored by, or endorsed by any product or trademark holder it describes. All trademarks belong to their respective owners."
+      "id": "clips",
+      "title": "Recordings and preferences",
+      "body": "Your most recent 20 clips use session storage in this tab. We keep your analytics choice in local storage for 180 days, then ask again on a later visit. Clearing site data removes your choice and can remove your clips."
+    },
+    {
+      "id": "optional",
+      "title": "Optional analytics",
+      "body": "If you allow analytics, our instrument and pricing pages can measure page views, campaign sources, clicks, performance and feature use. Google Analytics may use _ga cookies to distinguish browsers and sessions. Microsoft Clarity can use _clck and _clsk cookies for usage analysis and session replay. We also use Cloudflare Web Analytics and Plausible for performance and traffic counts."
+    },
+    {
+      "id": "controls",
+      "title": "Changing your mind",
+      "body": "Choose Reject optional to withdraw permission. Pages running analytics will refresh to stop those tools. This does not cancel a subscription or delete previously collected data. Use your browser settings to remove any remaining cookies. We keep optional analytics off when your browser sends Global Privacy Control or Do Not Track."
+    },
+    {
+      "id": "service",
+      "title": "Service records",
+      "body": "Account, purchase and export records continue to support billing, usage limits and service reliability regardless of your cookie choice. Read our [Privacy Policy](/privacy/) for details or [contact us](/contact/)."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
     "@type": "WebPage",
     "name": "Cookie Policy",
-    "dateModified": "2026-12-11"
+    "dateModified": "2026-12-21"
   }
 }

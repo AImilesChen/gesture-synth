@@ -2,28 +2,28 @@
   "title": "Gesture Synth Cancellation and Refunds",
   "description": "Find out what happens when you cancel, when a charge qualifies for a refund and how to request one.",
   "h1": "Cancellation and Refunds",
-  "heroText": "Gesture Synth is an independent site run by its owner. Cancelling stops renewal, and access continues until the end of the period you already paid for.",
+  "heroText": "Cancel renewal to stop future charges. You keep Pro until the end of the period you have already paid for.",
   "ctas": [],
   "sections": [
     {
       "id": "renewal",
-      "title": "Renewal and cancellation",
-      "body": "Subscriptions are billed in advance for the billing period you choose and renew unless you cancel through your account. See [Pricing](/pricing/) for plan availability."
+      "title": "How to cancel",
+      "body": "Subscriptions renew automatically each month or year. Sign in with the Google account you used to purchase Pro, open [Manage billing](/api/pay/portal) and follow the cancellation steps in Stripe. Check the end date there. If you cannot sign in, [contact us](/contact/)."
     },
     {
       "id": "eligibility",
-      "title": "When refunds apply",
-      "body": "Ask within 14 days of a charge for a full refund if you have not used the paid allowance it covers. Used periods or allowances are not refundable unless the law requires it."
+      "title": "When a charge qualifies",
+      "body": "You can request a full refund within 14 days of a charge if you have not used the paid export allowance covered by that charge. For an annual charge, this refers to the year it covers. A monthly quota reset does not restart the refund period. Used allowances are generally non-refundable, subject to the exceptions below."
     },
     {
       "id": "request",
-      "title": "Request a refund",
-      "body": "Use the [contact form](/contact/) and include the account email and charge date. If a fault on our side prevents you from using a paid feature, you can ask for a proportionate refund."
+      "title": "How to request a refund",
+      "body": "Use the [contact form](/contact/) with your account email and the charge date. Do not send card details. If a fault on our side prevents you from using a paid feature, you can ask for a proportionate refund."
     },
     {
       "id": "consumer-rights",
       "title": "Your consumer rights",
-      "body": "Nothing in this policy limits the rights you have under applicable consumer law."
+      "body": "Your legal rights, including any right to withdraw from an online contract, are unaffected by our refund conditions. If you want to exercise a withdrawal right, [withdraw from your contract](/contact/#withdraw) or email us with the subscription details."
     }
   ],
   "schema": {

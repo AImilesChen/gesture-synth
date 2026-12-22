@@ -189,9 +189,9 @@
       "path": "/cookies/",
       "contentKey": "cookies",
       "title": "Gesture Synth Cookies",
-      "description": "Learn how sign-in storage differs from aggregate page and click counts.",
+      "description": "Manage optional analytics and learn how Gesture Synth stores your sign-in, clips and choices.",
       "index": false,
-      "canonical": "/https://gesturesynthonline.com/cookies/",
+      "canonical": "/cookies/",
       "navLabel": "Gesture Synth Cookies",
       "routeArchetype": "legal",
       "indexPolicy": "noindex",
@@ -218,7 +218,7 @@
       "title": "Gesture Synth Refund Request Help",
       "description": "Find what you need before sending a question about a subscription charge.",
       "index": false,
-      "canonical": "/https://gesturesynthonline.com/refund/",
+      "canonical": "/refunds/",
       "navLabel": "Gesture Synth Refund Request Help",
       "routeArchetype": "legal",
       "indexPolicy": "noindex",
@@ -717,7 +717,7 @@
   "publicSalesAllowed": true,
   "runtimePrivacy": {
     "analytics": "aggregate",
-    "requiresConsent": false
+    "requiresConsent": true
   },
   "demandSelectionHash": "69a715c5bd1111ccf6ef846691a0d8fba9afa0dfd645f993c3d134de654acaad",
   "assetPlan": [
@@ -842,7 +842,8 @@
       ]
     }
   ],
-  "footerNote": "Gesture Synth is an independent site run by its owner.",
+  "contactEmail": "hello@gesturesynthonline.com",
+  "footerNote": "Gesture Synth is operated by mileschen.",
   "analyticsTags": {
     "ga4": "G-44NFHN9J4D",
     "clarity": "zr9qg5jpmw",

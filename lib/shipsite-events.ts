@@ -39,10 +39,10 @@ export function attemptId(): string {
   return attempt;
 }
 
-/** The site's consent control calls this once the visitor agrees (measurement mode "session"). */
+/** The site's consent control calls this once the visitor agrees (including aggregate counts). */
 export function allowMeasurement(allowed = true): void {
   const w = win();
-  if (!w || measurementMode !== "session" || w.__shipsiteConsent === allowed) return;
+  if (!w || measurementMode === "none" || w.__shipsiteConsent === allowed) return;
   w.__shipsiteConsent = allowed;
   delete w.__shipsitePricingVisible;
   pending.clear();
@@ -83,8 +83,7 @@ export function automated(nav: any = win()?.navigator): boolean {
 /** Anonymous counts and linking a visit to an order have separate permissions. */
 export function mayReport(): boolean {
   if (measurementMode === "none" || privacySignal()) return false;
-  if (measurementMode === "session") return win()?.__shipsiteConsent === true;
-  return true;
+  return win()?.__shipsiteConsent === true;
 }
 
 function mayLink(): boolean {
@@ -181,7 +180,7 @@ watchOwnReports();
 /** Report one event: the in-page record, every analytics platform the page loads (production), and the site's own record. */
 export function track(name: string, props: Props = {}, options: { kit?: boolean; path?: string } = {}): void {
   const w = win();
-  if (!w || !NAME.test(name)) return;
+  if (!w || !NAME.test(name) || !mayReport()) return;
   name = canonical(name);
   if (name === "cta_click") for (const send of pending) send();
   const path = options.path || w.location.pathname || "/";
@@ -241,10 +240,9 @@ export function trackSeen(name: string, props: Props = {}): void {
   if (!w) return;
   // A pre-consent action must not turn into a consenting action just
   // because the helper's duplicate-detection timer fired later.
-  if (measurementMode === "session" && !mayReport()) return;
+  if (!mayReport()) return;
   const path = w.location.pathname || "/";
   const seenAt = Date.now();
-  if (!mayReport()) return track(name, props, { kit: true });
   const send = () => {
     if (!pending.delete(send)) return;
     const own = ownReports.some((report) => report.name === canonical(name) && report.path === path && Math.abs(report.at - seenAt) <= OWN_HELPER_MS);
@@ -258,7 +256,7 @@ export function trackSeen(name: string, props: Props = {}): void {
 export function pageView(): void {
   const w = win();
   if (!w) return;
-  if (measurementMode === "session" && !mayReport()) return;
+  if (!mayReport()) return;
   const props: Props = {};
   let host = "";
   try { host = w.document?.referrer ? new URL(w.document.referrer).hostname : ""; } catch { host = ""; }

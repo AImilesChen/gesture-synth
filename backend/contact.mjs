@@ -53,11 +53,11 @@ export async function storeContact(request, env, url) {
         WHERE (SELECT count(*) FROM shipsite_contact_messages WHERE source_bucket = ? AND created_at > ?) < 3
           AND (SELECT count(*) FROM shipsite_contact_messages WHERE source_bucket = ?) < 10
         ON CONFLICT(submission_key) DO NOTHING`).bind(id,payload,now.toISOString(),key,bucket,bucket,tenMinutesAgo,bucket),
-      env.DB.prepare('SELECT payload FROM shipsite_contact_messages WHERE submission_key = ?').bind(key),
+      env.DB.prepare('SELECT id,created_at,payload FROM shipsite_contact_messages WHERE submission_key = ?').bind(key),
     ]);
     if (!existing.results[0]) return fail('rate_limited', 429);
     if (existing.results[0].payload !== payload) return fail('idempotency_conflict', 409);
-    return reply({accepted:true});
+    return reply({accepted:true, reference:existing.results[0].id, receivedAt:existing.results[0].created_at});
   } catch (error) {
     console.error('contact_storage_failed', error instanceof Error ? error.name : 'unknown');
     return fail('contact_unavailable', 503);
