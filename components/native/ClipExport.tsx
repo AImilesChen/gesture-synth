@@ -6,7 +6,7 @@ import { formatMessage, type UiStrings } from '../../lib/ui-strings';
 import { useAccount, refreshAccount } from '../AccountArea';
 import { clipsStored } from '../../lib/clip-session';
 
-type Props = {t: UiStrings; clips: Clip[]; alwaysOpen?: boolean; enabled?: boolean};
+type Props = {t: UiStrings; clips: Clip[]; enabled?: boolean};
 type Batch = { ids: string[]; key: string };
 type Quota = { remaining_batches: number; resets_at: string };
 const storage = 'gesture-synth.export.v1';
@@ -20,10 +20,10 @@ function restore(clips: Clip[]): Batch {
   return {ids: clips.slice(-1).map(c => c.id), key: crypto.randomUUID()};
 }
 
-export default function ClipExport({t, clips, alwaysOpen, enabled = false}: Props) {
+export default function ClipExport({t, clips, enabled = false}: Props) {
   const account = useAccount();
   const paid = account.status === 'signed-in' && account.plan !== 'free';
-  const details = useRef<HTMLDetailsElement>(null);
+  const panel = useRef<HTMLElement>(null);
   const [batch, setBatch] = useState<Batch>();
   const [saved, setSaved] = useState(true);
   const [quota, setQuota] = useState<Quota>();
@@ -43,9 +43,8 @@ export default function ClipExport({t, clips, alwaysOpen, enabled = false}: Prop
   useEffect(() => {
     if (!clips.length) return;
     select(restore(clips));
-    if (location.hash === '#clip-export' && details.current) {
-      details.current.open = true;
-      details.current.scrollIntoView({block:'start'});
+    if (location.hash === '#clip-export' && panel.current) {
+      panel.current.scrollIntoView({block:'start'});
     }
   }, [clips]);
 
@@ -103,35 +102,57 @@ export default function ClipExport({t, clips, alwaysOpen, enabled = false}: Prop
     finally { setBusy(false); }
   }
 
-  return <details ref={details} className="clip-export" id="clip-export" data-tool-id="paid-export" data-capability="paid-export" data-operation="paid-export" open={alwaysOpen || undefined}>
-    <summary>{t.clipExport}</summary>
+  const guest = account.status === 'signed-out';
+  const locked = enabled && !paid && account.status !== 'loading' && (!guest || account.signInReady);
+  const label = chosen.length > 1 ? t.downloadZip : t.downloadMidi;
+  const format = chosen.length > 1 ? formatMessage(t.clipMultiple, {count:chosen.length}) : t.clipSingle;
+  const action = <>
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"
+      strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      {locked ? <><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3M12 15v2"/></>
+        : <path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/>}
+    </svg>
+    {label}{locked && ' · Pro'}
+  </>;
+
+  return <section ref={panel} className="clip-export" id="clip-export" aria-labelledby="export-title"
+    data-tool-id="paid-export" data-capability="paid-export" data-operation="paid-export">
+    <h3 id="export-title">{t.clipExport}</h3>
     {!clips.length ? <p>{t.clipExportEmpty}</p> : <>
-      <p>{saved ? t.clipStorage : t.clipNoStorage}</p>
-      <fieldset disabled={busy}><legend>{t.selectClips}</legend>
-        <div className="clip-options">{clips.map((clip, index) => <label key={clip.id}>
-          <input type="checkbox" data-select-clip checked={batch?.ids.includes(clip.id) ?? false}
-            disabled={!batch || (chosen.length >= 5 && !batch.ids.includes(clip.id))}
-            onChange={event => batch && select({ids: event.target.checked ? [...batch.ids, clip.id] : batch.ids.filter(id => id !== clip.id), key:crypto.randomUUID()})}/>
-          {t.clipName.replace('{number}', String(index + 1))} ({(clip.durationMs / 1000).toFixed(1)} s)
-        </label>)}</div>
-      </fieldset>
-      {quota && paid && <p>{formatMessage(t.clipRemaining, {count:quota.remaining_batches, date:quota.resets_at.slice(0,10)})}</p>}
-      <div className="export-action">
-        {!enabled ? <p>{t.clipExportSoon}</p> : account.status === 'loading' ? <p>{t.clipCheck}</p>
-          : account.status === 'signed-out' ? account.signInReady
-            ? <a className="button primary" href="/api/auth/google/start?returnTo=%2F%23clip-export"
+      <div className="export-layout">
+        <fieldset disabled={busy}><legend>{t.selectClips}</legend>
+          <div className="clip-options">{clips.map((clip, index) => <label key={clip.id}>
+            <input type="checkbox" data-select-clip checked={batch?.ids.includes(clip.id) ?? false}
+              disabled={!batch || (chosen.length >= 5 && !batch.ids.includes(clip.id))}
+              onChange={event => batch && select({ids: event.target.checked ? [...batch.ids, clip.id] : batch.ids.filter(id => id !== clip.id), key:crypto.randomUUID()})}/>
+            {t.clipName.replace('{number}', String(index + 1))} <span>{(clip.durationMs / 1000).toFixed(1)} s</span>
+          </label>)}</div>
+          <p className="export-format" id="export-format" aria-live="polite">
+            {chosen.length ? <>{format} · {t.clipCost}</> : t.clipPick}
+          </p>
+          {!saved && <p role="alert">{t.clipNoStorage}</p>}
+        </fieldset>
+        <div className="export-action">
+          {!enabled ? <p>{t.clipExportSoon}</p> : account.status === 'loading' ? <p>{t.clipCheck}</p>
+            : guest && !account.signInReady ? <button type="button" className="button" onClick={() => void refreshAccount()}>{t.clipRetry}</button>
+            : locked && chosen.length ? <a className="button primary" aria-describedby="export-next export-format"
+                href={guest ? '/api/auth/google/start?returnTo=%2F%23clip-export' : '/pricing/'}
                 data-shipsite-cta="true" data-shipsite-paywall="true" data-shipsite-offer="pro"
-                data-shipsite-moment="export" data-shipsite-variant="export_login">{t.clipLoginRequired}</a>
-            : <button type="button" className="button" onClick={() => void refreshAccount()}>{t.clipRetry}</button>
-          : !paid ? <a className="button primary" href="/pricing/" data-shipsite-cta="true"
-              data-shipsite-paywall="true" data-shipsite-offer="pro" data-shipsite-moment="export"
-              data-shipsite-variant="export_upgrade">{t.clipProRequired}</a>
-          : <button className="button primary" type="button" disabled={!chosen.length || busy} onClick={() => void download()}>
-            {busy ? t.clipExportBusy : chosen.length > 1 ? t.downloadZip : t.downloadMidi}</button>}
-        {(!enabled || (status && status !== t.clipExportDone)) && <a href="/contact/">{t.clipContact}</a>}
+                data-shipsite-moment="export" data-shipsite-variant={guest ? 'export_login' : 'export_upgrade'}>{action}</a>
+            : <button className="button primary" type="button" aria-describedby="export-format"
+                disabled={!chosen.length || busy || !paid} onClick={() => void download()}>
+                {busy ? t.clipExportBusy : action}</button>}
+          {locked && <>
+            {chosen.length > 0 && <p id="export-next">{guest ? t.clipLoginRequired : t.clipProRequired}</p>}
+            <p><a href="/pricing/" data-shipsite-paywall="true" data-shipsite-offer="pro" data-shipsite-cta="true"
+              data-shipsite-moment="result" data-shipsite-variant="after_clip">{t.clipPrice}</a> · {t.clipAllowance}</p>
+          </>}
+          {quota && paid && <p>{formatMessage(t.clipRemaining, {count:quota.remaining_batches, date:quota.resets_at.slice(0,10)})}</p>}
+          <p role="status" data-tool-output>{status}</p>
+          {(!enabled || (status && status !== t.clipExportDone)) && <a href="/contact/">{t.clipContact}</a>}
+        </div>
       </div>
-      <p role="status" data-tool-output>{status}</p>
-      <p>{t.clipExportPrivacy}</p>
+      <p className="export-note">{saved && <>{t.clipStorage} </>}{t.clipExportPrivacy}</p>
     </>}
-  </details>;
+  </section>;
 }

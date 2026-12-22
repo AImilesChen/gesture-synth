@@ -266,16 +266,13 @@ export default function Instrument({ language, exportPage = false, exportEnabled
     {recording && <p>{t.clipLimit}</p>}
     {empty && <p role="status">{t.noNotes}</p>}
     {clips.length > 0 && !recording && <ClipPlayer key={clips.at(-1)?.id} t={t} clips={clips} stop={haltPreview} release={release} />}
-    {!recording && (exportPage || clips.length > 0) && <ClipExport t={t} clips={clips} alwaysOpen={exportPage} enabled={exportEnabled}/> }
+    {!recording && (exportPage || clips.length > 0) && <ClipExport t={t} clips={clips} enabled={exportEnabled}/> }
   </section>
-  {!exportPage && exportEnabled && !recording && <div className="midi-bridge">
-    {account.status === 'loading' ? <span>{t.clipCheck}</span> : paid ? <><strong>{t.activePro}</strong>{clips.length ? <button type="button" onClick={()=>{
-      const target=document.getElementById('clip-export');
-      if(target instanceof HTMLDetailsElement){target.open=true;target.querySelector('summary')?.focus();target.scrollIntoView({block:'nearest'});}
-    }}>{t.midiExport}</button> : <span>{t.activeHint}</span>}</> : <>
+  {!exportPage && exportEnabled && !recording && !clips.length && <div className="midi-bridge">
+    {account.status === 'loading' ? <span>{t.clipCheck}</span> : paid ? <><strong>{t.activePro}</strong><span>{t.activeHint}</span></> : <>
       <span><strong>{t.midiPrompt}</strong> {t.midiBenefit}</span>
-      <a key={clips.length?'result':'page'} href="/pricing/" data-shipsite-paywall="true" data-shipsite-offer="pro"
-        data-shipsite-cta="true" data-shipsite-moment={clips.length?'result':'page'} data-shipsite-variant={clips.length?'after_clip':'instrument'}>{t.planPrice}</a>
+      <a href="/pricing/" data-shipsite-paywall="true" data-shipsite-offer="pro"
+        data-shipsite-cta="true" data-shipsite-moment="page" data-shipsite-variant="instrument">{t.planPrice}</a>
     </>}
   </div>}
   </>;
