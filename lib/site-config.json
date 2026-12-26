@@ -292,8 +292,12 @@
       "href": "/how-to-play/"
     },
     {
-      "label": "MIDI Export",
-      "href": "/#midi"
+      "label": "Chords",
+      "href": "/chords/"
+    },
+    {
+      "label": "Recording & MIDI",
+      "href": "/recording/"
     },
     {
       "label": "Pricing",
@@ -841,19 +845,19 @@
       "links": [
         {
           "label": "Play",
-          "href": "/"
+          "href": "/#instrument"
         },
         {
           "label": "How to Play",
           "href": "/how-to-play/"
         },
         {
-          "label": "Recording",
-          "href": "/recording/"
-        },
-        {
           "label": "Chords",
           "href": "/chords/"
+        },
+        {
+          "label": "Recording & MIDI",
+          "href": "/recording/"
         },
         {
           "label": "Pricing",

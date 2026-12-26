@@ -24,26 +24,11 @@ export default function SiteNav({ config, brand }: Props) {
   const planName = (plan: string) => plan === 'pro-annual' ? t.planAnnual : plan === 'pro' ? t.planMonthly : t.planFree;
   const showUpgrade = config.publicSalesAllowed && !pricing && !paid && !(signedIn && account.subscription);
   const [panel, setPanel] = useState<Panel>(null);
-  const [active, setActive] = useState('#instrument');
   const header = useRef<HTMLElement>(null);
   const menuButton = useRef<HTMLButtonElement>(null);
   const accountButton = useRef<HTMLButtonElement>(null);
   const navId = useId();
   const accountId = useId();
-
-  useEffect(() => {
-    if (!home) return;
-    const midi = document.getElementById('midi');
-    const update = () => {
-      const line = (header.current?.offsetHeight ?? 0) + 38;
-      setActive(midi && midi.getBoundingClientRect().top <= line && midi.getBoundingClientRect().bottom > line
-        ? '#midi' : '#instrument');
-    };
-    update();
-    window.addEventListener('scroll',update,{passive:true});
-    window.addEventListener('resize',update);
-    return () => {window.removeEventListener('scroll',update);window.removeEventListener('resize',update);};
-  },[home]);
 
   useEffect(() => {
     if (!panel) return;
@@ -89,10 +74,9 @@ export default function SiteNav({ config, brand }: Props) {
         </button>
         <nav className="main-links" id={navId} aria-label={t.mainNav} data-open={panel==='navigation'}>
           {config.nav.map(link=>{
-            const anchor = link.href.startsWith('/#');
-            const href = home && anchor ? link.href.slice(1) : link.href;
-            const current = anchor ? home && href===active : path.replace(/\/$/,'')===href.replace(/\/$/,'');
-            return <a key={link.href} href={href} aria-current={current ? (anchor?'location':'page') : undefined}>
+            const href = home && link.href.startsWith('/#') ? link.href.slice(1) : link.href;
+            const current = path.replace(/\/$/,'')===link.href.split('#')[0].replace(/\/$/,'');
+            return <a key={link.href} href={href} aria-current={current ? 'page' : undefined}>
               {link.href==='/#instrument' && <svg width="14" height="16" viewBox="0 0 14 16" aria-hidden="true"><path fill="currentColor" d="M2 2q0-1.5 1.4-.7L13 7q1.4 1 0 2l-9.6 5.7Q2 15.5 2 14Z"/></svg>}
               {link.label}
             </a>;

@@ -7,7 +7,8 @@ const { parse } = parser;
 const page = route => parse(readFileSync('dist'+route+'index.html','utf8'));
 const home=page('/');
 const paths=['/','/pricing/','/how-to-play/','/recording/','/chords/','/contact/','/refunds/','/refund/','/privacy/','/terms/','/cookies/'];
-const sections=['#instrument','#gestures','#midi'];
+const labels=['Play','How to Play','Chords','Recording & MIDI','Pricing'];
+const destinations=['/#instrument','/how-to-play/','/chords/','/recording/','/pricing/'];
 
 test('pricing ends with FAQ and every footer links to a single refund policy',()=>{
   const pricing=page('/pricing/');
@@ -24,17 +25,26 @@ test('pricing ends with FAQ and every footer links to a single refund policy',()
   }
 });
 
-test('primary links reach the instrument and guides from all pages',()=>{
-  for(const section of sections) assert.equal(home.querySelectorAll(section).length,1);
+test('header and footer share five destinations with one current page in the primary navigation',()=>{
+  for(const section of ['#instrument','#gestures','#midi','#record-control']) assert.equal(home.querySelectorAll(section).length,1);
   for(const path of paths){
-    const header=page(path).querySelector('.site-header');
+    const doc=page(path);
+    const header=doc.querySelector('.site-header');
     const links=header.querySelectorAll('nav a:not(.nav-upgrade)');
-    assert.deepEqual(links.map(a=>a.text.trim()),['Play','How to Play','MIDI Export','Pricing']);
-    assert.deepEqual(links.map(a=>a.getAttribute('href')),[...sections.map(id=>id==='#gestures'?'/how-to-play/':path==='/'?id:'/'+id),'/pricing/']);
+    const footer=doc.querySelectorAll('.site-footer nav[aria-label="Instrument"] a');
+    for(const group of [links,footer]){
+      assert.deepEqual(group.map(a=>a.text.trim()),labels,path);
+      assert.deepEqual(group.map(a=>{
+        const url=new URL(a.getAttribute('href'),'https://gesturesynthonline.com'+path);
+        return url.pathname+url.hash;
+      }),destinations,path);
+    }
+    assert.ok(links[0].querySelector('svg[aria-hidden=true]'));
+    assert.deepEqual(header.querySelectorAll('[aria-current="page"]').map(a=>a.text.trim()),
+      labels.filter((_,i)=>destinations[i].split('#')[0]===path),path);
     const toggle=header.querySelector('.nav-toggle');
     assert.equal(toggle.getAttribute('aria-expanded'),'false');
     assert.equal(toggle.getAttribute('aria-controls'),header.querySelector('nav').id);
-    assert.equal(header.querySelectorAll('[aria-current]').length,['/','/pricing/','/how-to-play/'].includes(path)?1:0);
   }
 });
 
