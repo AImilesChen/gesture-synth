@@ -20,5 +20,5 @@ export function remember(choice: Preference): boolean {
 }
 
 export function measurePage(path: string) {
-  return path === '/' || path === '/pricing/' || path === '/pricing';
+  return path === '/' || /^\/(?:pricing|how-to-play|recording|chords)\/?$/.test(path);
 }

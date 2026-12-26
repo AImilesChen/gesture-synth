@@ -33,12 +33,11 @@ export default function SiteNav({ config, brand }: Props) {
 
   useEffect(() => {
     if (!home) return;
-    const guide = document.getElementById('what-is-gesture-synth');
     const midi = document.getElementById('midi');
     const update = () => {
       const line = (header.current?.offsetHeight ?? 0) + 38;
       setActive(midi && midi.getBoundingClientRect().top <= line && midi.getBoundingClientRect().bottom > line
-        ? '#midi' : guide && guide.getBoundingClientRect().top <= line ? '#gestures' : '#instrument');
+        ? '#midi' : '#instrument');
     };
     update();
     window.addEventListener('scroll',update,{passive:true});

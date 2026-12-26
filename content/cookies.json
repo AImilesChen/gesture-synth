@@ -18,7 +18,7 @@
     {
       "id": "optional",
       "title": "Optional analytics",
-      "body": "If you allow analytics, our instrument and pricing pages can measure page views, campaign sources, clicks, performance and feature use. Google Analytics may use _ga cookies to distinguish browsers and sessions. Microsoft Clarity can use _clck and _clsk cookies for usage analysis and session replay. We also use Cloudflare Web Analytics and Plausible for performance and traffic counts."
+      "body": "If you allow analytics, our instrument, guide and pricing pages can measure page views, campaign sources, clicks, performance and feature use. Google Analytics may use _ga cookies to distinguish browsers and sessions. Microsoft Clarity can use _clck and _clsk cookies for usage analysis and session replay. We also use Cloudflare Web Analytics and Plausible for performance and traffic counts."
     },
     {
       "id": "controls",

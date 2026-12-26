@@ -28,7 +28,7 @@
     {
       "id": "analytics",
       "title": "Analytics and service records",
-      "body": "With your permission, the instrument and pricing pages measure visits, feature use and interactions using our own events, Google Analytics, Microsoft Clarity, Cloudflare Web Analytics and Plausible. Clarity can reconstruct page interactions. See the [Cookie Policy](/cookies/) to change your choice. Our events use a 90-day cleanup window, with cleanup triggered by incoming events. Provider retention depends on the service and its settings.\n\nSeparately, we record sign-in outcomes for purchase or export flows, checkout events, payments, refunds and export delivery. Some records are linked using order and subscription references or their digests. We use these records to operate the service, reconcile payments and understand whether paid features work."
+      "body": "With your permission, the instrument, guide and pricing pages measure visits, feature use and interactions using our own events, Google Analytics, Microsoft Clarity, Cloudflare Web Analytics and Plausible. Clarity can reconstruct page interactions. See the [Cookie Policy](/cookies/) to change your choice. Our events use a 90-day cleanup window, with cleanup triggered by incoming events. Provider retention depends on the service and its settings.\n\nSeparately, we record sign-in outcomes for purchase or export flows, checkout events, payments, refunds and export delivery. Some records are linked using order and subscription references or their digests. We use these records to operate the service, reconcile payments and understand whether paid features work."
     },
     {
       "id": "rights",

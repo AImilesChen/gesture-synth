@@ -1,0 +1,53 @@
+{
+  "title": "How to Record Chords and Export MIDI | Gesture Synth",
+  "description": "Record and replay chord progressions for free in Gesture Synth. Compare takes, download one MIDI file or a ZIP with Pro, and edit your notes in a DAW.",
+  "h1": "Record chords and export MIDI",
+  "heroText": "Capture a chord idea with your webcam, keyboard or pads. You can replay it for free in this tab. Pro lets you take the notes and timing into your music software.",
+  "ctas": [
+    {
+      "label": "Go to recording controls",
+      "href": "/#record-control"
+    }
+  ],
+  "sections": [
+    {
+      "id": "takes",
+      "title": "Record your first clip for free",
+      "body": "Keep the instrument tab open. It holds your latest 20 clips, each up to two minutes long. Closing the tab can erase your takes, even if you have Pro.",
+      "steps": [
+        {
+          "title": "Start a take",
+          "body": "Choose Record clip before playing. Hold a pad and release it. Move to another pad or follow the [hand gesture guide](/how-to-play/)."
+        },
+        {
+          "title": "Stop and replay",
+          "body": "Choose Stop recording. Below the pads, select your take under Recording and choose Play clip. Drag Clip position to revisit a change."
+        },
+        {
+          "title": "Compare takes",
+          "body": "Record the same [chord pattern](/chords/) again. Make the last chord longer, then switch between the clips to hear which ending works better."
+        }
+      ]
+    },
+    {
+      "id": "files",
+      "title": "Which file will I download?",
+      "body": "In the export panel below the player, select the recordings you want. Try a clip count here to see the format. This example uses no exports.",
+      "items": [
+        {
+          "title": "Where is the download button?",
+          "body": "If you see an upgrade option, sign in with the account that owns Pro or [compare Free and Pro](/pricing/). Return to the original tab and check the selected clips before downloading."
+        },
+        {
+          "title": "How does the limit work?",
+          "body": "Both monthly and annual Pro include 50 exports per calendar month. A ZIP counts once, even with five clips. Each clip becomes a separate MIDI file."
+        }
+      ]
+    },
+    {
+      "id": "daw",
+      "title": "Edit your notes in a DAW",
+      "body": "Try the free sample below before you subscribe. Unzip any batch first, then drag a .mid file onto a MIDI track in your digital audio workstation. Assign a piano or synth and open the piano roll to shorten a note or move a chord. MIDI carries the performance, so the sound depends on your chosen instrument. Your webcam video and audio stay on your device."
+    }
+  ]
+}

@@ -4,7 +4,7 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 
 const prod = process.env.NEXT_PUBLIC_BUILD_ENV === 'production';
-const indexable = new Set(['/', '/pricing/']);
+const indexable = new Set(['/', '/pricing/', '/how-to-play/', '/recording/', '/chords/']);
 const { routes } = JSON.parse(readFileSync('lib/site-config.json', 'utf8'));
 
 for (const { path } of routes) {

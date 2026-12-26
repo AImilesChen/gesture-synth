@@ -6,7 +6,7 @@ const { parse } = parser;
 
 const page = route => parse(readFileSync('dist'+route+'index.html','utf8'));
 const home=page('/');
-const paths=['/','/pricing/','/contact/','/refunds/','/refund/','/privacy/','/terms/','/cookies/'];
+const paths=['/','/pricing/','/how-to-play/','/recording/','/chords/','/contact/','/refunds/','/refund/','/privacy/','/terms/','/cookies/'];
 const sections=['#instrument','#gestures','#midi'];
 
 test('pricing ends with FAQ and every footer links to a single refund policy',()=>{
@@ -30,11 +30,11 @@ test('primary links reach the instrument and guides from all pages',()=>{
     const header=page(path).querySelector('.site-header');
     const links=header.querySelectorAll('nav a:not(.nav-upgrade)');
     assert.deepEqual(links.map(a=>a.text.trim()),['Play','How to Play','MIDI Export','Pricing']);
-    assert.deepEqual(links.map(a=>a.getAttribute('href')),[...sections.map(id=>path==='/'?id:'/'+id),'/pricing/']);
+    assert.deepEqual(links.map(a=>a.getAttribute('href')),[...sections.map(id=>id==='#gestures'?'/how-to-play/':path==='/'?id:'/'+id),'/pricing/']);
     const toggle=header.querySelector('.nav-toggle');
     assert.equal(toggle.getAttribute('aria-expanded'),'false');
     assert.equal(toggle.getAttribute('aria-controls'),header.querySelector('nav').id);
-    assert.equal(header.querySelectorAll('[aria-current]').length,['/','/pricing/'].includes(path)?1:0);
+    assert.equal(header.querySelectorAll('[aria-current]').length,['/','/pricing/','/how-to-play/'].includes(path)?1:0);
   }
 });
 

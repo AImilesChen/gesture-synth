@@ -58,7 +58,7 @@ test('preferences expire, malformed and unavailable storage fail closed', t=>{
   store.setItem=()=>{throw new Error('disabled')};
   assert.equal(remember('allow'),false);
   for(const path of ['/privacy/','/cookies/','/contact/','/terms/','/refunds/'])assert.equal(measurePage(path),false);
-  assert.ok(measurePage('/') && measurePage('/pricing/'));
+  for(const path of ['/','/pricing/','/how-to-play/','/recording/','/chords/'])assert.ok(measurePage(path));
 });
 
 test('aggregate analytics starts once on consent and does not queue pre-consent actions or send after withdrawal',()=>{

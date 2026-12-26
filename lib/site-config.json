@@ -9,8 +9,8 @@
     {
       "path": "/",
       "contentKey": "home",
-      "title": "Gesture Synth Online – Play Chords with One Hand",
-      "description": "Play Gesture Synth online with a webcam or keys 1–7. Learn C–G–Am–F, record a chord progression and replay it free. Export MIDI with Pro.",
+      "title": "Gesture Synth Online – Play Music with Hand Gestures for Free",
+      "description": "Play Gesture Synth online for free with your webcam or keyboard. Pinch to play chords, record and replay your performance, and export editable MIDI with Pro.",
       "index": true,
       "canonical": "/",
       "navLabel": "Play",
@@ -42,7 +42,7 @@
       "copyContractRef": "copy:92cf57cf202af6764d70c0fdcdd0b5540507fe6bba285afa3570622686b93df5",
       "verdict": "not_applicable",
       "publicExposure": true,
-      "lastModified": "2026-12-21"
+      "lastModified": "2026-12-26"
     },
     {
       "path": "/pricing/",
@@ -71,7 +71,49 @@
       "copyContractRef": "copy:dbb44fd08b60cef3708bc8b36a1a569988999fad56bcaed479e5788b15c08b06",
       "verdict": "not_applicable",
       "publicExposure": true,
-      "lastModified": "2026-12-21"
+      "lastModified": "2026-12-26"
+    },
+    {
+      "path": "/how-to-play/",
+      "contentKey": "how-to-play",
+      "title": "How to Play Gesture Synth with a Webcam or Keyboard",
+      "description": "Play your first chord in Gesture Synth. Learn where to hold your hand, how to pinch and slide, and how to practice with keys 1–7 without a camera.",
+      "index": true,
+      "canonical": "/how-to-play/",
+      "navLabel": "How to Play",
+      "role": "guide",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "index",
+      "publicExposure": true,
+      "lastModified": "2026-12-26"
+    },
+    {
+      "path": "/recording/",
+      "contentKey": "recording",
+      "title": "How to Record Chords and Export MIDI | Gesture Synth",
+      "description": "Record and replay chord progressions for free in Gesture Synth. Compare takes, download one MIDI file or a ZIP with Pro, and edit your notes in a DAW.",
+      "index": true,
+      "canonical": "/recording/",
+      "navLabel": "Recording",
+      "role": "guide",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "index",
+      "publicExposure": true,
+      "lastModified": "2026-12-26"
+    },
+    {
+      "path": "/chords/",
+      "contentKey": "chords",
+      "title": "Gesture Synth Chords – Play Seven Chords in All 12 Major Keys",
+      "description": "Hear the seven Gesture Synth chords, match pads to keys 1–7 and transpose C, G, Am and F into any major key. Try each chord in your browser for free.",
+      "index": true,
+      "canonical": "/chords/",
+      "navLabel": "Chords",
+      "role": "guide",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "index",
+      "publicExposure": true,
+      "lastModified": "2026-12-26"
     },
     {
       "path": "/privacy/",
@@ -247,7 +289,7 @@
     },
     {
       "label": "How to Play",
-      "href": "/#gestures"
+      "href": "/how-to-play/"
     },
     {
       "label": "MIDI Export",
@@ -800,6 +842,18 @@
         {
           "label": "Play",
           "href": "/"
+        },
+        {
+          "label": "How to Play",
+          "href": "/how-to-play/"
+        },
+        {
+          "label": "Recording",
+          "href": "/recording/"
+        },
+        {
+          "label": "Chords",
+          "href": "/chords/"
         },
         {
           "label": "Pricing",

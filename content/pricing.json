@@ -108,7 +108,7 @@
     {
       "id": "workflow",
       "title": "Take a recording from Gesture Synth to your DAW",
-      "body": "A digital audio workstation (DAW) lets you arrange your chords with other instruments. Try the free sample first to check how your software handles MIDI.",
+      "body": "A digital audio workstation (DAW) lets you arrange your chords with other instruments. Try the free sample first to check how your software handles MIDI. [See how to record and export a clip](/recording/).",
       "items": [
         {
           "title": "Record a few takes",

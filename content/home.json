@@ -1,6 +1,6 @@
 {
-  "title": "Gesture Synth Online – Play Chords with One Hand",
-  "description": "Play Gesture Synth online with a webcam or keys 1–7. Learn C–G–Am–F, record a chord progression and replay it free. Export MIDI with Pro.",
+  "title": "Gesture Synth Online – Play Music with Hand Gestures for Free",
+  "description": "Play Gesture Synth online for free with your webcam or keyboard. Pinch to play chords, record and replay your performance, and export editable MIDI with Pro.",
   "h1": "Gesture Synth Online",
   "heroText": "Pinch to play chords with your webcam, or use the pads and keys 1–7. Play and record free without signing in.",
   "ctas": [
@@ -19,7 +19,7 @@
     {
       "id": "gestures",
       "title": "How to play Gesture Synth",
-      "body": "Choose Start camera and allow camera access. Hold one hand in view with your fingertips above the chord labels. Video stays on your device. Gesture Synth never needs your microphone.",
+      "body": "Choose Start camera and allow camera access. Hold one hand in view with your fingertips above the chord labels. Video stays on your device. Gesture Synth never needs your microphone. [Follow the illustrated hand gesture guide](/how-to-play/).",
       "steps": [
         {
           "title": "Pinch to play",
@@ -43,7 +43,7 @@
     {
       "id": "change-key",
       "title": "Try the same pattern in 12 keys",
-      "body": "Hum along as you play 1, 5, 6, 4 in C. Now open Key & sound, set Key to G and play the same numbers again. The chords change, but your fingers follow the same pattern. Try a few keys to find one that fits your voice."
+      "body": "Hum along as you play 1, 5, 6, 4 in C. Now open Key & sound, set Key to G and play the same numbers again. The chords change, but your fingers follow the same pattern. Try a few keys to find one that fits your voice. [Hear all seven chords in any major key](/chords/)."
     },
     {
       "id": "synth-sounds",
@@ -67,7 +67,7 @@
     {
       "id": "recording",
       "title": "Record and replay a chord progression",
-      "body": "Choose Record clip, or Record this phrase after practice. Play the four chords, select Stop recording, then press Play clip to hear your timing. Try a second take with a longer pause before the last chord. Switch between recordings to compare the two endings.",
+      "body": "Choose Record clip, or Record this phrase after practice. Play the four chords, select Stop recording, then press Play clip to hear your timing. Try a second take with a longer pause before the last chord. Switch between recordings to compare the two endings. [Learn how to replay clips and export MIDI](/recording/).",
       "items": [
         {
           "title": "Keep the tab open",
@@ -140,7 +140,7 @@
           "price": 0,
           "priceCurrency": "USD"
         },
-        "description": "Play Gesture Synth online with a webcam or keys 1–7. Learn C–G–Am–F, record a chord progression and replay it free. Export MIDI with Pro."
+        "description": "Play Gesture Synth online for free with your webcam or keyboard. Pinch to play chords, record and replay your performance, and export editable MIDI with Pro."
       }
     ]
   }

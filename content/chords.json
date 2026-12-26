@@ -1,0 +1,39 @@
+{
+  "title": "Gesture Synth Chords – Play Seven Chords in All 12 Major Keys",
+  "description": "Hear the seven Gesture Synth chords, match pads to keys 1–7 and transpose C, G, Am and F into any major key. Try each chord in your browser for free.",
+  "h1": "Explore Gesture Synth chords",
+  "heroText": "Each pad plays three notes together. Choose a major key and tap any chord to hear it. The pad numbers stay in the same order when you change keys.",
+  "ctas": [
+    {
+      "label": "Play on the instrument",
+      "href": "/#instrument"
+    }
+  ],
+  "sections": [
+    {
+      "id": "bank",
+      "title": "Seven chords in every major key",
+      "body": "In C major the pads are C, Dm, Em, F, G, Am and Bdim. The top number on each pad below is its keyboard shortcut on the instrument.",
+      "items": [
+        {
+          "title": "Major and minor",
+          "body": "Pads 1, 4 and 5 play major chords. Pads 2, 3 and 6 play minor chords, marked with an m. Compare C and Am. They share C and E, but Am replaces G with A."
+        },
+        {
+          "title": "Diminished",
+          "body": "Pad 7 is marked dim. In C major, Bdim contains B, D and F. Listen to the tension, then tap C to hear it resolve."
+        }
+      ]
+    },
+    {
+      "id": "transpose",
+      "title": "Move one pattern to another key",
+      "body": "The practice pattern uses pads 1, 5, 6 and 4. In C you hear C, G, Am and F. In G you hear G, D, Em and C. Change the key above to see the same shape transposed. On the instrument, choose the matching key under Key & sound."
+    },
+    {
+      "id": "practice",
+      "title": "Try a different way to switch chords",
+      "body": "Use the [webcam pinch and slide technique](/how-to-play/) between neighboring pads. For a jump from pad 1 to pad 5, open your fingers before you move to skip the chords in between. [Record two versions](/recording/) and compare the transitions."
+    }
+  ]
+}

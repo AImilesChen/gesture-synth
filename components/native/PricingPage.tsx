@@ -92,7 +92,7 @@ export default function PricingPage({config,content}: NativeRouteProps) {
         <p>Both subscriptions reset to {monthlyExportLimit} exports on the first of each month at 00:00 UTC.</p>
       </section>
       <section id="workflow" className="export-guide">
-        <h2>{workflow.title}</h2><p>{workflow.body}</p>
+        <h2>{workflow.title}</h2><p><Inline text={workflow.body}/></p>
         <ol>{workflow.items?.map(item=><li key={item.title}><h3>{item.title}</h3><p>{item.body}</p></li>)}</ol>
       </section>
       <section id="faq">

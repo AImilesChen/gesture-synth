@@ -1,0 +1,53 @@
+{
+  "title": "How to Play Gesture Synth with a Webcam or Keyboard",
+  "description": "Play your first chord in Gesture Synth. Learn where to hold your hand, how to pinch and slide, and how to practice with keys 1–7 without a camera.",
+  "h1": "How to play Gesture Synth",
+  "heroText": "Hold 1 on your keyboard to hear C. Release it to stop. Now try the same chord with a pinch in front of your webcam.",
+  "ctas": [
+    {
+      "label": "Open Gesture Synth",
+      "href": "/#instrument"
+    }
+  ],
+  "sections": [
+    {
+      "id": "hands",
+      "title": "Play with one hand",
+      "body": "Choose Start camera and allow video access. The first setup downloads about 17 MB for hand tracking. You can play the pads while it loads. Video stays on your device and the microphone stays off.",
+      "steps": [
+        {
+          "title": "Show your hand",
+          "body": "Face a light and hold one open hand in the camera view. Keep your wrist and fingertips visible. Move toward the C label on the left."
+        },
+        {
+          "title": "Pinch to play",
+          "body": "Touch the tips of your thumb and index finger together. Watch for the highlighted chord. Hold the pinch for as long as you want the sound to last."
+        },
+        {
+          "title": "Slide and release",
+          "body": "Keep pinching and slide slowly to the next lane to hear Dm. Separate your fingertips to stop. Move with your hand open for a silent jump."
+        }
+      ]
+    },
+    {
+      "id": "practice",
+      "title": "Practice four chord changes",
+      "body": "In the key of C, choose [Start practice](/#guided-practice). Follow the highlighted pad from left to right in the practice strip. Try the number keys first, then repeat with your hand. On a phone, press and hold the pads.",
+      "items": [
+        {
+          "title": "If you hear the wrong chord",
+          "body": "Open your fingers, move to the middle of the target lane and pinch again. Check Key & sound if the pad names differ from the example."
+        },
+        {
+          "title": "If the camera loses your hand",
+          "body": "Bring your open hand back into view and wait for tracking to resume before pinching again. If access was blocked, allow camera access in your browser’s site settings and try Start camera again."
+        }
+      ]
+    },
+    {
+      "id": "next",
+      "title": "Make the exercise your own",
+      "body": "Leave a short silence between two chords, then try a smooth change with a held pinch. [Compare the chord shapes in another key](/chords/) or [record both takes](/recording/) and listen for the difference."
+    }
+  ]
+}

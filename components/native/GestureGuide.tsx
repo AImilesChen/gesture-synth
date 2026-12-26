@@ -1,6 +1,6 @@
 import type { UiStrings } from '../../lib/ui-strings';
 
-function GestureIcon({ step }: { step: number }) {
+export function GestureIcon({ step }: { step: number }) {
   return <svg viewBox="0 0 40 40" width="36" height="36" fill="none" stroke="currentColor" strokeWidth="2" strokeLinejoin="round" strokeLinecap="round" aria-hidden="true">
     {step === 0 ? <path d="M11 22V10a2.5 2.5 0 0 1 5 0v9V6a2.5 2.5 0 0 1 5 0v13V8a2.5 2.5 0 0 1 5 0v12-8a2.5 2.5 0 0 1 5 0v12c0 15-15 15-21 6l-6-9c-2-4 2-6 4-3l3 4Z"/> :
     step === 1 ? <>
