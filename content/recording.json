@@ -1,8 +1,8 @@
 {
-  "title": "How to Record Chords and Export MIDI | Gesture Synth",
-  "description": "Record and replay chord progressions for free in Gesture Synth. Compare takes, download one MIDI file or a ZIP with Pro, and edit your notes in a DAW.",
-  "h1": "Record chords and export MIDI",
-  "heroText": "Capture a chord idea with your webcam, keyboard or pads. You can replay it for free in this tab. Pro lets you take the notes and timing into your music software.",
+  "title": "How to Record in Gesture Synth and Export MIDI or ZIP",
+  "description": "Record chords in Gesture Synth for free, replay a clip and compare takes. Learn how Pro MIDI and ZIP downloads work and edit your performance in a DAW.",
+  "h1": "How to record in Gesture Synth",
+  "heroText": "Play a few chords, listen back and keep the take you like. Recording and replay are free. Use Pro to download your own notes as MIDI, or try the free sample to see how it works in your music software.",
   "ctas": [
     {
       "label": "Go to recording controls",
@@ -12,42 +12,105 @@
   "sections": [
     {
       "id": "takes",
-      "title": "Record your first clip for free",
-      "body": "Keep the instrument tab open. It holds your latest 20 clips, each up to two minutes long. Closing the tab can erase your takes, even if you have Pro.",
+      "title": "Record your first chord progression",
+      "body": "Open the instrument in a tab you can keep open. Start with a short idea you can repeat. If you’re new to the controls, [try the pinch and slide exercise](/how-to-play/#control) or press a few pads with your mouse. You can record with the camera off.",
       "steps": [
         {
-          "title": "Start a take",
-          "body": "Choose Record clip before playing. Hold a pad and release it. Move to another pad or follow the [hand gesture guide](/how-to-play/)."
+          "title": "Choose a sound",
+          "body": "Open Key & sound before recording. Pick a key and try one chord with Soft, Reed or Bright. Choose the sound you want to hear on playback. Release the chord before starting your take."
         },
         {
-          "title": "Stop and replay",
-          "body": "Choose Stop recording. Below the pads, select your take under Recording and choose Play clip. Drag Clip position to revisit a change."
+          "title": "Record a clip",
+          "body": "Choose Record clip, then play. Watch the timer and the highlighted pad as you switch chords. Leave a little space between two changes so you can hear the gap on playback. Each clip can last up to two minutes."
         },
         {
-          "title": "Compare takes",
-          "body": "Record the same [chord pattern](/chords/) again. Make the last chord longer, then switch between the clips to hear which ending works better."
+          "title": "Listen back",
+          "body": "Choose Stop recording. Under the pads, pick your take in the Recording menu and choose Play clip. Drag Clip position back to the chord change you want to check. You can replay it as often as you like."
         }
-      ]
+      ],
+      "topic": "Record a clip"
+    },
+    {
+      "id": "compare",
+      "title": "Compare two takes without losing your clips",
+      "body": "Try the same [four chords in the key of C](/chords/#transpose) twice. In one take, lift your fingers before each change. In the other, keep the sound connected when you move between neighboring chords. Replay both versions and listen for a stray note between the chords.",
+      "items": [
+        {
+          "title": "Choose what you hear",
+          "body": "Use the Recording menu to switch between takes. The checkboxes in Export MIDI serve a different purpose. They choose which clips to download. Check the clip numbers and durations before exporting."
+        },
+        {
+          "title": "Keep the original tab open",
+          "body": "Free and Pro both keep the latest 20 recordings in this browser tab. As you record more, the oldest clips drop off the list. Closing the tab can erase your work. Signing in does not create a cloud backup."
+        }
+      ],
+      "topic": "Compare takes"
     },
     {
       "id": "files",
-      "title": "Which file will I download?",
-      "body": "In the export panel below the player, select the recordings you want. Try a clip count here to see the format. This example uses no exports.",
+      "title": "Export one MIDI file or a ZIP of several takes",
+      "body": "After you stop recording, find Export MIDI below the player. Check one clip to see Download MIDI, or check two to five to see Download ZIP. Try changing the number below. This example only shows the format and uses no quota.",
       "items": [
         {
-          "title": "Where is the download button?",
-          "body": "If you see an upgrade option, sign in with the account that owns Pro or [compare Free and Pro](/pricing/). Return to the original tab and check the selected clips before downloading."
+          "title": "One clip gives you a .mid file",
+          "body": "Choose this when you have settled on one performance. The file contains notes and timing you can edit. If the button shows a lock, sign in with the account that has Pro and return to your original tab."
         },
         {
-          "title": "How does the limit work?",
-          "body": "Both monthly and annual Pro include 50 exports per calendar month. A ZIP counts once, even with five clips. Each clip becomes a separate MIDI file."
+          "title": "Two to five clips give you a .zip file",
+          "body": "Choose this when you want to compare versions in your music software. Unzip the download to find one MIDI file per clip. You can import the takes separately and choose which parts to keep."
         }
-      ]
+      ],
+      "topic": "MIDI or ZIP"
+    },
+    {
+      "id": "limits",
+      "title": "How many Pro exports does a download use?",
+      "body": "Monthly and annual Pro both include 50 exports per calendar month. One successful delivery uses one export. For example, downloading three takes together in one ZIP leaves 49 of a fresh allowance. Downloading them separately uses three exports and leaves 47.\n\nThe allowance resets on the first day of each month at 00:00 UTC. Unused exports expire. You can [compare Free and Pro](/pricing/) before subscribing. Playing, recording and listening back never use your export allowance.",
+      "topic": "Export limits"
     },
     {
       "id": "daw",
-      "title": "Edit your notes in a DAW",
-      "body": "Try the free sample below before you subscribe. Unzip any batch first, then drag a .mid file onto a MIDI track in your digital audio workstation. Assign a piano or synth and open the piano roll to shorten a note or move a chord. MIDI carries the performance, so the sound depends on your chosen instrument. Your webcam video and audio stay on your device."
+      "title": "Open your MIDI recording in a DAW",
+      "body": "A digital audio workstation (DAW) lets you change the notes, timing and instrument after you play. Download the free sample below to test the process before you subscribe. It contains the same four chords as the guided practice exercise.",
+      "items": [
+        {
+          "title": "Import the file",
+          "body": "Add a software instrument track in your DAW. Choose a sound such as piano and drag the .mid file onto the track. If you downloaded a ZIP, extract the files first. Start playback at the beginning of the imported clip."
+        },
+        {
+          "title": "Edit a chord",
+          "body": "Open the piano roll and look for three notes starting together. Select all three and move them as a group to shift the chord. To make the ending shorter, drag their right edges inward. Save a copy before you try a different arrangement."
+        }
+      ],
+      "topic": "Free MIDI sample"
+    },
+    {
+      "id": "help",
+      "title": "Recording and MIDI export questions",
+      "body": "",
+      "items": [
+        {
+          "title": "Why did my recording come out empty?",
+          "body": "Start recording before you play the first chord. Check that a pad lights up while the timer is running. Play a short test with the keyboard to check recording separately from camera tracking."
+        },
+        {
+          "title": "Why does my MIDI file sound different?",
+          "body": "MIDI tells the software which notes to play and when. The instrument you choose in the DAW supplies the sound. Try changing the instrument while keeping the notes in place."
+        },
+        {
+          "title": "Can I save my performance as an MP3 or WAV?",
+          "body": "Gesture Synth exports MIDI. To make an audio file, choose a sound for your MIDI track in your DAW, listen through the arrangement, then use the audio export option in that software."
+        },
+        {
+          "title": "What should I do if a download fails?",
+          "body": "Keep the original tab open. Check your browser’s downloads first. If the file is missing, retry without changing the clip selection. An exact retry of a delivered batch does not cost another export."
+        },
+        {
+          "title": "Does recording save my webcam video?",
+          "body": "Your camera image stays on your device. Gesture Synth records the notes you play. When you request an export, only the selected clips’ note data and timing are sent for conversion."
+        }
+      ],
+      "topic": "Questions"
     }
   ]
 }

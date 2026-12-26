@@ -37,13 +37,17 @@ test('guide content crosslinks and every guide jump target resolves',()=>{
     for(const target of guides){
       assert.ok(doc.querySelector('footer a[href="'+target+'"]'),path+' footer '+target);
       if(path!==target && (path!=='/pricing/' || target==='/recording/'))
-        assert.ok(doc.querySelector('main a[href="'+target+'"]'),path+' to '+target);
+        assert.ok(doc.querySelectorAll('main a').some(a=>{
+          const dest=new URL(a.getAttribute('href'),origin+path);
+          return dest.origin===origin && dest.pathname===target;
+        }),path+' to '+target);
     }
     if(!guides.includes(path))continue;
     assert.ok(doc.querySelector('main a[href^="/#"]'));
     for(const a of doc.querySelectorAll('main a')){
       const url=new URL(a.getAttribute('href'),origin+path);
-      if(url.hash)assert.ok(page(url.pathname).querySelector(url.hash),url.href);
+      assert.equal(url.origin,origin);
+      if(url.hash)assert.equal(page(url.pathname).querySelectorAll(url.hash).length,1,url.href);
       else if(!paths.includes(url.pathname))assert.ok(readFileSync('dist'+url.pathname).length);
     }
   }
@@ -59,4 +63,46 @@ test('guide demos are distinct from paid exports and checkout',()=>{
   assert.ok(recording.querySelector('main a[download][data-shipsite-sample]'));
   assert.ok(recording.querySelector('main').text.includes('50 exports per calendar month'));
   for(const path of guides)assert.equal(page(path).querySelectorAll('main [data-shipsite-export],main [data-shipsite-checkout]').length,0);
+});
+test('guide topics, answers and metadata are present in the static HTML',()=>{
+  for(const path of guides){
+    const doc=page(path);
+    const content=JSON.parse(readFileSync('content'+path.slice(0,-1)+'.json','utf8'));
+    assert.equal(doc.querySelector('title').text,content.title);
+    assert.equal(doc.querySelector('meta[name=description]').getAttribute('content'),content.description);
+    assert.equal(doc.querySelector('main h1').text,content.h1);
+    assert.deepEqual(doc.querySelectorAll('.lesson-topics a').map(a=>a.getAttribute('href')),
+      content.sections.map(s=>'#'+s.id));
+    const answers=doc.querySelectorAll('main details');
+    assert.ok(answers.length>=4);
+    for(const answer of answers){
+      assert.ok(answer.querySelector('summary').text.trim());
+      assert.ok(answer.querySelector('p').text.trim());
+    }
+    assert.ok(!doc.querySelector('main').text.includes(']('));
+    assert.ok(doc.querySelector('main > a[href="/#instrument"]'));
+    assert.ok(doc.querySelector('main #help'));
+    assert.equal(doc.querySelectorAll('main section h2').length,content.sections.length);
+    for(const section of content.sections){
+      assert.equal(doc.querySelectorAll('#'+section.id+' > p').length,section.body?section.body.split('\n\n').length:0);
+    }
+  }
+});
+
+test('C major reference chart matches all seven audition pads and practice stays in sync',()=>{
+  const doc=page('/chords/');
+  const rows=doc.querySelectorAll('.lesson-chart tbody tr');
+  assert.equal(rows.length,7);
+  const names=doc.querySelectorAll('.lesson-bank strong').map(el=>el.text);
+  const notes=['C','D','E','F','G','A','B'];
+  for(const [i,row] of rows.entries()){
+    assert.equal(row.querySelector('th[scope=row]').text,String(i+1));
+    const cells=row.querySelectorAll('td');
+    assert.equal(cells[0].text,names[i]);
+    assert.equal(cells[2].text,[0,2,4].map(n=>notes[(i+n)%7]).join(' · '));
+  }
+  for(const path of ['/chords/','/how-to-play/']){
+    assert.deepEqual(page(path).querySelectorAll('.lesson-strip li').map(el=>el.text.trim()),
+      ['C Key 1','G Key 5','Am Key 6','F Key 4']);
+  }
 });

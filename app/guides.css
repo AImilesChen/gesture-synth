@@ -33,3 +33,22 @@
   .lesson-bank button,.lesson-strip li{padding:12px 3px}
   .lesson-strip{gap:6px;text-align:center;font-size:.85rem}
 }
+.lesson nav.lesson-topics{flex-wrap:wrap;gap:0 22px;margin-top:16px}
+.lesson-topics a{display:inline-flex;align-items:center;min-height:44px}
+.lesson details{border-bottom:1px solid var(--control)}
+.lesson h2+details{margin-top:14px}
+.lesson summary{padding:16px 0;font-weight:650;color:var(--mint);cursor:pointer;line-height:1.5}
+.lesson summary:hover{color:var(--accent)}
+.lesson details p{margin:0 0 18px}
+.lesson .lesson-chart{width:100%;max-width:48rem;margin-top:20px;border-collapse:collapse;background:var(--stage)}
+.lesson-chart caption{text-align:left;color:var(--mint);font-weight:700;padding-bottom:10px}
+.lesson-chart :is(th,td){padding:10px 16px;text-align:left;border-bottom:1px solid var(--control)}
+.lesson-chart thead{background:var(--bar);color:var(--mint)}
+.lesson-chart td:first-of-type{font-weight:700;color:var(--accent)}
+.lesson-chart td:last-child{white-space:nowrap}
+@media(max-width:560px){
+  .lesson nav.lesson-topics{gap:0 16px;font-size:14px}
+  .lesson-chart :is(th,td){padding:9px 4px;font-size:14px}
+  .lesson .lesson-bank button{min-width:0;padding-inline:0}
+  .lesson .lesson-bank strong{font-size:clamp(16px,4.8vw,20px)}
+}

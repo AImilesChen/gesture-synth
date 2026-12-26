@@ -1,8 +1,8 @@
 {
   "title": "How to Play Gesture Synth with a Webcam or Keyboard",
-  "description": "Play your first chord in Gesture Synth. Learn where to hold your hand, how to pinch and slide, and how to practice with keys 1–7 without a camera.",
+  "description": "Learn how to play Gesture Synth with hand gestures, number keys or touch. Practice four chords and fix camera, tracking and sound problems.",
   "h1": "How to play Gesture Synth",
-  "heroText": "Hold 1 on your keyboard to hear C. Release it to stop. Now try the same chord with a pinch in front of your webcam.",
+  "heroText": "Open the instrument and hold 1 to hear C. On a phone, hold the C pad instead. Once you hear the chord, use this guide to play it with a pinch and switch chords without hitting the ones in between.",
   "ctas": [
     {
       "label": "Open Gesture Synth",
@@ -12,42 +12,95 @@
   "sections": [
     {
       "id": "hands",
-      "title": "Play with one hand",
-      "body": "Choose Start camera and allow video access. The first setup downloads about 17 MB for hand tracking. You can play the pads while it loads. Video stays on your device and the microphone stays off.",
+      "title": "Play your first chord with a webcam",
+      "body": "Choose Start camera on the instrument and allow camera access. The first time you play, hand tracking downloads about 17 MB. You can use the pads while it loads. The camera image stays on your device, and you don’t need a microphone.",
       "steps": [
         {
-          "title": "Show your hand",
-          "body": "Face a light and hold one open hand in the camera view. Keep your wrist and fingertips visible. Move toward the C label on the left."
+          "title": "Show one hand",
+          "body": "Face a light and raise one open hand. Leave room around your fingertips and wrist. When you see two mint dots, slowly move your hand left until the C label lights up."
         },
         {
           "title": "Pinch to play",
-          "body": "Touch the tips of your thumb and index finger together. Watch for the highlighted chord. Hold the pinch for as long as you want the sound to last."
+          "body": "Touch the tip of your thumb to the tip of your index finger. The two dots become an amber ring. Hold the pinch and listen for a steady chord."
         },
         {
-          "title": "Slide and release",
-          "body": "Keep pinching and slide slowly to the next lane to hear Dm. Separate your fingertips to stop. Move with your hand open for a silent jump."
+          "title": "Slide or release",
+          "body": "Keep your fingers together and move one lane to the right. Listen for C changing to Dm. Separate your fingertips to stop the sound."
         }
-      ]
+      ],
+      "topic": "Webcam gestures"
+    },
+    {
+      "id": "control",
+      "title": "How to switch chords without playing extra notes",
+      "body": "Watch the chord labels at the bottom of the camera view. Gesture Synth uses the position of your hand near the base of your middle finger to choose a lane. Your thumb and index finger control when the chord sounds. If you reach sideways with just your index finger, the chord may stay the same.\n\nWant to see what the camera picks up? Turn on Show skeleton once tracking is ready. Watch the finger outlines as you pinch, then turn the overlay off when you’re comfortable.",
+      "items": [
+        {
+          "title": "For neighboring chords, slide",
+          "body": "Pinch over C and move your whole hand toward Dm. Keep the pinch closed until the second chord sounds. Try going back to C in one smooth motion."
+        },
+        {
+          "title": "For a bigger jump, release first",
+          "body": "Play C, then open your fingers. Move across to G in silence. Wait for G to light up before pinching again. If you heard Dm or Em along the way, open your fingers a little earlier."
+        }
+      ],
+      "topic": "Changing chords"
+    },
+    {
+      "id": "keys",
+      "title": "Play Gesture Synth without a camera",
+      "body": "On the instrument, hold any number key from 1 to 7. The matching pad lights up for as long as you hold the key. With a mouse or touchscreen, press and hold a pad, then lift off to stop. You can practice the entire exercise this way.\n\nTry the first and fifth pads. In the default key you’ll hear C and G. If the labels are different, open Key & sound and set Key to C. You can also [hear all seven chords in another key](/chords/) before you practice.",
+      "topic": "Keyboard & touch"
     },
     {
       "id": "practice",
-      "title": "Practice four chord changes",
-      "body": "In the key of C, choose [Start practice](/#guided-practice). Follow the highlighted pad from left to right in the practice strip. Try the number keys first, then repeat with your hand. On a phone, press and hold the pads.",
+      "title": "Practice C, G, Am and F in one minute",
+      "body": "Choose [Start practice](/#guided-practice) on the instrument. Follow the four targets in the order shown below. Each number identifies a pad, counting from the left. Use the first half of the minute to learn the order and the second half to try it with your hand.",
       "items": [
         {
-          "title": "If you hear the wrong chord",
-          "body": "Open your fingers, move to the middle of the target lane and pinch again. Check Key & sound if the pad names differ from the example."
+          "title": "First pass · Learn the order",
+          "body": "Take your time with 1, 5, 6 and 4. Let go of each key before pressing the next. If you lose your place, look for the highlighted target on the instrument."
         },
         {
-          "title": "If the camera loses your hand",
-          "body": "Bring your open hand back into view and wait for tracking to resume before pinching again. If access was blocked, allow camera access in your browser’s site settings and try Start camera again."
+          "title": "Second pass · Try it by hand",
+          "body": "Open your fingers to jump from C to G. Keep the pinch closed for the short slide from G to Am. Release again before moving back to F so you skip G."
         }
-      ]
+      ],
+      "topic": "First exercise"
+    },
+    {
+      "id": "help",
+      "title": "Camera, hand tracking and sound troubleshooting",
+      "body": "",
+      "items": [
+        {
+          "title": "I allowed the camera. Why can’t I see my hand?",
+          "body": "Check the message beside Stop camera. If hand tracking is loading, try a pad while you wait. If the camera is unavailable, close other apps using it and try again. For a permission error, allow camera access in the browser’s site settings, then choose Start camera again."
+        },
+        {
+          "title": "The picture is visible, but the dots keep disappearing.",
+          "body": "Move back until the camera can see your entire hand. Turn toward a lamp or window so your fingertips stand out. Open your hand and wait for Hand detected before pinching again."
+        },
+        {
+          "title": "The chord changes when I want to hold it.",
+          "body": "Look at the highlighted label. If it flickers between two chords, move the center of your hand a little farther into one lane. Rest your elbow on the desk and try the same pinch with a smaller movement."
+        },
+        {
+          "title": "The pad lights up, but I hear nothing.",
+          "body": "Press and hold a pad on the instrument to start browser audio. If it stays silent, check whether the tab is muted and which headphones or speakers are selected. If the pad sounds fine, check for the amber pinch ring in the camera view."
+        },
+        {
+          "title": "Why did the camera stop when I switched tabs?",
+          "body": "Gesture Synth stops the camera and ends an active recording when you hide the instrument tab. Read through one exercise first, then return to the instrument and choose Start camera again."
+        }
+      ],
+      "topic": "Troubleshooting"
     },
     {
       "id": "next",
-      "title": "Make the exercise your own",
-      "body": "Leave a short silence between two chords, then try a smooth change with a held pinch. [Compare the chord shapes in another key](/chords/) or [record both takes](/recording/) and listen for the difference."
+      "title": "Listen back to your first take",
+      "body": "Choose Record clip and play through the exercise once. Select Stop recording, then Play clip. Listen to the jump from C to G. Can you hear a clean gap between the two chords? Try a second take with a shorter pause.\n\nRecording and replay are free. Keep the instrument tab open to retain your clips. The [recording and MIDI guide](/recording/) shows how to compare takes and which downloads require Pro.",
+      "topic": "Listen back"
     }
   ]
 }

@@ -1,8 +1,8 @@
 {
-  "title": "Gesture Synth Chords – Play Seven Chords in All 12 Major Keys",
-  "description": "Hear the seven Gesture Synth chords, match pads to keys 1–7 and transpose C, G, Am and F into any major key. Try each chord in your browser for free.",
-  "h1": "Explore Gesture Synth chords",
-  "heroText": "Each pad plays three notes together. Choose a major key and tap any chord to hear it. The pad numbers stay in the same order when you change keys.",
+  "title": "Gesture Synth Chords – Keyboard Chart and 12 Major Keys",
+  "description": "Hear the seven Gesture Synth chords, find the notes behind pads 1–7 and transpose a four-chord progression into any major key with the interactive chord chart.",
+  "h1": "Gesture Synth chords and keyboard chart",
+  "heroText": "Choose a major key and tap a pad below to hear its chord. Start with C, then try Am. Listen for the two notes they share and the one that changes.",
   "ctas": [
     {
       "label": "Play on the instrument",
@@ -12,28 +12,160 @@
   "sections": [
     {
       "id": "bank",
-      "title": "Seven chords in every major key",
-      "body": "In C major the pads are C, Dm, Em, F, G, Am and Bdim. The top number on each pad below is its keyboard shortcut on the instrument.",
+      "title": "Listen to the seven Gesture Synth chords",
+      "body": "Each pad plays a triad, a group of three notes. Tap a chord here for a short preview. On the [full instrument](/#instrument), hold the matching number key, press the pad or pinch in the camera view to sustain it. The key you choose here affects this preview only.",
+      "topic": "Listen"
+    },
+    {
+      "id": "chart",
+      "title": "Which notes do keys 1–7 play?",
+      "body": "The chart shows the default key of C major. Read across a row to match a number key to its pad, chord type and notes. For example, key 4 plays F major. The three notes you hear together are F, A and C.",
+      "table": {
+        "caption": "Keyboard shortcuts in C major",
+        "columns": [
+          "Key",
+          "Pad",
+          "Type",
+          "Notes"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "1",
+              "C",
+              "Major",
+              "C · E · G"
+            ]
+          },
+          {
+            "cells": [
+              "2",
+              "Dm",
+              "Minor",
+              "D · F · A"
+            ]
+          },
+          {
+            "cells": [
+              "3",
+              "Em",
+              "Minor",
+              "E · G · B"
+            ]
+          },
+          {
+            "cells": [
+              "4",
+              "F",
+              "Major",
+              "F · A · C"
+            ]
+          },
+          {
+            "cells": [
+              "5",
+              "G",
+              "Major",
+              "G · B · D"
+            ]
+          },
+          {
+            "cells": [
+              "6",
+              "Am",
+              "Minor",
+              "A · C · E"
+            ]
+          },
+          {
+            "cells": [
+              "7",
+              "Bdim",
+              "Diminished",
+              "B · D · F"
+            ]
+          }
+        ]
+      },
+      "topic": "Keyboard chart"
+    },
+    {
+      "id": "types",
+      "title": "How to read major, minor and diminished chords",
+      "body": "The letter at the start of a chord name tells you its root. A small m marks a minor chord and dim means diminished. A letter on its own, such as F, stands for a major chord. Use the [chord preview](#bank) to compare the following pairs.",
       "items": [
         {
-          "title": "Major and minor",
-          "body": "Pads 1, 4 and 5 play major chords. Pads 2, 3 and 6 play minor chords, marked with an m. Compare C and Am. They share C and E, but Am replaces G with A."
+          "title": "C and Am share two notes",
+          "body": "Compare pads 1 and 6 in C major. Both chords include C and E. The G in C major gives way to an A in A minor. The preview plays C and E an octave higher in Am. Try humming E while you switch between the two chords."
         },
         {
-          "title": "Diminished",
-          "body": "Pad 7 is marked dim. In C major, Bdim contains B, D and F. Listen to the tension, then tap C to hear it resolve."
+          "title": "Bdim leads back to C",
+          "body": "Tap pad 7 and listen to the tension between B and F. Now tap pad 1. The C chord sounds lower and more settled. To hear the contrast again, switch back to Bdim and stop there. Which chord would you choose to end a phrase?"
         }
-      ]
+      ],
+      "topic": "Chord types"
     },
     {
       "id": "transpose",
-      "title": "Move one pattern to another key",
-      "body": "The practice pattern uses pads 1, 5, 6 and 4. In C you hear C, G, Am and F. In G you hear G, D, Em and C. Change the key above to see the same shape transposed. On the instrument, choose the matching key under Key & sound."
+      "title": "Play C, G, Am and F in a different key",
+      "body": "On the instrument, [start guided practice](/#guided-practice) in C major. The targets are C, G, Am and F. Remember their pad numbers in order. They stay the same when you transpose, which means moving the whole pattern to another key.",
+      "items": [
+        {
+          "title": "Try G major",
+          "body": "Choose G in the preview and look at pads 1, 5, 6 and 4. Their labels now read G, D, Em and C. The first chord is still the home chord even though its name and pitch have changed."
+        },
+        {
+          "title": "Try F major",
+          "body": "Switch the preview to F. The same pads now give you F, C, Dm and B♭. The flat sign belongs to the name of the note. Use pad 4 for B♭ just as you used it for F in the key of C."
+        }
+      ],
+      "topic": "Change key"
     },
     {
       "id": "practice",
-      "title": "Try a different way to switch chords",
-      "body": "Use the [webcam pinch and slide technique](/how-to-play/) between neighboring pads. For a jump from pad 1 to pad 5, open your fingers before you move to skip the chords in between. [Record two versions](/recording/) and compare the transitions."
+      "title": "Practice chord changes with one hand",
+      "body": "A short move between neighboring chords feels different from a jump across the keyboard. Practice the two movements separately before you combine them. For a visual walkthrough, see [how to play Gesture Synth with a webcam](/how-to-play/#hands).",
+      "items": [
+        {
+          "title": "Move one lane at a time",
+          "body": "In C major, hold a pinch over G and move toward Am. Stop when the Am label lights up. If you reach Bdim, move back a little and try again. On a keyboard, compare the same two sounds with keys 5 and 6."
+        },
+        {
+          "title": "Skip the lanes in between",
+          "body": "Play C and release it. Move your open hand until G is highlighted, then pinch. If you keep pinching all the way across, you may hear the chords in the middle. Use the pad labels as your guide."
+        }
+      ],
+      "topic": "Hand movements"
+    },
+    {
+      "id": "choose",
+      "title": "Find a key that fits your voice",
+      "body": "Pick a chord you can comfortably hum along with. Listen to the same pad in a few different keys and notice where your voice feels most relaxed. Then try the rest of the practice pattern in that key.\n\nTo compare two choices, open Key & sound on the instrument and set the first key. [Record a short take](/recording/#takes), stop, then change the key and repeat. Keep the same sound for both clips so you can focus on the pitch difference.",
+      "topic": "Find your key"
+    },
+    {
+      "id": "help",
+      "title": "Questions about Gesture Synth chords",
+      "body": "",
+      "items": [
+        {
+          "title": "Why are the chord names different on my instrument?",
+          "body": "Check Key & sound. This guide opens in C major, and the instrument has its own key selector. Set both to the same key before comparing the pad names."
+        },
+        {
+          "title": "Can I play a minor chord in a major key?",
+          "body": "Yes. Pads 2, 3 and 6 are minor chords in each of the 12 major keys. In C major, those pads play Dm, Em and Am. You can use any one of them without changing the key."
+        },
+        {
+          "title": "What do the Roman numerals I, V, vi and IV mean?",
+          "body": "They label chords by their positions in the scale. Uppercase numerals indicate major chords and lowercase numerals indicate minor chords in this example. The four numerals match pads 1, 5, 6 and 4 in the practice exercise."
+        },
+        {
+          "title": "Can I edit one note of a chord?",
+          "body": "Each pad plays its three notes together. To change just one pitch after recording, [export your clip as MIDI](/recording/#files) with Pro. Open the file in a piano roll and move that note while leaving the other two where they are."
+        }
+      ],
+      "topic": "Questions"
     }
   ]
 }

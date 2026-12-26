@@ -56,6 +56,7 @@ export type PageVideo = { src: string; title: string };
 
 export type PageSection = {
   id: string;
+  topic?: string;
   title: string;
   body: string;
   items?: { title: string; body: string }[];
@@ -180,7 +181,7 @@ export function sanitizePageContent(page: PageContent): PageContent {
     sections: (page.sections ?? []).map((section) => ({
       ...section,
       title: sanitizeHeading(section.title) || "Overview",
-      body: section.id === "your-files"
+      body: section.id === "your-files" || section.topic
         ? section.body.split("\n\n").map(sanitizeProse).filter(Boolean).join("\n\n")
         : sanitizeProse(section.body),
       items: section.items?.map((item) => ({ ...item, title: sanitizeHeading(item.title), body: sanitizeProse(item.body) })),
